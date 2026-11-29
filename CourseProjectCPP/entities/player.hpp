@@ -2,14 +2,17 @@
 
 #include "cards/cardpile.hpp"
 #include "combat/itarget.hpp"
+#include "combat/ieffect.hpp"
 #include "policies/ihealingpolicy.hpp"
 #include "cards/basecard.hpp"
 
 #include <iostream>
 #include <cstdint>
+#include <algorithm>
 #include <memory>
 #include <array>
 #include <map>
+#include <list>
 #include <cstddef>
 
 namespace entities
@@ -36,6 +39,8 @@ private:
 	cards::CardPile m_discard{ cards::CardPile::CardPileType::eDiscard, BASE_CAPACITY };
 	cards::CardPile m_draw{ cards::CardPile::CardPileType::eDraw, BASE_CAPACITY };
 
+	std::list<std::unique_ptr<combat::IEffect>> m_effects;
+
 	std::unique_ptr<IHealingPolicy> m_healingPolicy;
 
 public:
@@ -54,6 +59,10 @@ public:
 	bool PlayCard(std::int32_t cardIndex);
 	void AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card);
 	void PrepareForCombat();
+
+	void AddEffect(std::unique_ptr<combat::IEffect> effect);
+	void ApplyEffects();
+	void RemoveExpiredEffects();
 
 	[[nodiscard]] std::array<std::size_t, 3> GetDeckStatistics() const;
 	[[nodiscard]] std::map<std::string, std::size_t> GetDeckComposition() const;

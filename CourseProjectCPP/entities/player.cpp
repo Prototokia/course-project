@@ -199,6 +199,38 @@ void Player::PrepareForCombat()
 	return composition;
 }
 
+void Player::AddEffect(std::unique_ptr<combat::IEffect> effect)
+{
+	if (!effect)
+	{
+		return;
+	}
+
+	m_effects.push_front(std::move(effect));
+}
+
+void Player::ApplyEffects()
+{
+	std::ranges::for_each(
+		m_effects,
+		[this](const auto& effect)
+		{
+			effect->Apply(*this);
+		}
+	);
+}
+
+void Player::RemoveExpiredEffects()
+{
+	std::erase_if(
+		m_effects,
+		[](const auto& effect)
+		{
+			return effect->IsExpired();
+		}
+	);
+}
+
 Player::~Player() noexcept
 {
 	std::cout << "Player destroyed.\n";
