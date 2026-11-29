@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace CourseProjectCS.Cards {
@@ -9,6 +10,7 @@ namespace CourseProjectCS.Cards {
         public CardPileType Type { get; }
         public int Count => _cards.Count;
         public BaseCard this[int index] => _cards[index];
+        public ReadOnlySpan<BaseCard> CardsReadOnlySpan => CollectionsMarshal.AsSpan(_cards);
         public CardPile(CardPileType type) {
             Type = type;
         }
