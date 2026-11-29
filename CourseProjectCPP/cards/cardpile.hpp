@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <random>
 #include <memory>
+#include <span>
 
 namespace cards
 {
@@ -59,6 +60,11 @@ public:
 	[[nodiscard]] std::int32_t GetCapacity() const
 	{
 		return static_cast<std::int32_t>(m_cards.capacity());
+	}
+
+	[[nodiscard]] std::span<const std::weak_ptr<BaseCard>> GetCards() const
+	{
+		return m_cards;
 	}
 
 	[[nodiscard]] CardPileType GetCardPileType() const
