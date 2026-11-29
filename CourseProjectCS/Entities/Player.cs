@@ -10,6 +10,7 @@ namespace CourseProjectCS.Entities {
     internal class Player : ITarget {
         private const int MaxHandSize = 10;
         private const int CardTypesCount = 3;
+        private readonly LinkedList<IEffect> _effects = new();
         private readonly CardPile _deck = new CardPile(CardPileType.Deck);
         private readonly CardPile _hand = new CardPile(CardPileType.Hand);
         private readonly CardPile _draw = new CardPile(CardPileType.Draw);
@@ -160,6 +161,33 @@ namespace CourseProjectCS.Entities {
                 return;
 
             CurrentMana = Math.Min(MaxMana, CurrentMana + amount);
+        }
+
+        public void AddEffect(IEffect effect) {
+            if (effect == null)
+                throw new ArgumentNullException();
+
+            _effects.AddFirst(effect);
+        }
+
+        public void ApplyEffects() {
+            foreach (var effect in _effects) {
+                effect.Apply(this);
+            }
+        }
+
+        public void RemoveExpiredEffects() {
+            var current = _effects.First;
+
+            while (current != null) {
+                var next = current.Next;
+
+                if (current.Value.IsExpired) {
+                    _effects.Remove(current);
+                }
+
+                current = next;
+            }
         }
     }
 }
