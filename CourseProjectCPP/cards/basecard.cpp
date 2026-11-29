@@ -173,7 +173,7 @@ std::ostream& operator<<(std::ostream& out, const BaseCard& card)
     return out << card.Describe();
 }
 
-[[nodiscard]] std::optional<std::size_t> GetCardTypeIndex(BaseCard::CardType type)
+std::optional<std::size_t> GetCardTypeIndex(BaseCard::CardType type)
 {
     switch (type)
     {

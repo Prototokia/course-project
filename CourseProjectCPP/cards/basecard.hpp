@@ -15,8 +15,6 @@ namespace entities
 namespace cards
 {
 
-[[nodiscard]] std::optional<std::size_t> GetCardTypeIndex(BaseCard::CardType type);
-
 struct CardMetadata
 {
     std::string flavorText;
@@ -149,5 +147,7 @@ protected:
         return m_isUpgraded;
     }
 };
+
+std::optional<std::size_t> GetCardTypeIndex(BaseCard::CardType type);
 
 }
