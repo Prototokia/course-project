@@ -175,6 +175,30 @@ void Player::PrepareForCombat()
 	return statistics;
 }
 
+[[nodiscard]] std::map<std::string, std::size_t> Player::GetDeckComposition() const
+{
+	std::map<std::string, std::size_t> composition{};
+
+	std::ranges::for_each(
+		m_deck.GetCards(),
+		[&composition](const std::weak_ptr<cards::BaseCard>& weakCard)
+		{
+			auto card = weakCard.lock();
+
+			if (!card)
+			{
+				return;
+			}
+
+			auto cardName = card->GetName();
+
+			composition[std::string{ cardName }]++;
+		}
+	);
+
+	return composition;
+}
+
 Player::~Player() noexcept
 {
 	std::cout << "Player destroyed.\n";

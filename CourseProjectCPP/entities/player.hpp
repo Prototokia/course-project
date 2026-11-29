@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <memory>
 #include <array>
+#include <map>
 #include <cstddef>
 
 namespace entities
@@ -55,6 +56,7 @@ public:
 	void PrepareForCombat();
 
 	[[nodiscard]] std::array<std::size_t, 3> GetDeckStatistics() const;
+	[[nodiscard]] std::map<std::string, std::size_t> GetDeckComposition() const;
 
 	[[nodiscard]] std::int32_t GetMaxHealth() const
 	{
