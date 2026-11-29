@@ -1,5 +1,17 @@
 #include "cardpile.hpp"
 
+namespace
+{
+	template <typename... Handlers>
+	struct Overloaded : Handlers...
+	{
+		using Handlers::operator()...;
+	};
+
+	template <typename... Handlers>
+	Overloaded(Handlers...) -> Overloaded<Handlers...>;
+}
+
 namespace cards
 {
 
@@ -105,6 +117,44 @@ std::weak_ptr<BaseCard> CardPile::FindFirstCard(cards::BaseCard::CardType cardTy
 			}
 
 			return card->GetCardType() == cardType;
+		}
+	);
+
+	if (res == m_cards.end())
+	{
+		return {};
+	}
+
+	return *res;
+}
+
+[[nodiscard]] std::weak_ptr<BaseCard> CardPile::FindFirstCard(CardSearchCriteria criteria) const
+{
+	auto res = std::ranges::find_if(
+		m_cards,
+		[&criteria](const std::weak_ptr<BaseCard>& weakCard)
+		{
+			auto card = weakCard.lock();
+
+			if (!card)
+			{
+				return false;
+			}
+
+			return std::visit(
+				Overloaded
+				{
+					[&card](std::string_view name)
+					{
+						return card->GetName() == name;
+					},
+					[&card](BaseCard::CardType cardType)
+					{
+						return card->GetCardType() == cardType;
+					}
+				},
+				criteria
+			);
 		}
 	);
 
