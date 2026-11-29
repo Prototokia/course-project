@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <optional>
+#include <cstddef>
 #include <string_view>
 
 namespace entities
@@ -12,6 +14,8 @@ namespace entities
 }
 namespace cards
 {
+
+[[nodiscard]] std::optional<std::size_t> GetCardTypeIndex(BaseCard::CardType type);
 
 struct CardMetadata
 {
