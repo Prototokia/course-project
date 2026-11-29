@@ -146,6 +146,35 @@ void Player::PrepareForCombat()
 	}
 }
 
+[[nodiscard]] std::array<std::size_t, 3> Player::GetDeckStatistics() const
+{
+	std::array<std::size_t, 3> statistics{};
+
+	std::ranges::for_each(
+		m_deck.GetCards(),
+		[&statistics](const std::weak_ptr<cards::BaseCard>& weakCard)
+		{
+			auto card = weakCard.lock();
+
+			if (!card)
+			{
+				return;
+			}
+
+			auto index = cards::GetCardTypeIndex(card->GetCardType());
+
+			if (!index)
+			{
+				return;
+			}
+
+			++statistics[*index];
+		}
+	);
+
+	return statistics;
+}
+
 Player::~Player() noexcept
 {
 	std::cout << "Player destroyed.\n";

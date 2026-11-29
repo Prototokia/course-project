@@ -8,6 +8,8 @@
 #include <iostream>
 #include <cstdint>
 #include <memory>
+#include <array>
+#include <cstddef>
 
 namespace entities
 {
@@ -51,6 +53,8 @@ public:
 	bool PlayCard(std::int32_t cardIndex);
 	void AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card);
 	void PrepareForCombat();
+
+	[[nodiscard]] std::array<std::size_t, 3> GetDeckStatistics() const;
 
 	[[nodiscard]] std::int32_t GetMaxHealth() const
 	{
