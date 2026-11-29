@@ -9,6 +9,7 @@ using System.Text;
 namespace CourseProjectCS.Entities {
     internal class Player : ITarget {
         private const int MaxHandSize = 10;
+        private const int CardTypesCount = 3;
         private readonly CardPile _deck = new CardPile(CardPileType.Deck);
         private readonly CardPile _hand = new CardPile(CardPileType.Hand);
         private readonly CardPile _draw = new CardPile(CardPileType.Draw);
@@ -20,6 +21,28 @@ namespace CourseProjectCS.Entities {
         public int MaxCoins { get; private set; }
         public int CurrentCoins { get; private set; }
         public IHealingPolicy HealingPolicy { get; set; } = new StandardHealingPolicy();
+
+        public int[] DeckStatistics {
+            get {
+                int[] statistics = new int[CardTypesCount];
+
+                for (int i = 0; i < _deck.Count; i++) {
+                    switch (_deck[i].Type) {
+                        case CardType.Attack:
+                            statistics[0]++;
+                            break;
+                        case CardType.Skill:
+                            statistics[1]++;
+                            break;
+                        case CardType.Talent:
+                            statistics[2]++;
+                            break;
+                    }
+                }
+
+                return statistics;
+            }
+        }
 
         public Player(int health, int mana, int coins) {
             MaxHealth = health;
