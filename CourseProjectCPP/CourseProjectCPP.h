@@ -18,10 +18,20 @@
 #include "utils/percent.hpp"
 #include "shop/shopcatalog.hpp"
 
-#include <exception>
 #include <iostream>
+#include <algorithm>
+#include <array>
 #include <cstdint>
+#include <functional>
+#include <iterator>
+#include <map>
 #include <memory>
-#include <utility>
+#include <span>
+#include <string>
+#include <string_view>
+#include <variant>
+#include <vector>
+#include <cstddef>
+
 
 // TODO: установите здесь ссылки на дополнительные заголовки, требующиеся для программы.

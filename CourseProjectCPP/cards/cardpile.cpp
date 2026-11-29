@@ -78,56 +78,6 @@ CardPile::~CardPile()
 	std::cout << "CardPile destroyed.\n";
 }
 
-std::weak_ptr<BaseCard> CardPile::FindFirstCard(std::string_view name) const
-{
-	auto res = std::ranges::find_if(
-		m_cards,
-		[name](const std::weak_ptr<BaseCard>& weakCard)
-		{
-			auto card = weakCard.lock();
-
-			if (!card)
-			{
-				return false;
-			}
-
-			return card->GetName() == name;
-		}
-	);
-
-	if (res == m_cards.end())
-	{
-		return {};
-	}
-	
-	return *res;
-}
-
-std::weak_ptr<BaseCard> CardPile::FindFirstCard(cards::BaseCard::CardType cardType) const
-{
-	auto res = std::ranges::find_if(
-		m_cards,
-		[cardType](const std::weak_ptr<BaseCard>& weakCard)
-		{
-			auto card = weakCard.lock();
-
-			if (!card)
-			{
-				return false;
-			}
-
-			return card->GetCardType() == cardType;
-		}
-	);
-
-	if (res == m_cards.end())
-	{
-		return {};
-	}
-
-	return *res;
-}
-
 [[nodiscard]] std::weak_ptr<BaseCard> CardPile::FindFirstCard(CardSearchCriteria criteria) const
 {
 	auto res = std::ranges::find_if(
