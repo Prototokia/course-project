@@ -68,21 +68,11 @@ namespace CourseProjectCS.Cards {
         }
 
         public BaseCard? FindFirstCard(string name) {
-            foreach (var card in _cards) {
-                if (card.Name == name)
-                    return card;
-            }
-
-            return null;
+            return _cards.FirstOrDefault(card => card.Name == name);
         }
 
         public BaseCard? FindFirstCard(CardType cardType) {
-            foreach (var card in _cards) {
-                if (card.Type == cardType)
-                    return card;
-            }
-
-            return null;
+            return _cards.FirstOrDefault(card => card.Type == cardType);
         }
     }
 }
