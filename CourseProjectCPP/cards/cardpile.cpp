@@ -68,42 +68,52 @@ CardPile::~CardPile()
 
 std::weak_ptr<BaseCard> CardPile::FindFirstCard(std::string_view name) const
 {
-	for (std::size_t i = 0; i < m_cards.size(); i++)
+	auto res = std::ranges::find_if(
+		m_cards,
+		[name](const std::weak_ptr<BaseCard>& weakCard)
+		{
+			auto card = weakCard.lock();
+
+			if (!card)
+			{
+				return false;
+			}
+
+			return card->GetName() == name;
+		}
+	);
+
+	if (res == m_cards.end())
 	{
-		auto lockedCard = m_cards[i].lock();
-
-		if (lockedCard == nullptr)
-		{
-			continue;
-		}
-
-		if (lockedCard->GetName() == name)
-		{
-			return m_cards[i];
-		}
+		return {};
 	}
-
-	return std::weak_ptr<BaseCard>{};
+	
+	return *res;
 }
 
 std::weak_ptr<BaseCard> CardPile::FindFirstCard(cards::BaseCard::CardType cardType) const
 {
-	for (std::size_t i = 0; i < m_cards.size(); i++)
+	auto res = std::ranges::find_if(
+		m_cards,
+		[cardType](const std::weak_ptr<BaseCard>& weakCard)
+		{
+			auto card = weakCard.lock();
+
+			if (!card)
+			{
+				return false;
+			}
+
+			return card->GetCardType() == cardType;
+		}
+	);
+
+	if (res == m_cards.end())
 	{
-		auto lockedCard = m_cards[i].lock();
-
-		if (lockedCard == nullptr)
-		{
-			continue;
-		}
-
-		if (lockedCard->GetCardType() == cardType)
-		{
-			return m_cards[i];
-		}
+		return {};
 	}
 
-	return std::weak_ptr<BaseCard>{};
+	return *res;
 }
 
 } // namespace cards
