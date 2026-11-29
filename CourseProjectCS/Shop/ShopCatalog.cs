@@ -79,5 +79,9 @@ namespace CourseProjectCS.Shop {
 
             return result;
         }
+
+        public void SortOffersByPrice() {
+            _offers.Sort((left, right) => left.Price.CompareTo(right.Price));
+        }
     }
 }
