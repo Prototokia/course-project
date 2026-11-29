@@ -74,5 +74,9 @@ namespace CourseProjectCS.Cards {
         public BaseCard? FindFirstCard(CardType cardType) {
             return _cards.FirstOrDefault(card => card.Type == cardType);
         }
+
+        public bool HasCardOfType(CardType cardType) {
+            return _cards.Any(card => card.Type == cardType);
+        }
     }
 }
