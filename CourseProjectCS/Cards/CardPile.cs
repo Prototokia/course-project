@@ -67,14 +67,6 @@ namespace CourseProjectCS.Cards {
             }
         }
 
-        public BaseCard? FindFirstCard(string name) {
-            return _cards.FirstOrDefault(card => card.Name == name);
-        }
-
-        public BaseCard? FindFirstCard(CardType cardType) {
-            return _cards.FirstOrDefault(card => card.Type == cardType);
-        }
-
         public BaseCard? FindFirstCard(CardSearchCriteria criteria) {
             return criteria switch {
                 NameSearchCriteria nameSearchCriteria => _cards.FirstOrDefault(card => card.Name == nameSearchCriteria.Name),

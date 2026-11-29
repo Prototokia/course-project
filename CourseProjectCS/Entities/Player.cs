@@ -21,6 +21,7 @@ namespace CourseProjectCS.Entities {
         public int CurrentMana { get; private set; }
         public int MaxCoins { get; private set; }
         public int CurrentCoins { get; private set; }
+        public Func<int, int, int, int>? HealingFunction { get; set; }
         public IHealingPolicy HealingPolicy { get; set; } = new StandardHealingPolicy();
 
         public int[] DeckStatistics {
@@ -67,6 +68,7 @@ namespace CourseProjectCS.Entities {
             CurrentMana = MaxMana;
             MaxCoins = coins;
             CurrentCoins = MaxCoins;
+            HealingFunction = null;
         }
 
         public override string ToString() {
@@ -90,6 +92,11 @@ namespace CourseProjectCS.Entities {
         public void Heal(int healAmount) {
             if (healAmount < 0) {
                 throw new InvalidAmountException("Количество лечения не может быть отрицательным");
+            }
+
+            if (HealingFunction is not null) {
+                CurrentHealth = HealingFunction(CurrentHealth, MaxHealth, healAmount);
+                return;
             }
 
             CurrentHealth = HealingPolicy.CalculateNewHealth(CurrentHealth, MaxHealth, healAmount);
