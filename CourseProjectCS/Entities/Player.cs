@@ -45,6 +45,21 @@ namespace CourseProjectCS.Entities {
             }
         }
 
+        public SortedDictionary<string, int> DeckComposition {
+            get {
+                SortedDictionary<string, int> composition = new();
+
+                for (int i = 0; i < _deck.Count; i++) {
+                    if (!composition.ContainsKey(_deck[i].Name)) {
+                        composition.Add(_deck[i].Name, 0);
+                    }
+                    composition[_deck[i].Name]++;
+                }
+
+                return composition;
+            }
+        }
+
         public Player(int health, int mana, int coins) {
             MaxHealth = health;
             CurrentHealth = MaxHealth;
