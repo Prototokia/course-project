@@ -14,13 +14,15 @@
 #include <map>
 #include <list>
 #include <cstddef>
+#include <functional>
 
 namespace entities
 {
 
 class Player : public combat::ITarget
 {
-
+public:
+	using HealingFunction = std::function<std::int32_t(std::int32_t, std::int32_t, std::int32_t)>;
 private:
 	static constexpr auto BASE_HEALTH = 0;
 	static constexpr auto BASE_MANA = 0;
@@ -42,6 +44,8 @@ private:
 	std::list<std::unique_ptr<combat::IEffect>> m_effects;
 
 	std::unique_ptr<IHealingPolicy> m_healingPolicy;
+
+	HealingFunction m_healingFunction{};
 
 public:
 	Player(std::int32_t health, std::int32_t mana, std::int32_t coins);
@@ -122,6 +126,11 @@ public:
 		if (!policy) return;
 
 		m_healingPolicy = std::move(policy);
+	}
+
+	void SetHealingFunction(HealingFunction function)
+	{
+		m_healingFunction = std::move(function);
 	}
 };
 

@@ -38,7 +38,14 @@ void Player::Heal(std::int32_t healAmount)
 		throw game::InvalidAmount{ "Healing", healAmount };
 	}
 	
-	m_currentHealth = m_healingPolicy->CalculateNewHealth(m_currentHealth, m_maxHealth, healAmount);
+	if (m_healingFunction)
+	{
+		m_currentHealth = m_healingFunction(m_currentHealth, m_maxHealth, healAmount);
+	}
+	else
+	{
+		m_currentHealth = m_healingPolicy->CalculateNewHealth(m_currentHealth, m_maxHealth, healAmount);
+	}
 }
 
 bool Player::DrawCard()
