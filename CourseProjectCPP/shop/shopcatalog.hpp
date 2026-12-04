@@ -111,5 +111,16 @@ public:
 
 		return result;
 	}
+
+	void SortOffersByPrice()
+	{
+		std::ranges::sort(
+			m_offers,
+			[](const Offer& left, const Offer& right)
+			{
+				return left.price < right.price;
+			}
+		);
+	}
 };
 }

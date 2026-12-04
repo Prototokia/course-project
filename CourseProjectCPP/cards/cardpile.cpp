@@ -1,5 +1,17 @@
 #include "cardpile.hpp"
 
+namespace
+{
+	template <typename... Handlers>
+	struct Overloaded : Handlers...
+	{
+		using Handlers::operator()...;
+	};
+
+	template <typename... Handlers>
+	Overloaded(Handlers...) -> Overloaded<Handlers...>;
+}
+
 namespace cards
 {
 
@@ -66,44 +78,42 @@ CardPile::~CardPile()
 	std::cout << "CardPile destroyed.\n";
 }
 
-std::weak_ptr<BaseCard> CardPile::FindFirstCard(std::string_view name) const
+[[nodiscard]] std::weak_ptr<BaseCard> CardPile::FindFirstCard(CardSearchCriteria criteria) const
 {
-	for (std::size_t i = 0; i < m_cards.size(); i++)
+	auto res = std::ranges::find_if(
+		m_cards,
+		[&criteria](const std::weak_ptr<BaseCard>& weakCard)
+		{
+			auto card = weakCard.lock();
+
+			if (!card)
+			{
+				return false;
+			}
+
+			return std::visit(
+				Overloaded
+				{
+					[&card](std::string_view name)
+					{
+						return card->GetName() == name;
+					},
+					[&card](BaseCard::CardType cardType)
+					{
+						return card->GetCardType() == cardType;
+					}
+				},
+				criteria
+			);
+		}
+	);
+
+	if (res == m_cards.end())
 	{
-		auto lockedCard = m_cards[i].lock();
-
-		if (lockedCard == nullptr)
-		{
-			continue;
-		}
-
-		if (lockedCard->GetName() == name)
-		{
-			return m_cards[i];
-		}
+		return {};
 	}
 
-	return std::weak_ptr<BaseCard>{};
-}
-
-std::weak_ptr<BaseCard> CardPile::FindFirstCard(cards::BaseCard::CardType cardType) const
-{
-	for (std::size_t i = 0; i < m_cards.size(); i++)
-	{
-		auto lockedCard = m_cards[i].lock();
-
-		if (lockedCard == nullptr)
-		{
-			continue;
-		}
-
-		if (lockedCard->GetCardType() == cardType)
-		{
-			return m_cards[i];
-		}
-	}
-
-	return std::weak_ptr<BaseCard>{};
+	return *res;
 }
 
 } // namespace cards

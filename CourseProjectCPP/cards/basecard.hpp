@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <optional>
+#include <cstddef>
 #include <string_view>
 
 namespace entities
@@ -145,5 +147,7 @@ protected:
         return m_isUpgraded;
     }
 };
+
+std::optional<std::size_t> GetCardTypeIndex(BaseCard::CardType type);
 
 }

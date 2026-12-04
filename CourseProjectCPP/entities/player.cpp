@@ -38,7 +38,14 @@ void Player::Heal(std::int32_t healAmount)
 		throw game::InvalidAmount{ "Healing", healAmount };
 	}
 	
-	m_currentHealth = m_healingPolicy->CalculateNewHealth(m_currentHealth, m_maxHealth, healAmount);
+	if (m_healingFunction)
+	{
+		m_currentHealth = m_healingFunction(m_currentHealth, m_maxHealth, healAmount);
+	}
+	else
+	{
+		m_currentHealth = m_healingPolicy->CalculateNewHealth(m_currentHealth, m_maxHealth, healAmount);
+	}
 }
 
 bool Player::DrawCard()
@@ -144,6 +151,91 @@ void Player::PrepareForCombat()
 
 		m_draw.AddCard(std::weak_ptr<cards::BaseCard>{ card });
 	}
+}
+
+[[nodiscard]] std::array<std::size_t, 3> Player::GetDeckStatistics() const
+{
+	std::array<std::size_t, 3> statistics{};
+
+	std::ranges::for_each(
+		m_deck.GetCards(),
+		[&statistics](const std::weak_ptr<cards::BaseCard>& weakCard)
+		{
+			auto card = weakCard.lock();
+
+			if (!card)
+			{
+				return;
+			}
+
+			auto index = cards::GetCardTypeIndex(card->GetCardType());
+
+			if (!index)
+			{
+				return;
+			}
+
+			++statistics[*index];
+		}
+	);
+
+	return statistics;
+}
+
+[[nodiscard]] std::map<std::string, std::size_t> Player::GetDeckComposition() const
+{
+	std::map<std::string, std::size_t> composition{};
+
+	std::ranges::for_each(
+		m_deck.GetCards(),
+		[&composition](const std::weak_ptr<cards::BaseCard>& weakCard)
+		{
+			auto card = weakCard.lock();
+
+			if (!card)
+			{
+				return;
+			}
+
+			auto cardName = card->GetName();
+
+			composition[std::string{ cardName }]++;
+		}
+	);
+
+	return composition;
+}
+
+void Player::AddEffect(std::unique_ptr<combat::IEffect> effect)
+{
+	if (!effect)
+	{
+		return;
+	}
+
+	m_effects.push_front(std::move(effect));
+}
+
+void Player::ApplyEffects()
+{
+	std::ranges::for_each(
+		m_effects,
+		[this](const auto& effect)
+		{
+			effect->Apply(*this);
+		}
+	);
+}
+
+void Player::RemoveExpiredEffects()
+{
+	std::erase_if(
+		m_effects,
+		[](const auto& effect)
+		{
+			return effect->IsExpired();
+		}
+	);
 }
 
 Player::~Player() noexcept
