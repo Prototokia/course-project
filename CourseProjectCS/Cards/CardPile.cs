@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace CourseProjectCS.Cards {
@@ -9,6 +10,7 @@ namespace CourseProjectCS.Cards {
         public CardPileType Type { get; }
         public int Count => _cards.Count;
         public BaseCard this[int index] => _cards[index];
+        public ReadOnlySpan<BaseCard> CardsReadOnlySpan => CollectionsMarshal.AsSpan(_cards);
         public CardPile(CardPileType type) {
             Type = type;
         }
@@ -65,22 +67,18 @@ namespace CourseProjectCS.Cards {
             }
         }
 
-        public BaseCard? FindFirstCard(string name) {
-            foreach (var card in _cards) {
-                if (card.Name == name)
-                    return card;
-            }
+        public BaseCard? FindFirstCard(CardSearchCriteria criteria) {
+            return criteria switch {
+                NameSearchCriteria nameSearchCriteria => _cards.FirstOrDefault(card => card.Name == nameSearchCriteria.Name),
 
-            return null;
+                TypeSearchCriteria typeSearchCriteria => _cards.FirstOrDefault(card => card.Type == typeSearchCriteria.Type),
+
+                _ => throw new ArgumentException("Неизвестный критерий поиска", nameof(criteria))
+            };
         }
 
-        public BaseCard? FindFirstCard(CardType cardType) {
-            foreach (var card in _cards) {
-                if (card.Type == cardType)
-                    return card;
-            }
-
-            return null;
+        public bool HasCardOfType(CardType cardType) {
+            return _cards.Any(card => card.Type == cardType);
         }
     }
 }

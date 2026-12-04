@@ -9,6 +9,8 @@ using System.Text;
 namespace CourseProjectCS.Entities {
     internal class Player : ITarget {
         private const int MaxHandSize = 10;
+        private const int CardTypesCount = 3;
+        private readonly LinkedList<IEffect> _effects = new();
         private readonly CardPile _deck = new CardPile(CardPileType.Deck);
         private readonly CardPile _hand = new CardPile(CardPileType.Hand);
         private readonly CardPile _draw = new CardPile(CardPileType.Draw);
@@ -19,7 +21,45 @@ namespace CourseProjectCS.Entities {
         public int CurrentMana { get; private set; }
         public int MaxCoins { get; private set; }
         public int CurrentCoins { get; private set; }
+        public Func<int, int, int, int>? HealingFunction { get; set; }
         public IHealingPolicy HealingPolicy { get; set; } = new StandardHealingPolicy();
+
+        public int[] DeckStatistics {
+            get {
+                int[] statistics = new int[CardTypesCount];
+
+                for (int i = 0; i < _deck.Count; i++) {
+                    switch (_deck[i].Type) {
+                        case CardType.Attack:
+                            statistics[0]++;
+                            break;
+                        case CardType.Skill:
+                            statistics[1]++;
+                            break;
+                        case CardType.Talent:
+                            statistics[2]++;
+                            break;
+                    }
+                }
+
+                return statistics;
+            }
+        }
+
+        public SortedDictionary<string, int> DeckComposition {
+            get {
+                SortedDictionary<string, int> composition = new();
+
+                for (int i = 0; i < _deck.Count; i++) {
+                    if (!composition.ContainsKey(_deck[i].Name)) {
+                        composition.Add(_deck[i].Name, 0);
+                    }
+                    composition[_deck[i].Name]++;
+                }
+
+                return composition;
+            }
+        }
 
         public Player(int health, int mana, int coins) {
             MaxHealth = health;
@@ -28,6 +68,7 @@ namespace CourseProjectCS.Entities {
             CurrentMana = MaxMana;
             MaxCoins = coins;
             CurrentCoins = MaxCoins;
+            HealingFunction = null;
         }
 
         public override string ToString() {
@@ -51,6 +92,11 @@ namespace CourseProjectCS.Entities {
         public void Heal(int healAmount) {
             if (healAmount < 0) {
                 throw new InvalidAmountException("Количество лечения не может быть отрицательным");
+            }
+
+            if (HealingFunction is not null) {
+                CurrentHealth = HealingFunction(CurrentHealth, MaxHealth, healAmount);
+                return;
             }
 
             CurrentHealth = HealingPolicy.CalculateNewHealth(CurrentHealth, MaxHealth, healAmount);
@@ -137,6 +183,33 @@ namespace CourseProjectCS.Entities {
                 return;
 
             CurrentMana = Math.Min(MaxMana, CurrentMana + amount);
+        }
+
+        public void AddEffect(IEffect effect) {
+            if (effect == null)
+                throw new ArgumentNullException();
+
+            _effects.AddFirst(effect);
+        }
+
+        public void ApplyEffects() {
+            foreach (var effect in _effects) {
+                effect.Apply(this);
+            }
+        }
+
+        public void RemoveExpiredEffects() {
+            var current = _effects.First;
+
+            while (current != null) {
+                var next = current.Next;
+
+                if (current.Value.IsExpired) {
+                    _effects.Remove(current);
+                }
+
+                current = next;
+            }
         }
     }
 }
