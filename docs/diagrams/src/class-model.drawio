@@ -845,6 +845,11 @@
             <mxPoint x="210" y="360" as="targetPoint" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="B53wGqG-pQbZ2oe1Ei8q-1" connectable="0" parent="w-9fKwZET_c7R4RsCpTu-40" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="catalog" vertex="1">
+          <mxGeometry relative="1" x="0.4622" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="w-9fKwZET_c7R4RsCpTu-41" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;1&lt;/b&gt;&lt;/span&gt;" vertex="1">
           <mxGeometry height="30" width="60" x="140" y="375" as="geometry" />
         </mxCell>
