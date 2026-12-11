@@ -5,7 +5,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="ALRi1_m9mLN4FVNPvma3-1" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Player" vertex="1">
-          <mxGeometry height="450" width="240" x="80" y="120" as="geometry" />
+          <mxGeometry height="476" width="240" x="80" y="120" as="geometry" />
         </mxCell>
         <mxCell id="ALRi1_m9mLN4FVNPvma3-2" parent="ALRi1_m9mLN4FVNPvma3-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- maxHealth: int" vertex="1">
           <mxGeometry height="26" width="240" y="26" as="geometry" />
@@ -57,6 +57,9 @@
         </mxCell>
         <mxCell id="ALRi1_m9mLN4FVNPvma3-26" parent="ALRi1_m9mLN4FVNPvma3-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ GainMana(amount: int): void" vertex="1">
           <mxGeometry height="26" width="240" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="7p4ZqMYdykUwvb_EkXen-1" parent="ALRi1_m9mLN4FVNPvma3-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ GainCoins(amount: int): void" vertex="1">
+          <mxGeometry height="26" width="240" y="450" as="geometry" />
         </mxCell>
         <mxCell id="ALRi1_m9mLN4FVNPvma3-16" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="CardPile" vertex="1">
           <mxGeometry height="164" width="250" x="450" y="210" as="geometry" />
