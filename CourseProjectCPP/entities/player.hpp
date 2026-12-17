@@ -3,6 +3,7 @@
 #include "cards/cardpile.hpp"
 #include "combat/itarget.hpp"
 #include "combat/ieffect.hpp"
+#include "combat/ieffectreceiver.hpp"
 #include "policies/ihealingpolicy.hpp"
 #include "cards/basecard.hpp"
 
@@ -19,7 +20,7 @@
 namespace entities
 {
 
-class Player : public combat::ITarget
+class Player : public combat::ITarget, public::combat::IEffectReceiver
 {
 public:
 	using HealingFunction = std::function<std::int32_t(std::int32_t, std::int32_t, std::int32_t)>;
@@ -64,9 +65,9 @@ public:
 	void AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card);
 	void PrepareForCombat();
 
-	void AddEffect(std::unique_ptr<combat::IEffect> effect);
-	void ApplyEffects();
-	void RemoveExpiredEffects();
+	void AddEffect(std::unique_ptr<combat::IEffect> effect) override;
+	void ApplyEffects() override;
+	void RemoveExpiredEffects() override;
 
 	[[nodiscard]] std::array<std::size_t, 3> GetDeckStatistics() const;
 	[[nodiscard]] std::map<std::string, std::size_t> GetDeckComposition() const;
