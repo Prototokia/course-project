@@ -14,9 +14,9 @@ public:
 
 	virtual void AddEffect(std::unique_ptr<IEffect> effect) = 0;
 
-	virtual void ApplyEffect() = 0;
+	virtual void ApplyEffects() = 0;
 
-	virtual void RemoveExpiredCard() = 0;
+	virtual void RemoveExpiredEffects() = 0;
 };
 
 }
