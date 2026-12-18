@@ -16,7 +16,7 @@ BaseEffect::BaseEffect(DurationType durationType, int remainingTurns)
 
 	switch (durationType)
 	{
-		case DurationType::Turns:
+		case DurationType::eTurns:
 		{
 			if (m_remainingTurns <= 0)
 			{
@@ -24,7 +24,7 @@ BaseEffect::BaseEffect(DurationType durationType, int remainingTurns)
 			}
 			break;
 		}
-		case DurationType::UntilCombatEnd:
+		case DurationType::eUntilCombatEnd:
 			m_remainingTurns = 0;
 			break;
 		default:
@@ -39,12 +39,12 @@ bool BaseEffect::IsExpired(bool isCombatEnd) const noexcept
 		return true;
 	}
 
-	return m_durationType == DurationType::Turns && m_remainingTurns == 0;
+	return m_durationType == DurationType::eTurns && m_remainingTurns == 0;
 }
 
 void BaseEffect::AdvanceTurn() noexcept
 {
-	if (m_durationType == DurationType::Turns && m_remainingTurns > 0)
+	if (m_durationType == DurationType::eTurns && m_remainingTurns > 0)
 	{
 		m_remainingTurns--;
 	}
