@@ -1,0 +1,22 @@
+#include "intents/attackintent.hpp"
+
+#include <stdexcept>
+
+namespace combat
+{
+
+AttackIntent::AttackIntent(int damage)
+    : m_damage{ damage }
+{
+    if (damage < 0)
+    {
+        throw std::invalid_argument("Damage cannot be negative.");
+    }
+}
+
+void AttackIntent::Execute(entities::Enemy& enemy, ITarget& target)
+{
+    target.TakeDamage(m_damage);
+}
+
+}
