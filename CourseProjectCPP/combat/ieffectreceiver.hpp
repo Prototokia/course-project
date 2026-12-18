@@ -1,6 +1,6 @@
 #pragma once
 
-#include "combat/ieffect.hpp"
+#include "combat/baseeffect.hpp"
 
 #include <memory>
 
@@ -12,11 +12,11 @@ class IEffectReceiver
 public:
 	virtual ~IEffectReceiver() noexcept = default;
 
-	virtual void AddEffect(std::unique_ptr<IEffect> effect) = 0;
+	virtual void AddEffect(std::unique_ptr<BaseEffect> effect) = 0;
 
 	virtual void ApplyEffects() = 0;
 
-	virtual void RemoveExpiredEffects() = 0;
+	virtual void RemoveExpiredEffects(bool isCombatEnd = false) = 0;
 };
 
 }

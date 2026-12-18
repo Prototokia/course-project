@@ -206,7 +206,7 @@ void Player::PrepareForCombat()
 	return composition;
 }
 
-void Player::AddEffect(std::unique_ptr<combat::IEffect> effect)
+void Player::AddEffect(std::unique_ptr<combat::BaseEffect> effect)
 {
 	if (!effect)
 	{
@@ -227,13 +227,27 @@ void Player::ApplyEffects()
 	);
 }
 
-void Player::RemoveExpiredEffects()
+void Player::RemoveExpiredEffects(bool isCombatEnd)
 {
+	if (!isCombatEnd)
+	{
+		std::ranges::for_each(
+			m_effects,
+			[](auto& effect)
+			{
+				if (effect)
+				{
+					effect->AdvanceTurn();
+				}
+			}
+		);
+	}
+
 	std::erase_if(
 		m_effects,
-		[](const auto& effect)
+		[isCombatEnd](const auto& effect)
 		{
-			return effect->IsExpired();
+			return !effect || effect->IsExpired(isCombatEnd);
 		}
 	);
 }
