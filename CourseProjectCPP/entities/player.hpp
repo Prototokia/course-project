@@ -20,10 +20,11 @@
 namespace entities
 {
 
-class Player : public combat::ITarget, public::combat::IEffectReceiver
+class Player : public combat::ITarget, public combat::IEffectReceiver
 {
 private:
 	static constexpr int BASE_HEALTH = 0;
+	static constexpr int BASE_BLOCK = 0;
 	static constexpr int BASE_MANA = 0;
 	static constexpr int BASE_COINS = 0;
 	static constexpr int BASE_CAPACITY = 1;
@@ -31,9 +32,12 @@ private:
 
 	int m_maxHealth{ BASE_HEALTH };
 	int m_currentHealth{ BASE_HEALTH };
+
 	int m_maxMana{ BASE_MANA };
 	int m_currentMana{ BASE_MANA };
+
 	int m_coins{ BASE_COINS };
+	int m_block{ BASE_BLOCK };
 
 	cards::CardPile m_deck{ cards::CardPile::CardPileType::eDeck, BASE_CAPACITY };
 	cards::CardPile m_hand{ cards::CardPile::CardPileType::eHand, BASE_CAPACITY };
@@ -51,10 +55,20 @@ public:
 	Player& operator=(const Player&) = delete;
 	Player& operator=(Player&&)      = delete;
 
-	~Player() noexcept override;
+	~Player() noexcept override = default;
 
 	void TakeDamage(int damageAmount) override;
 	void Heal(int healAmount);
+
+	void GainMana(int manaAmount);
+	bool TrySpendMana(int manaAmount);
+
+	void GainCoins(int coinsAmount);
+	bool TrySpendCoins(int coinsAmount);
+
+	void GainBlock(int blockAmout);
+	void ResetBlock();
+
 	bool DrawCard();
 	bool PlayCard(int cardIndex);
 	void AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card);
@@ -89,6 +103,11 @@ public:
 	[[nodiscard]] int GetCoins() const
 	{
 		return m_coins;
+	}
+
+	[[nodiscard]] int GetBlock() const
+	{
+		return m_block;
 	}
 };
 
