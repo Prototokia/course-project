@@ -210,7 +210,22 @@ bool Player::PlayCard(int cardIndex, combat::ITarget& target)
 
 void Player::StartTurn(int cardsToDraw)
 {
+	if (cardsToDraw < 0)
+	{
+		throw std::invalid_argument("Number of cards to draw cannot be negative.");
+	}
 
+	m_currentHealth = m_maxMana;
+
+	ResetBlock();
+
+	for (int i = 0; i < cardsToDraw; i++)
+	{
+		if (!DrawCard())
+		{
+			break;
+		}
+	}
 }
 
 void Player::EndTurn()
