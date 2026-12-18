@@ -241,17 +241,24 @@ void Player::AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card)
 
 void Player::PrepareForCombat()
 {
-	for (std::int32_t i = 0; i < m_deck.GetCount(); i++) 
+	m_hand.Clear();
+	m_discard.Clear();
+	m_draw.Clear();
+
+	for (const auto& card : m_ownedCards)
 	{
-		auto card = m_deck.GetCardAt(i).lock();
-
-		if (!card) 
+		if (card)
 		{
-			continue;
+			card->ResetCombatUsage();
 		}
-
-		m_draw.AddCard(std::weak_ptr<cards::BaseCard>{ card });
 	}
+
+	for (const auto& weakCard : m_deck.GetCards())
+	{
+		m_draw.AddCard(weakCard);
+	}
+
+	m_draw.Shuffle();
 }
 
 [[nodiscard]] std::map<std::string, std::size_t> Player::GetDeckComposition() const
