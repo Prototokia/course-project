@@ -8,14 +8,10 @@
 #include "combat/baseeffect.hpp"
 
 #include <iostream>
-#include <cstdint>
-#include <algorithm>
 #include <memory>
-#include <array>
 #include <map>
 #include <list>
 #include <cstddef>
-#include <functional>
 #include <limits>
 #include <stdexcept>
 
