@@ -5,6 +5,8 @@
 #include <iostream>
 #include <cstdint>
 #include <random>
+#include <algorithm>
+#include <vector>
 #include <memory>
 #include <span>
 
@@ -27,6 +29,8 @@ private:
 
 	CardPileType m_type{ CardPileType::eNone };
 
+	void RemoveExpiredCards();
+
 public:
 	CardPile(CardPileType cardPileType, int capacity);
 
@@ -40,15 +44,34 @@ public:
 
 	void Shuffle();
 	void AddCard(std::weak_ptr<BaseCard> card);
-	void RemoveExpiredCards();
 	std::weak_ptr<BaseCard> RemoveCardAt(int index);
 	std::weak_ptr<BaseCard> DrawCard();
 
 	[[nodiscard]] std::weak_ptr<BaseCard> GetCardAt(int index) const
 	{
-		if (index < 0 || static_cast<std::size_t>(index) >= m_cards.size()) return {};
+		if (index < 0)
+		{
+			return {};
+		}
 
-		return m_cards[static_cast<std::size_t>(index)];
+		int currentIndex = 0;
+
+		for (const auto& card : m_cards)
+		{
+			if (card.expired())
+			{
+				continue;
+			}
+
+			if (currentIndex == index)
+			{
+				return card;
+			}
+
+			++currentIndex;
+		}
+
+		return {};
 	}
 
 	[[nodiscard]] int GetCount() const
