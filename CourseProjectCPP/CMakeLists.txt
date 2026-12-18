@@ -33,8 +33,8 @@ add_executable (CourseProjectCPP
     #Entities
     "entities/player.cpp"
     "entities/player.hpp"
-    "entities/coins.hpp"
-    "entities/coins.cpp"
+    "entities/enemy.hpp"
+    "entities/enemy.cpp"
 
     #Combat
     "combat/idamagedealer.hpp"
@@ -42,6 +42,19 @@ add_executable (CourseProjectCPP
     "combat/ieffectreceiver.hpp"
     "combat/baseeffect.hpp"
     "combat/baseeffect.cpp"
+
+    #Intents
+    "combat/iintent.hpp"
+    "combat/intents/attackintent.hpp"
+    "combat/intents/attackintent.cpp"
+    "combat/intents/blockintent.hpp"
+    "combat/intents/blockintent.cpp"
+    "combat/intents/healintent.hpp"
+    "combat/intents/healintent.cpp"
+    "combat/intents/applyeffectintent.hpp"
+    "combat/intents/applyeffectintent.cpp"
+    "combat/intents/compositeintent.hpp"
+    "combat/intents/compositeintent.cpp"
 
     #Effects
     "combat/effects/weaknesseffect.hpp"
