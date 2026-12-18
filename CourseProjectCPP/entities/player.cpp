@@ -5,17 +5,31 @@
 namespace entities
 {
 
-Player::Player(std::int32_t health, std::int32_t mana, std::int32_t coins)
+Player::Player(int health, int mana, int coins)
 	: m_maxHealth{ health }
 	, m_maxMana{ mana }
 	, m_coins{ coins }
 	, m_currentHealth{ health }
 	, m_currentMana{ mana }
-	, m_healingPolicy{std::make_unique<StandardHealingPolicy>()}
-{}
+{
+	if (health <= 0)
+	{
+		throw std::invalid_argument("Maximum health must be positive.");
+	}
+
+	if (mana < 0)
+	{
+		throw std::invalid_argument("Mana must be positive.");
+	}
+
+	if (coins < 0)
+	{
+		throw std::invalid_argument("Coins amount must be positive.");
+	}
+}
 
 
-void Player::TakeDamage(std::int32_t damageAmount)
+void Player::TakeDamage(int damageAmount)
 {
 	if (damageAmount < 0)
 	{
@@ -31,21 +45,13 @@ void Player::TakeDamage(std::int32_t damageAmount)
 	}
 }
 
-void Player::Heal(std::int32_t healAmount)
+void Player::Heal(int healAmount)
 {
 	if (healAmount < 0)
 	{
 		throw game::InvalidAmount{ "Healing", healAmount };
 	}
 	
-	if (m_healingFunction)
-	{
-		m_currentHealth = m_healingFunction(m_currentHealth, m_maxHealth, healAmount);
-	}
-	else
-	{
-		m_currentHealth = m_healingPolicy->CalculateNewHealth(m_currentHealth, m_maxHealth, healAmount);
-	}
 }
 
 bool Player::DrawCard()
@@ -100,7 +106,7 @@ bool Player::DrawCard()
 	}
 }
 
-bool Player::PlayCard(std::int32_t cardIndex)
+bool Player::PlayCard(int cardIndex)
 {
 	if (cardIndex < 0 || cardIndex >= m_hand.GetCount())
 	{
@@ -151,35 +157,6 @@ void Player::PrepareForCombat()
 
 		m_draw.AddCard(std::weak_ptr<cards::BaseCard>{ card });
 	}
-}
-
-[[nodiscard]] std::array<std::size_t, 3> Player::GetDeckStatistics() const
-{
-	std::array<std::size_t, 3> statistics{};
-
-	std::ranges::for_each(
-		m_deck.GetCards(),
-		[&statistics](const std::weak_ptr<cards::BaseCard>& weakCard)
-		{
-			auto card = weakCard.lock();
-
-			if (!card)
-			{
-				return;
-			}
-
-			auto index = cards::GetCardTypeIndex(card->GetCardType());
-
-			if (!index)
-			{
-				return;
-			}
-
-			++statistics[*index];
-		}
-	);
-
-	return statistics;
 }
 
 [[nodiscard]] std::map<std::string, std::size_t> Player::GetDeckComposition() const
@@ -250,11 +227,6 @@ void Player::RemoveExpiredEffects(bool isCombatEnd)
 			return !effect || effect->IsExpired(isCombatEnd);
 		}
 	);
-}
-
-Player::~Player() noexcept
-{
-	std::cout << "Player destroyed.\n";
 }
 
 } // namespace entities
