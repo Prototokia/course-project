@@ -4,11 +4,11 @@
 
 #include <iostream>
 #include <cstdint>
-#include <algorithm>
 #include <random>
+#include <algorithm>
+#include <vector>
 #include <memory>
 #include <span>
-#include <variant>
 
 namespace cards
 {
@@ -29,40 +29,65 @@ private:
 
 	CardPileType m_type{ CardPileType::eNone };
 
+	void RemoveExpiredCards();
+
 public:
-	CardPile(CardPileType cardPileType, std::int32_t capacity);
+	CardPile(CardPileType cardPileType, int capacity);
 
 	CardPile()                           = delete;
 	CardPile(const CardPile&)            = delete;
 	CardPile(CardPile&&)                 = delete;
 	CardPile& operator=(const CardPile&) = delete;
 	CardPile& operator=(CardPile&&)      = delete;
-	~CardPile() noexcept;
+
+	~CardPile() noexcept = default;
 
 	void Shuffle();
 	void AddCard(std::weak_ptr<BaseCard> card);
-	std::weak_ptr<BaseCard> RemoveCardAt(std::int32_t index);
+	std::weak_ptr<BaseCard> RemoveCardAt(int index);
 	std::weak_ptr<BaseCard> DrawCard();
 
-	using CardSearchCriteria = std::variant<std::string_view, BaseCard::CardType>;
-
-	[[nodiscard]] std::weak_ptr<BaseCard> FindFirstCard(CardSearchCriteria criteria) const;
-
-	[[nodiscard]] std::weak_ptr<BaseCard> GetCardAt(std::int32_t index) const
+	[[nodiscard]] std::weak_ptr<BaseCard> GetCardAt(int index) const
 	{
-		if (index < 0 || static_cast<std::size_t>(index) >= m_cards.size()) return {};
+		if (index < 0)
+		{
+			return {};
+		}
 
-		return m_cards[static_cast<std::size_t>(index)];
+		int currentIndex = 0;
+
+		for (const auto& card : m_cards)
+		{
+			if (card.expired())
+			{
+				continue;
+			}
+
+			if (currentIndex == index)
+			{
+				return card;
+			}
+
+			++currentIndex;
+		}
+
+		return {};
 	}
 
-	[[nodiscard]] std::int32_t GetCount() const
+	[[nodiscard]] int GetCount() const
 	{
-		return static_cast<std::int32_t>(m_cards.size());
+		return static_cast<int>(std::ranges::count_if(
+				m_cards,
+				[](const std::weak_ptr<BaseCard>& card)
+				{
+					return !card.expired();
+				}
+			));
 	}
 
-	[[nodiscard]] std::int32_t GetCapacity() const
+	[[nodiscard]] int GetCapacity() const
 	{
-		return static_cast<std::int32_t>(m_cards.capacity());
+		return static_cast<int>(m_cards.capacity());
 	}
 
 	[[nodiscard]] std::span<const std::weak_ptr<BaseCard>> GetCards() const
