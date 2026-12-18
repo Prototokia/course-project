@@ -49,9 +49,12 @@ void Player::Heal(int healAmount)
 {
 	if (healAmount < 0)
 	{
-		throw game::InvalidAmount{ "Healing", healAmount };
+		throw std::invalid_argument("Heal amount must be positive.");
 	}
 	
+	const int availableHealth = m_maxHealth - m_currentHealth;
+
+	m_currentHealth += std::min(healAmount, availableHealth);
 }
 
 bool Player::DrawCard()
