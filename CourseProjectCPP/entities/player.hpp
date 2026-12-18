@@ -3,7 +3,6 @@
 #include "cards/cardpile.hpp"
 #include "combat/itarget.hpp"
 #include "combat/ieffectreceiver.hpp"
-#include "policies/ihealingpolicy.hpp"
 #include "cards/basecard.hpp"
 #include "combat/baseeffect.hpp"
 
