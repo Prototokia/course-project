@@ -46,6 +46,7 @@ public:
 	void AddCard(std::weak_ptr<BaseCard> card);
 	std::weak_ptr<BaseCard> RemoveCardAt(int index);
 	std::weak_ptr<BaseCard> DrawCard();
+	void Clear() noexcept;
 
 	[[nodiscard]] std::weak_ptr<BaseCard> GetCardAt(int index) const
 	{

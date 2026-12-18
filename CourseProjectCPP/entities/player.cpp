@@ -142,54 +142,43 @@ void Player::ResetBlock() noexcept
 
 bool Player::DrawCard()
 {
-	while (true)
+	if (m_draw.GetCount() == 0)
 	{
-		if (m_draw.GetCount() == 0)
+		if (m_discard.GetCount() == 0)
 		{
-			if (m_discard.GetCount() == 0)
+			return false;
+		}
+
+		while (m_discard.GetCount() > 0)
+		{
+			auto recycledCard = m_discard.DrawCard();
+
+			if (!recycledCard.expired())
 			{
-				std::cout << "Both draw and discard piles are empty! Cannot draw.\n";
-
-				return false;
-			}
-
-			while (m_discard.GetCount() > 0)
-			{
-				auto recycledCard = m_discard.DrawCard();
-
-				if (recycledCard.expired())
-				{
-					std::cout << "Skipping expired card reference.\n";
-					continue;
-				}
-
 				m_draw.AddCard(std::move(recycledCard));
 			}
-
-			m_draw.Shuffle();
 		}
 
-		auto drawnCard = m_draw.DrawCard();
-
-		if (drawnCard.expired())
-		{
-			std::cout << "Skipping expired card reference.\n";
-			continue;
-		}
-
-		if (m_hand.GetCount() >= MAX_HAND_SIZE)
-		{
-			std::cout << "Hand is full.\n";
-
-			m_discard.AddCard(std::move(drawnCard));
-		}
-		else
-		{
-			m_hand.AddCard(std::move(drawnCard));
-		}
-
-		return true;
+		m_draw.Shuffle();
 	}
+
+	auto drawnCard = m_draw.DrawCard();
+
+	if (drawnCard.expired())
+	{
+		return false;
+	}
+
+	if (m_hand.GetCount() >= MAX_HAND_SIZE)
+	{
+		m_discard.AddCard(std::move(drawnCard));
+	}
+	else
+	{
+		m_hand.AddCard(std::move(drawnCard));
+	}
+
+	return true;
 }
 
 bool Player::PlayCard(int cardIndex)
@@ -227,22 +216,38 @@ void Player::AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card)
 		return;
 	}
 
-	m_deck.AddCard(std::weak_ptr<cards::BaseCard>{ card });;
+	const auto alreadyOwned = std::ranges::find(m_ownedCards, card);
+
+	if (alreadyOwned != m_ownedCards.end())
+	{
+		return;
+	}
+
+	m_ownedCards.push_back(card);
+
+	m_deck.AddCard(std::weak_ptr<cards::BaseCard>{ card });
 }
 
 void Player::PrepareForCombat()
 {
-	for (std::int32_t i = 0; i < m_deck.GetCount(); i++) 
+	m_hand.Clear();
+	m_discard.Clear();
+	m_draw.Clear();
+
+	for (const auto& card : m_ownedCards)
 	{
-		auto card = m_deck.GetCardAt(i).lock();
-
-		if (!card) 
+		if (card)
 		{
-			continue;
+			card->ResetCombatUsage();
 		}
-
-		m_draw.AddCard(std::weak_ptr<cards::BaseCard>{ card });
 	}
+
+	for (const auto& weakCard : m_deck.GetCards())
+	{
+		m_draw.AddCard(weakCard);
+	}
+
+	m_draw.Shuffle();
 }
 
 [[nodiscard]] std::map<std::string, std::size_t> Player::GetDeckComposition() const
