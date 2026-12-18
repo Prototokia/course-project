@@ -40,6 +40,7 @@ public:
 
 	void Shuffle();
 	void AddCard(std::weak_ptr<BaseCard> card);
+	void RemoveExpiredCards();
 	std::weak_ptr<BaseCard> RemoveCardAt(int index);
 	std::weak_ptr<BaseCard> DrawCard();
 
