@@ -16,6 +16,8 @@
 #include <list>
 #include <cstddef>
 #include <functional>
+#include <limits>
+#include <stdexcept>
 
 namespace entities
 {
@@ -67,7 +69,7 @@ public:
 	bool TrySpendCoins(int coinsAmount);
 
 	void GainBlock(int blockAmout);
-	void ResetBlock();
+	void ResetBlock() noexcept;
 
 	bool DrawCard();
 	bool PlayCard(int cardIndex);

@@ -28,7 +28,6 @@ Player::Player(int health, int mana, int coins)
 	}
 }
 
-
 void Player::TakeDamage(int damageAmount)
 {
 	if (damageAmount < 0)
@@ -55,6 +54,90 @@ void Player::Heal(int healAmount)
 	const int availableHealth = m_maxHealth - m_currentHealth;
 
 	m_currentHealth += std::min(healAmount, availableHealth);
+}
+
+void Player::GainMana(int manaAmount)
+{
+	if (manaAmount < 0)
+	{
+		throw std::invalid_argument("Mana amount must be positive.");
+	}
+
+	if (manaAmount > std::numeric_limits<int>::max() - m_currentMana)
+	{
+		throw std::overflow_error("Mana overflow.");
+	}
+
+	m_currentMana += manaAmount;
+}
+
+bool Player::TrySpendMana(int manaAmount)
+{
+	if (manaAmount < 0)
+	{
+		throw std::invalid_argument("Mana amount must be positive.");
+	}
+
+	if (manaAmount > m_currentMana)
+	{
+		return false;
+	}
+
+	m_currentMana -= manaAmount;
+
+	return true;
+}
+
+void Player::GainCoins(int coinsAmount)
+{
+	if (coinsAmount < 0)
+	{
+		throw std::invalid_argument("Coins amount must be positive.");
+	}
+
+	if (coinsAmount > std::numeric_limits<int>::max() - m_coins)
+	{
+		throw std::overflow_error("Coins overflow.");
+	}
+
+	m_coins += coinsAmount;
+}
+
+bool Player::TrySpendCoins(int coinsAmount)
+{
+	if (coinsAmount < 0)
+	{
+		throw std::invalid_argument("Coins amount must be positive.");
+	}
+
+	if (coinsAmount > m_coins)
+	{
+		return false;
+	}
+
+	m_coins -= coinsAmount;
+
+	return true;
+}
+
+void Player::GainBlock(int blockAmount)
+{
+	if (blockAmount < 0)
+	{
+		throw std::invalid_argument("Block amount must be positive.");
+	}
+
+	if (blockAmount > std::numeric_limits<int>::max() - m_block)
+	{
+		throw std::overflow_error("Block overflow.");
+	}
+
+	m_block += blockAmount;
+}
+
+void Player::ResetBlock() noexcept
+{
+	m_block = 0;
 }
 
 bool Player::DrawCard()
