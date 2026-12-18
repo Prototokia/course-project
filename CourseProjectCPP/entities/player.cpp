@@ -164,6 +164,11 @@ bool Player::DrawCard()
 
 	auto drawnCard = m_draw.DrawCard();
 
+	if (drawnCard.expired())
+	{
+		return false;
+	}
+
 	if (m_hand.GetCount() >= MAX_HAND_SIZE)
 	{
 		m_discard.AddCard(std::move(drawnCard));
@@ -220,7 +225,7 @@ void Player::AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card)
 
 	m_ownedCards.push_back(card);
 
-	m_deck.AddCard(std::weak_ptr<cards::BaseCard>{ card });;
+	m_deck.AddCard(std::weak_ptr<cards::BaseCard>{ card });
 }
 
 void Player::PrepareForCombat()
