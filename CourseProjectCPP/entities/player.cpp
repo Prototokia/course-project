@@ -7,10 +7,10 @@ namespace entities
 
 Player::Player(int health, int mana, int coins)
 	: m_maxHealth{ health }
-	, m_maxMana{ mana }
-	, m_coins{ coins }
 	, m_currentHealth{ health }
+	, m_maxMana{ mana }
 	, m_currentMana{ mana }
+	, m_coins{ coins }
 {
 	if (health <= 0)
 	{
@@ -19,12 +19,12 @@ Player::Player(int health, int mana, int coins)
 
 	if (mana < 0)
 	{
-		throw std::invalid_argument("Mana must be positive.");
+		throw std::invalid_argument("Mana cannot be negative.");
 	}
 
 	if (coins < 0)
 	{
-		throw std::invalid_argument("Coins amount must be positive.");
+		throw std::invalid_argument("Coins cannot be negative.");
 	}
 }
 
