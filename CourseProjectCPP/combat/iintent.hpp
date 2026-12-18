@@ -1,10 +1,6 @@
 #pragma once
 #include "combat/itarget.hpp"
-
-namespace entities
-{
-	class Enemy;
-}
+#include "entities/enemy.hpp"
 
 namespace combat
 {
