@@ -6,7 +6,7 @@ namespace combat
 {
 
 BlockIntent::BlockIntent(int block)
-    : m_damage{ block }
+    : m_block{ block }
 {
     if (block < 0)
     {
@@ -16,7 +16,7 @@ BlockIntent::BlockIntent(int block)
 
 void BlockIntent::Execute(entities::Enemy& enemy, ITarget& target)
 {
-    enemy.GainBlock(m_blockAmount);
+    enemy.GainBlock(m_block);
 }
 
 }

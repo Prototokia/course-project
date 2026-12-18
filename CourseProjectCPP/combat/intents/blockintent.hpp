@@ -8,10 +8,10 @@ namespace combat
 class BlockIntent final : public IIntent
 {
 private:
-    int m_blockAmount;
+    int m_block;
 
 public:
-    explicit BlockIntent(int blockAmount);
+    explicit BlockIntent(int block);
 
     void Execute(entities::Enemy& enemy, ITarget& target) override;
 };
