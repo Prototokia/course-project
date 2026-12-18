@@ -33,16 +33,16 @@ void Player::TakeDamage(int damageAmount)
 {
 	if (damageAmount < 0)
 	{
-		throw game::InvalidAmount{ "Damage", damageAmount };
+		throw std::invalid_argument("Damage amount must be positive.");
 	}
-	if (m_currentHealth - damageAmount < 0)
-	{
-		m_currentHealth = 0;
-	}
-	else
-	{
-		m_currentHealth -= damageAmount;
-	}
+
+	const int absorbedDamage = std::min(m_block, damageAmount);
+
+	m_block -= absorbedDamage;
+
+	const int remainingDamage = damageAmount - absorbedDamage;
+
+	m_currentHealth = std::max(0,m_currentHealth - remainingDamage);
 }
 
 void Player::Heal(int healAmount)
