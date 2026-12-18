@@ -208,6 +208,25 @@ bool Player::PlayCard(int cardIndex, combat::ITarget& target)
 	return true;
 }
 
+void Player::StartTurn(int cardsToDraw)
+{
+
+}
+
+void Player::EndTurn()
+{
+	while (m_hand.GetCount() > 0)
+	{
+		auto card = m_hand.DrawCard();
+
+		if (!card.expired())
+		{
+			m_discard.AddCard(std::move(card));
+		}
+	}
+
+	m_currentMana = 0;
+}
 void Player::AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card)
 {
 	if (!card)
