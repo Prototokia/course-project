@@ -17,59 +17,7 @@ BaseCard::BaseCard(std::string_view name, std::string_view textAbility, CardType
     , m_value{ value }
 {}
 
-BaseCard::BaseCard(const BaseCard& other)
-    : m_name{ other.m_name }
-    , m_textAbility{ other.m_textAbility }
-    , m_cardType{ other.m_cardType }
-    , m_manaCost{ other.m_manaCost }
-    , m_value{ other.m_value }
-    , m_isUpgraded{ other.m_isUpgraded }
-{}
-
-BaseCard::BaseCard(BaseCard&& other) noexcept
-    : m_name{ std::move(other.m_name) }
-    , m_textAbility{ std::move(other.m_textAbility) }
-    , m_cardType{ other.m_cardType }
-    , m_manaCost{ other.m_manaCost }
-    , m_value{ other.m_value }
-    , m_isUpgraded{ other.m_isUpgraded }
-{}
-
-BaseCard& BaseCard::operator=(const BaseCard& other)
-{
-    if (this == &other)
-    {
-        return *this;
-    }
-
-    m_name = other.m_name;
-    m_textAbility = other.m_textAbility;
-    m_cardType = other.m_cardType;
-    m_manaCost = other.m_manaCost;
-    m_value = other.m_value;
-    m_isUpgraded = other.m_isUpgraded;
-
-    return *this;
-}
-
-BaseCard& BaseCard::operator=(BaseCard&& other) noexcept
-{
-    if (this == &other)
-    {
-        return *this;
-    }
-
-    m_name = std::move(other.m_name);
-    m_textAbility = std::move(other.m_textAbility);
-    m_cardType = other.m_cardType;
-    m_manaCost = other.m_manaCost;
-    m_value = other.m_value;
-    m_isUpgraded = other.m_isUpgraded;
-
-    return *this;
-}
-
-bool BaseCard::Play(entities::Player& player)
+bool BaseCard::Play(entities::Player& player, combat::ITarget& target)
 {
     const auto currentMana = player.GetCurrentMana();
 
@@ -81,16 +29,15 @@ bool BaseCard::Play(entities::Player& player)
     
     player.SetCurrentMana(currentMana - m_manaCost);
 
-    if (!ApplyEffect(player)) {
+    if (!ApplyEffect(player, target)) {
         player.SetCurrentMana(currentMana);
 
         std::cout << "The card effect could not be applied.\n";
         return false;
     }
 
-    
-
     std::cout << "The card " << m_name << " has been played. Remaining mana: " << player.GetCurrentMana();
+    m_isPlayedThisCombat = true;
 
     return true;
 }
@@ -111,6 +58,11 @@ bool BaseCard::Upgrade()
     m_isUpgraded = true;
 
     return true;
+}
+
+void BaseCard::ResetCombatUsage() noexcept
+{
+    m_isPlayedThisCombat = false;
 }
 
 std::string BaseCard::Header() const

@@ -1,10 +1,11 @@
 #pragma once
 
+#include "combat/itarget.hpp"
+
 #include <iostream>
 #include <cstdint>
 #include <memory>
 #include <string>
-#include <optional>
 #include <cstddef>
 #include <string_view>
 
@@ -12,6 +13,7 @@ namespace entities
 {
 	class Player;
 }
+
 namespace cards
 {
 
@@ -38,14 +40,16 @@ private:
 	int m_manaCost{ BASE_COST };
     int m_value{ BASE_VALUE };
 	bool m_isUpgraded{ false };
+    bool m_isPlayedThisCombat{ false };
 
 public:
 	BaseCard(std::string_view name, std::string_view textAbility, CardType cardType, int cost, int value);
 	BaseCard() = default;
     virtual ~BaseCard() noexcept = default;
 
-	bool Play(entities::Player& player);
+	bool Play(entities::Player& player, combat::ITarget& target);
 	bool Upgrade();
+    void ResetCombatUsage() noexcept;
 
 	virtual std::unique_ptr<BaseCard> Clone() const = 0;
 	virtual std::string Describe() const;
@@ -77,6 +81,12 @@ public:
         return m_value;
     }
 
+    [[nodiscard]]
+    bool HasBeenPlayedThisCombat() const noexcept
+    {
+        return m_isPlayedThisCombat;
+    }
+
     void SetName(std::string_view name)
     {
         m_name = name;
@@ -103,17 +113,19 @@ public:
     }
 
 protected:
-    BaseCard(const BaseCard& other);
-    BaseCard(BaseCard&& other) noexcept;
-    BaseCard& operator=(const BaseCard& other);
-    BaseCard& operator=(BaseCard&& other) noexcept;
+    BaseCard(const BaseCard& other) = default;
+    BaseCard(BaseCard&& other) noexcept = default;
 
-    virtual bool ApplyEffect(entities::Player& player) = 0;
+    BaseCard& operator=(const BaseCard& other) = default;
+    BaseCard& operator=(BaseCard&& other) noexcept = default;
+
+    virtual bool ApplyEffect(entities::Player& player, combat::ITarget& target) = 0;
     virtual bool ApplyUpgrade() = 0;
-
+    
     std::string Header() const;
 
-    [[nodiscard]] bool isUpgraded() const {
+    [[nodiscard]] bool isUpgraded() const 
+    {
         return m_isUpgraded;
     }
 };
