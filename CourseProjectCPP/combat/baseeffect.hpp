@@ -10,8 +10,8 @@ class BaseEffect
 public:
 	enum class DurationType
 	{
-		Turns,
-		UntilCombatEnd
+		eTurns,
+		eUntilCombatEnd
 	};
 
 private:
