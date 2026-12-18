@@ -142,54 +142,38 @@ void Player::ResetBlock() noexcept
 
 bool Player::DrawCard()
 {
-	while (true)
+	if (m_draw.GetCount() == 0)
 	{
-		if (m_draw.GetCount() == 0)
+		if (m_discard.GetCount() == 0)
 		{
-			if (m_discard.GetCount() == 0)
+			return false;
+		}
+
+		while (m_discard.GetCount() > 0)
+		{
+			auto recycledCard = m_discard.DrawCard();
+
+			if (!recycledCard.expired())
 			{
-				std::cout << "Both draw and discard piles are empty! Cannot draw.\n";
-
-				return false;
-			}
-
-			while (m_discard.GetCount() > 0)
-			{
-				auto recycledCard = m_discard.DrawCard();
-
-				if (recycledCard.expired())
-				{
-					std::cout << "Skipping expired card reference.\n";
-					continue;
-				}
-
 				m_draw.AddCard(std::move(recycledCard));
 			}
-
-			m_draw.Shuffle();
 		}
 
-		auto drawnCard = m_draw.DrawCard();
-
-		if (drawnCard.expired())
-		{
-			std::cout << "Skipping expired card reference.\n";
-			continue;
-		}
-
-		if (m_hand.GetCount() >= MAX_HAND_SIZE)
-		{
-			std::cout << "Hand is full.\n";
-
-			m_discard.AddCard(std::move(drawnCard));
-		}
-		else
-		{
-			m_hand.AddCard(std::move(drawnCard));
-		}
-
-		return true;
+		m_draw.Shuffle();
 	}
+
+	auto drawnCard = m_draw.DrawCard();
+
+	if (m_hand.GetCount() >= MAX_HAND_SIZE)
+	{
+		m_discard.AddCard(std::move(drawnCard));
+	}
+	else
+	{
+		m_hand.AddCard(std::move(drawnCard));
+	}
+
+	return true;
 }
 
 bool Player::PlayCard(int cardIndex)
