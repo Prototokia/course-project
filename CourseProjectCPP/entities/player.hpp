@@ -26,6 +26,7 @@ private:
 	static constexpr int BASE_COINS = 0;
 	static constexpr int BASE_CAPACITY = 1;
 	static constexpr int MAX_HAND_SIZE = 10;
+	static constexpr int CARDS_PER_TURN = 5;
 
 	int m_maxHealth{ BASE_HEALTH };
 	int m_currentHealth{ BASE_HEALTH };
@@ -69,9 +70,12 @@ public:
 	void ResetBlock() noexcept;
 
 	bool DrawCard();
-	bool PlayCard(int cardIndex);
 	void AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card);
 	void PrepareForCombat();
+
+	void StartTurn(int cardsToDraw);
+	bool PlayCard(int cardIndex, combat::ITarget& target);
+	void EndTurn();
 
 	void AddEffect(std::unique_ptr<combat::BaseEffect> effect) override;
 	void ApplyEffects() override;

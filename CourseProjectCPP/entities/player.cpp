@@ -181,12 +181,10 @@ bool Player::DrawCard()
 	return true;
 }
 
-bool Player::PlayCard(int cardIndex)
+bool Player::PlayCard(int cardIndex, combat::ITarget& target)
 {
 	if (cardIndex < 0 || cardIndex >= m_hand.GetCount())
 	{
-		std::cout << "Invalid card index.\n";
-
 		return false;
 	}
 
@@ -198,17 +196,52 @@ bool Player::PlayCard(int cardIndex)
 
 		return false;
 	}
-	if (!cardToPlay->Play(*this))
+	if (!cardToPlay->Play(*this, target))
 	{
 		return false;
 	}
 
-	auto played = m_hand.RemoveCardAt(cardIndex);
-	m_discard.AddCard(std::move(played));
+	auto playedCard = m_hand.RemoveCardAt(cardIndex);
+
+	m_discard.AddCard(std::move(playedCard));
 
 	return true;
 }
 
+void Player::StartTurn(int cardsToDraw)
+{
+	if (cardsToDraw < 0)
+	{
+		throw std::invalid_argument("Number of cards to draw cannot be negative.");
+	}
+
+	m_currentHealth = m_maxMana;
+
+	ResetBlock();
+
+	for (int i = 0; i < cardsToDraw; i++)
+	{
+		if (!DrawCard())
+		{
+			break;
+		}
+	}
+}
+
+void Player::EndTurn()
+{
+	while (m_hand.GetCount() > 0)
+	{
+		auto card = m_hand.DrawCard();
+
+		if (!card.expired())
+		{
+			m_discard.AddCard(std::move(card));
+		}
+	}
+
+	m_currentMana = 0;
+}
 void Player::AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card)
 {
 	if (!card)
