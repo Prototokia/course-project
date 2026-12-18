@@ -1,4 +1,4 @@
-#include "intents/attackintent.hpp"
+#include "combat/intents/attackintent.hpp"
 
 #include <stdexcept>
 
