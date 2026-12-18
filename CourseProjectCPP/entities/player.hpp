@@ -42,6 +42,8 @@ private:
 	cards::CardPile m_discard{ cards::CardPile::CardPileType::eDiscard, BASE_CAPACITY };
 	cards::CardPile m_draw{ cards::CardPile::CardPileType::eDraw, BASE_CAPACITY };
 
+	std::vector<std::shared_ptr<cards::BaseCard>> m_ownedCards;
+
 	std::list<std::unique_ptr<combat::BaseEffect>> m_effects;
 
 public:

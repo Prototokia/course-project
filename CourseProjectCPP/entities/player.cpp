@@ -227,6 +227,15 @@ void Player::AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card)
 		return;
 	}
 
+	const auto alreadyOwned = std::ranges::find(m_ownedCards, card);
+
+	if (alreadyOwned != m_ownedCards.end())
+	{
+		return;
+	}
+
+	m_ownedCards.push_back(card);
+
 	m_deck.AddCard(std::weak_ptr<cards::BaseCard>{ card });;
 }
 
