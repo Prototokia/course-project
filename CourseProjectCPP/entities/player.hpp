@@ -2,10 +2,10 @@
 
 #include "cards/cardpile.hpp"
 #include "combat/itarget.hpp"
-#include "combat/ieffect.hpp"
 #include "combat/ieffectreceiver.hpp"
 #include "policies/ihealingpolicy.hpp"
 #include "cards/basecard.hpp"
+#include "combat/baseeffect.hpp"
 
 #include <iostream>
 #include <cstdint>
@@ -42,7 +42,7 @@ private:
 	cards::CardPile m_discard{ cards::CardPile::CardPileType::eDiscard, BASE_CAPACITY };
 	cards::CardPile m_draw{ cards::CardPile::CardPileType::eDraw, BASE_CAPACITY };
 
-	std::list<std::unique_ptr<combat::IEffect>> m_effects;
+	std::list<std::unique_ptr<combat::BaseEffect>> m_effects;;
 
 	std::unique_ptr<IHealingPolicy> m_healingPolicy;
 
@@ -65,9 +65,9 @@ public:
 	void AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card);
 	void PrepareForCombat();
 
-	void AddEffect(std::unique_ptr<combat::IEffect> effect) override;
+	void AddEffect(std::unique_ptr<combat::BaseEffect> effect) override;
 	void ApplyEffects() override;
-	void RemoveExpiredEffects() override;
+	void RemoveExpiredEffects(bool isCombatEnd = false) override;
 
 	[[nodiscard]] std::array<std::size_t, 3> GetDeckStatistics() const;
 	[[nodiscard]] std::map<std::string, std::size_t> GetDeckComposition() const;

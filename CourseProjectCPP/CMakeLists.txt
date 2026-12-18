@@ -12,7 +12,11 @@ endif()
 project ("CourseProjectCPP")
 
 # Добавьте источник в исполняемый файл этого проекта.
-add_executable (CourseProjectCPP "CourseProjectCPP.cpp" "CourseProjectCPP.h"
+add_executable (CourseProjectCPP 
+    "CourseProjectCPP.cpp" 
+    "CourseProjectCPP.h"
+    
+    #Cards
     "cards/basecard.cpp"
     "cards/basecard.hpp"
     "cards/cardpile.cpp"
@@ -26,13 +30,26 @@ add_executable (CourseProjectCPP "CourseProjectCPP.cpp" "CourseProjectCPP.h"
     "cards/manaraycard.cpp"
     "cards/manaraycard.hpp"
 
+    #Entities
     "entities/player.cpp"
     "entities/player.hpp"
     "entities/coins.hpp"
     "entities/coins.cpp"
 
+    #Combat
     "combat/idamagedealer.hpp"
     "combat/itarget.hpp"
+    "combat/ieffectreceiver.hpp"
+    "combat/baseeffect.hpp"
+    "combat/baseeffect.cpp"
+
+    #Effects
+    "combat/effects/weaknesseffect.hpp"
+    "combat/effects/weaknesseffect.cpp"
+    "combat/effects/vulnerableeffect.hpp"
+    "combat/effects/vulnerableeffect.cpp"
+    "combat/effects/strengtheffect.hpp"
+    "combat/effects/strengtheffect.cpp"
 
     "policies/ihealingpolicy.hpp"
     "policies/standardhealingpolicy.cpp"
@@ -51,8 +68,10 @@ target_include_directories(CourseProjectCPP PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET CourseProjectCPP PROPERTY CXX_STANDARD 20)
-endif()
+set_target_properties(CourseProjectCPP PROPERTIES
+    CXX_STANDARD 20
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+)
 
 # TODO: Добавьте тесты и целевые объекты, если это необходимо.
