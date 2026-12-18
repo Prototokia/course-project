@@ -70,11 +70,11 @@ public:
 	void ResetBlock() noexcept;
 
 	bool DrawCard();
-	bool PlayCard(int cardIndex);
 	void AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card);
 	void PrepareForCombat();
 
-	void StartTurn();
+	void StartTurn(int cardsToDraw);
+	bool PlayCard(int cardIndex, combat::ITarget& target);
 	void EndTurn();
 
 	void AddEffect(std::unique_ptr<combat::BaseEffect> effect) override;

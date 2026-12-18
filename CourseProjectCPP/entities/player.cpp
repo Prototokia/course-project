@@ -181,12 +181,10 @@ bool Player::DrawCard()
 	return true;
 }
 
-bool Player::PlayCard(int cardIndex)
+bool Player::PlayCard(int cardIndex, combat::ITarget& target)
 {
 	if (cardIndex < 0 || cardIndex >= m_hand.GetCount())
 	{
-		std::cout << "Invalid card index.\n";
-
 		return false;
 	}
 
@@ -198,13 +196,14 @@ bool Player::PlayCard(int cardIndex)
 
 		return false;
 	}
-	if (!cardToPlay->Play(*this))
+	if (!cardToPlay->Play(*this, target))
 	{
 		return false;
 	}
 
-	auto played = m_hand.RemoveCardAt(cardIndex);
-	m_discard.AddCard(std::move(played));
+	auto playedCard = m_hand.RemoveCardAt(cardIndex);
+
+	m_discard.AddCard(std::move(playedCard));
 
 	return true;
 }
