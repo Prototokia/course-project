@@ -32,7 +32,7 @@ void Player::TakeDamage(int damageAmount)
 {
 	if (damageAmount < 0)
 	{
-		throw std::invalid_argument("Damage amount must be positive.");
+		throw std::invalid_argument("Damage amount cannot be negative.");
 	}
 
 	const int absorbedDamage = std::min(m_block, damageAmount);
@@ -48,7 +48,7 @@ void Player::Heal(int healAmount)
 {
 	if (healAmount < 0)
 	{
-		throw std::invalid_argument("Heal amount must be positive.");
+		throw std::invalid_argument("Heal amount cannot be negative.");
 	}
 	
 	const int availableHealth = m_maxHealth - m_currentHealth;
@@ -60,7 +60,7 @@ void Player::GainMana(int manaAmount)
 {
 	if (manaAmount < 0)
 	{
-		throw std::invalid_argument("Mana amount must be positive.");
+		throw std::invalid_argument("Mana amount cannot be negative.");
 	}
 
 	if (manaAmount > std::numeric_limits<int>::max() - m_currentMana)
@@ -75,7 +75,7 @@ bool Player::TrySpendMana(int manaAmount)
 {
 	if (manaAmount < 0)
 	{
-		throw std::invalid_argument("Mana amount must be positive.");
+		throw std::invalid_argument("Mana amount cannot be negative.");
 	}
 
 	if (manaAmount > m_currentMana)
@@ -92,7 +92,7 @@ void Player::GainCoins(int coinsAmount)
 {
 	if (coinsAmount < 0)
 	{
-		throw std::invalid_argument("Coins amount must be positive.");
+		throw std::invalid_argument("Coins amount cannot be negative.");
 	}
 
 	if (coinsAmount > std::numeric_limits<int>::max() - m_coins)
@@ -107,7 +107,7 @@ bool Player::TrySpendCoins(int coinsAmount)
 {
 	if (coinsAmount < 0)
 	{
-		throw std::invalid_argument("Coins amount must be positive.");
+		throw std::invalid_argument("Coins amount cannot be negative.");
 	}
 
 	if (coinsAmount > m_coins)
@@ -124,7 +124,7 @@ void Player::GainBlock(int blockAmount)
 {
 	if (blockAmount < 0)
 	{
-		throw std::invalid_argument("Block amount must be positive.");
+		throw std::invalid_argument("Block amount cannot be negative.");
 	}
 
 	if (blockAmount > std::numeric_limits<int>::max() - m_block)
