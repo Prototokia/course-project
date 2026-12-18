@@ -9,22 +9,13 @@
 namespace cards
 {
 
-BaseCard::BaseCard()
-{
-	m_createdCount++;
-    std::cout << "[BaseCard] default-constructed: " << m_name << '\n';
-}
-
-BaseCard::BaseCard(std::string_view name, std::string_view textAbility, CardType cardType, std::int32_t cost, std::int32_t value)
-	: m_name{ name }
-	, m_textAbility{ textAbility }
-	, m_cardType{ cardType }
-	, m_manaCost{ cost }
-	, m_value{ value }
-{
-	m_createdCount++;
-    std::cout << "[BaseCard] constructed: " << m_name << '\n';
-}
+BaseCard::BaseCard(std::string_view name, std::string_view textAbility, CardType cardType, int cost, int value)
+    : m_name{ name }
+    , m_textAbility{ textAbility }
+    , m_cardType{ cardType }
+    , m_manaCost{ cost }
+    , m_value{ value }
+{}
 
 BaseCard::BaseCard(const BaseCard& other)
     : m_name{ other.m_name }
@@ -33,11 +24,7 @@ BaseCard::BaseCard(const BaseCard& other)
     , m_manaCost{ other.m_manaCost }
     , m_value{ other.m_value }
     , m_isUpgraded{ other.m_isUpgraded }
-    , m_metadata{ other.m_metadata ? std::make_shared<CardMetadata>(*other.m_metadata) : nullptr }
-{
-    m_createdCount++;
-    std::cout << "[BaseCard] copy-constructed: " << m_name << '\n';
-}
+{}
 
 BaseCard::BaseCard(BaseCard&& other) noexcept
     : m_name{ std::move(other.m_name) }
@@ -46,11 +33,7 @@ BaseCard::BaseCard(BaseCard&& other) noexcept
     , m_manaCost{ other.m_manaCost }
     , m_value{ other.m_value }
     , m_isUpgraded{ other.m_isUpgraded }
-    , m_metadata{ std::move(other.m_metadata) }
-{
-    m_createdCount++;
-    std::cout << "[BaseCard] move-constructed: " << m_name << '\n';
-}
+{}
 
 BaseCard& BaseCard::operator=(const BaseCard& other)
 {
@@ -65,8 +48,6 @@ BaseCard& BaseCard::operator=(const BaseCard& other)
     m_manaCost = other.m_manaCost;
     m_value = other.m_value;
     m_isUpgraded = other.m_isUpgraded;
-
-    m_metadata = other.m_metadata ? std::make_shared<CardMetadata>(*other.m_metadata) : nullptr;
 
     return *this;
 }
@@ -85,14 +66,7 @@ BaseCard& BaseCard::operator=(BaseCard&& other) noexcept
     m_value = other.m_value;
     m_isUpgraded = other.m_isUpgraded;
 
-    m_metadata = std::move(other.m_metadata);
-
     return *this;
-}
-
-BaseCard::~BaseCard() noexcept
-{
-    std::cout << "[BaseCard] destroyed: " << m_name << '\n';
 }
 
 bool BaseCard::Play(entities::Player& player)
@@ -153,41 +127,9 @@ std::string BaseCard::Describe() const
         + "\nUpgraded: " + (m_isUpgraded ? "yes" : "no");
 }
 
-void BaseCard::SendTo(CardReceiver& receiver) const
-{
-    receiver.Receive(*this);
-}
-
-void CardReceiver::Receive(const BaseCard& card) const
-{
-    std::cout << "[CardReceiver] Received card: " << card.GetName() << '\n';
-}
-
-std::string_view BaseCard::GetKind() const
-{
-    return "BaseCard";
-}
-
 std::ostream& operator<<(std::ostream& out, const BaseCard& card)
 {
     return out << card.Describe();
-}
-
-std::optional<std::size_t> GetCardTypeIndex(BaseCard::CardType type)
-{
-    switch (type)
-    {
-        case BaseCard::CardType::eAttack:
-            return 0;
-        case BaseCard::CardType::eSkill:
-            return 1;
-        case BaseCard::CardType::eTalent:
-            return 2;
-        case BaseCard::CardType::eNone:
-            return std::nullopt;
-    }
-
-    return std::nullopt;
 }
 
 }
