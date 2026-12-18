@@ -85,4 +85,9 @@ void CardPile::Shuffle()
 	std::shuffle(m_cards.begin(), m_cards.end(), generator);
 }
 
+void CardPile::Clear() noexcept
+{
+	m_cards.clear();
+}
+
 } // namespace cards
