@@ -26,4 +26,9 @@ void StrengthEffect::IncreaseStacks(int amount)
     m_stacks += amount;
 }
 
+void StrengthEffect::Apply(IEffectReceiver&)
+{
+    // TODO: Добавить конкретную реализацию на этапе проектирования боевой системы
+}
+
 }

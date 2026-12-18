@@ -14,10 +14,10 @@ public:
 
     void Apply(IEffectReceiver& target) override;
 
-    void IncreaseStacks(std::int32_t amount);
+    void IncreaseStacks(int amount);
 
     [[nodiscard]]
-    std::int32_t GetStacks() const noexcept
+    int GetStacks() const noexcept
     {
         return m_stacks;
     }
