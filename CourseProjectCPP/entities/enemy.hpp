@@ -3,6 +3,7 @@
 #include "combat/itarget.hpp"
 #include "combat/ieffectreceiver.hpp"
 #include "combat/baseeffect.hpp"
+#include "combat/damagedealer.hpp"
 
 #include <cstddef>
 #include <list>
@@ -23,7 +24,7 @@ namespace combat
 namespace entities
 {
 
-class Enemy : public combat::ITarget, public combat::IEffectReceiver
+class Enemy : public combat::ITarget, public combat::IEffectReceiver, public combat::DamageDealer
 {
 private:
 	static constexpr int BASE_BLOCK = 0;
