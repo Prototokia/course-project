@@ -14,7 +14,7 @@
 #include "entities/enemy.hpp"
 
 #include "combat/combatcontroller.hpp"
-#include "combat/idamagedealer.hpp"
+#include "combat/damagedealer.hpp"
 #include "combat/itarget.hpp"
 #include "combat/ieffectreceiver.hpp"
 #include "combat/baseeffect.hpp"
