@@ -4,17 +4,14 @@
 
 void RunCombatScenario()
 {
-    // Create player
     entities::Player player{ 100, 3, 0 };
 
-    // Add Fire Storm to the deck
     auto fireStorm = cards::CardFactory::Create("fire-storm");
 
     player.AddCardToDeck(
         std::shared_ptr<cards::BaseCard>{ std::move(fireStorm) }
     );
 
-    // Create enemies
     std::vector<std::unique_ptr<entities::Enemy>> enemies;
 
     enemies.push_back(
@@ -25,7 +22,6 @@ void RunCombatScenario()
         entities::EnemyFactory::Create("skeleton")
     );
 
-    // Create combat controller
     combat::CombatController controller{ player, enemies, 1 };
 
     controller.StartCombat();
@@ -39,7 +35,6 @@ void RunCombatScenario()
         std::cout << "Player HP: " << player.GetCurrentHealth() << '\n';
         std::cout << "Player mana: " << player.GetCurrentMana() << '\n';
 
-        // Show enemy intents
         for (const auto& enemy : enemies)
         {
             if (enemy->GetCurrentHealth() <= 0)
@@ -53,7 +48,6 @@ void RunCombatScenario()
                 << '\n';
         }
 
-        // Collect all alive enemies as targets
         std::vector<combat::ITarget*> targets;
 
         for (const auto& enemy : enemies)
@@ -69,7 +63,6 @@ void RunCombatScenario()
             break;
         }
 
-        // Play Fire Storm
         const bool cardPlayed = player.PlayCard(
             0,
             std::span<combat::ITarget* const>{ targets }
@@ -90,7 +83,6 @@ void RunCombatScenario()
                 << '\n';
         }
 
-        // Run enemy phase
         controller.RunEnemyPhase();
 
         std::cout << "\nAfter enemy phase:\n";
@@ -128,5 +120,7 @@ void RunCombatScenario()
 
 int main()
 {
+    RunCombatScenario();
+
     return 0;
 }
