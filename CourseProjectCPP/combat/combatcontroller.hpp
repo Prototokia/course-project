@@ -27,6 +27,8 @@ private:
 
 	CombatState m_state{ CombatState::eNotStarted };
 
+	bool m_playerCanAct{ true };
+
 	void UpdateCombatState();
 	
 	void ClearCombatEffects();
@@ -54,6 +56,11 @@ public:
 	[[nodiscard]] CombatState GetCombatState() const noexcept
 	{
 		return m_state;
+	}
+
+	bool CanPlayerAct() const noexcept
+	{
+		return m_playerCanAct;
 	}
 };
 

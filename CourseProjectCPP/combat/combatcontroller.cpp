@@ -100,12 +100,21 @@ void CombatController::StartCombat()
 
 	m_state = CombatState::ePlayerTurn;
 
-	EffectContext context{
+	EffectContext startContext{
 		EffectTrigger::eTurnStart,
 		m_player
 	};
 
-	m_player.ApplyEffects(context);
+	m_player.ApplyEffects(startContext);
+
+	EffectContext actionContext{
+		EffectTrigger::eActionCheck,
+		m_player
+	};
+
+	m_player.ApplyEffects(actionContext);
+
+	m_playerCanAct = actionContext.canAct;
 
 	UpdateCombatState();
 }
@@ -114,7 +123,7 @@ void CombatController::RunEnemyPhase()
 {
 	if (m_state != CombatState::ePlayerTurn)
 	{
-		throw std::logic_error("Enemy phase can only start after player turn.");
+		throw std::logic_error("It is not the player's turn");
 	}
 
 	EffectContext playerEndContext{
@@ -133,6 +142,7 @@ void CombatController::RunEnemyPhase()
 	}
 
 	m_state = CombatState::eEnemyTurn;
+	m_playerCanAct = false;
 
 	for (const auto& enemy : m_enemies)
 	{
@@ -162,13 +172,23 @@ void CombatController::RunEnemyPhase()
 			continue;
 		}
 
-		enemy->PerformTurn(m_player);
+		EffectContext actionContext{
+			EffectTrigger::eActionCheck,
+			*enemy
+		};
 
-		UpdateCombatState();
+		enemy->ApplyEffects(actionContext);
 
-		if (IsCombatFinished())
+		if (actionContext.canAct)
 		{
-			return;
+			enemy->PerformTurn(m_player);
+
+			UpdateCombatState();
+
+			if (IsCombatFinished())
+			{
+				return;
+			}
 		}
 
 		EffectContext enemyEndContext{
@@ -197,6 +217,15 @@ void CombatController::RunEnemyPhase()
 	};
 
 	m_player.ApplyEffects(playerStartContext);
+
+	EffectContext actionContext{
+		EffectTrigger::eActionCheck,
+		m_player
+	};
+
+	m_player.ApplyEffects(actionContext);
+
+	m_playerCanAct = actionContext.canAct;
 
 	UpdateCombatState();
 }
