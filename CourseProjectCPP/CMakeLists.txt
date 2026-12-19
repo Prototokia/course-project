@@ -39,7 +39,8 @@ add_executable (CourseProjectCPP
     #Combat
     "combat/combatcontroller.hpp"
     "combat/combatcontroller.cpp"
-    "combat/idamagedealer.hpp"
+    "combat/damagedealer.hpp"
+    "combat/damagedealer.cpp"
     "combat/itarget.hpp"
     "combat/ieffectreceiver.hpp"
     "combat/baseeffect.hpp"
@@ -65,6 +66,8 @@ add_executable (CourseProjectCPP
     "combat/effects/vulnerableeffect.cpp"
     "combat/effects/strengtheffect.hpp"
     "combat/effects/strengtheffect.cpp"
+    "combat/effects/stuneffect.hpp"
+    "combat/effects/stuneffect.cpp"
 
     "policies/ihealingpolicy.hpp"
     "policies/standardhealingpolicy.cpp"
