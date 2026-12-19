@@ -34,7 +34,7 @@ bool ManaSparkCard::ApplyUpgrade()
 
 std::unique_ptr<BaseCard> ManaSparkCard::Clone() const
 {
-    return std::make_unique<ManaFlashCard>(*this);
+    return std::make_unique<ManaSparkCard>(*this);
 }
 
 std::string ManaSparkCard::Describe() const
