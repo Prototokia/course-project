@@ -120,6 +120,10 @@ void CombatController::RunEnemyPhase()
 			return;
 		}
 	}
+
+	m_player.StartTurn(m_cardsPerTurn);
+
+	m_state = CombatState::ePlayerTurn;
 }
 
 [[nodiscard]] bool CombatController::IsCombatFinished() const noexcept
