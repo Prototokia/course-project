@@ -14,7 +14,7 @@ HealIntent::HealIntent(int heal)
     }
 }
 
-void HealIntent::Execute(entities::Enemy& enemy, ITarget& target)
+void HealIntent::Execute(entities::Enemy& enemy, combat::ITarget& target)
 {
     enemy.Heal(m_heal);
 }

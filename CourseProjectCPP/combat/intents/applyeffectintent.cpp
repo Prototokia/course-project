@@ -16,7 +16,7 @@ ApplyEffectIntent::ApplyEffectIntent(std::function<std::unique_ptr<BaseEffect>()
     }
 }
 
-void ApplyEffectIntent::Execute(entities::Enemy&, ITarget& target)
+void ApplyEffectIntent::Execute(entities::Enemy&, combat::ITarget& target)
 {
     auto* effectReceiver = dynamic_cast<IEffectReceiver*>(&target);
 

@@ -13,7 +13,7 @@ private:
 public:
     explicit BlockIntent(int block);
 
-    void Execute(entities::Enemy& enemy, ITarget& target) override;
+    void Execute(entities::Enemy& enemy, combat::ITarget& target) override;
 };
 
 }

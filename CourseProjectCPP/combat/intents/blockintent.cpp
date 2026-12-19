@@ -14,7 +14,7 @@ BlockIntent::BlockIntent(int block)
     }
 }
 
-void BlockIntent::Execute(entities::Enemy& enemy, ITarget& target)
+void BlockIntent::Execute(entities::Enemy& enemy, combat::ITarget& target)
 {
     enemy.GainBlock(m_block);
 }

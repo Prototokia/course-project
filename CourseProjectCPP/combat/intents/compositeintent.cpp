@@ -15,7 +15,7 @@ void CompositeIntent::AddIntent(std::unique_ptr<IIntent> intent)
 	m_intents.push_back(std::move(intent));
 }
 
-void CompositeIntent::Execute(entities::Enemy& enemy, ITarget& target)
+void CompositeIntent::Execute(entities::Enemy& enemy, combat::ITarget& target)
 {
 	for (const auto& intent : m_intents)
 	{
