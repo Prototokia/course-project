@@ -119,13 +119,13 @@ void Enemy::AddEffect(std::unique_ptr<combat::BaseEffect> effect)
 	m_effects.push_front(std::move(effect));
 }
 
-void Enemy::ApplyEffects(combat::EffectTrigger effectTrigger)
+void Enemy::ApplyEffects(combat::EffectContext& context)
 {
 	std::ranges::for_each(
 		m_effects,
-		[this, effectTrigger](const auto& effect)
+		[&context](const auto& effect)
 		{
-			effect->Apply(*this, effectTrigger);
+			effect->Apply(context);
 		}
 	);
 }
