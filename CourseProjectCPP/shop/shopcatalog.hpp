@@ -1,15 +1,5 @@
 #pragma once
-
-#include "cards/basecard.hpp"
-#include "entities/coins.hpp"
-
-#include <concepts>
-#include <cstddef>
-#include <memory>
-#include <stdexcept>
-#include <utility>
-#include <vector>
-
+/*
 namespace shop
 {
 template <typename T> requires std::derived_from<T, cards::BaseCard>
@@ -123,4 +113,4 @@ public:
 		);
 	}
 };
-}
+}*/
