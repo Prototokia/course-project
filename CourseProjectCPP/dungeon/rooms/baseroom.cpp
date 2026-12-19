@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <stdexcept>
 
-namespace rooms
+namespace dungeon
 {
 
 void BaseRoom::ConnectTo(BaseRoom& room)

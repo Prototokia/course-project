@@ -3,7 +3,7 @@
 
 #include <vector>
 
-namespace rooms
+namespace dungeon
 {
 
 class BaseRoom
