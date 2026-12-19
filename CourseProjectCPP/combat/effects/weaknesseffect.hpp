@@ -10,7 +10,7 @@ class WeaknessEffect final : public BaseEffect
 public:
 	WeaknessEffect(DurationType durationType, int remainingTurns);
 
-	void Apply(IEffectReceiver& target) override;
+	void Apply(IEffectReceiver& target, combat::EffectTrigger trigger) override;
 };
 
 }

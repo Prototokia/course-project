@@ -1,4 +1,5 @@
 #pragma once
+#include "combat/effecttrigger.hpp"
 
 namespace combat
 {
@@ -23,7 +24,7 @@ public:
 
 	virtual ~BaseEffect() noexcept = default;
 
-	virtual void Apply(IEffectReceiver& target) = 0;
+	virtual void Apply(IEffectReceiver& target, combat::EffectTrigger trigger) = 0;
 
 	[[nodiscard]]
 	bool IsExpired(bool isCombatEnd) const noexcept;
