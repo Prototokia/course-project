@@ -61,7 +61,7 @@ BarrierCard::~BarrierCard() noexcept
 	std::cout << "[BarrierCard] destroyed\n";
 }
 
-bool BarrierCard::ApplyEffect(entities::Player& player)
+bool BarrierCard::ApplyEffect(entities::Player& player, combat::ITarget& target)
 {
 	std::cout << "[BarrierCard] grants " << GetValue() << " block to the target.\n";
 

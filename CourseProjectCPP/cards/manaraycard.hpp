@@ -29,7 +29,7 @@ public:
 	std::string_view GetKind() const;
 
 private:
-	bool ApplyEffect(entities::Player& player) override;
+	bool ApplyEffect(entities::Player& player, combat::ITarget& target) override;
 	bool ApplyUpgrade() override;
 };
 

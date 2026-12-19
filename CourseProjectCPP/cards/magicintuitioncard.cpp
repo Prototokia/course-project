@@ -63,7 +63,7 @@ MagicIntuitionCard::~MagicIntuitionCard() noexcept
     std::cout << "[MagicIntuitionCard] destroyed\n";
 }
 
-bool MagicIntuitionCard::ApplyEffect(entities::Player& player)
+bool MagicIntuitionCard::ApplyEffect(entities::Player& player, combat::ITarget& target)
 {
     std::int32_t drawnCards = 0;
 
