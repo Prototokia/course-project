@@ -95,8 +95,6 @@ void Enemy::PerformTurn(combat::ITarget& target)
 		return;
 	}
 
-	ResetBlock();
-
 	auto* currentIntent = GetCurrentIntent();
 
 	if (!currentIntent)
