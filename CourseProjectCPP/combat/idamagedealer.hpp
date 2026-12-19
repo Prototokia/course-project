@@ -7,9 +7,9 @@ namespace combat
 class IDamageDealer
 {
 public:
-	virtual ~IDamageDealer() noexcept = default;
+    virtual ~IDamageDealer() noexcept = default;
 
-	virtual void DealDamage(ITarget& target) = 0;
+    virtual void DealDamage(IEffectReceiver& source, ITarget& target, int amount) const = 0;
 };
 
 }
