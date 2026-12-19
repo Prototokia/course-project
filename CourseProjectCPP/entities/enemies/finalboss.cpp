@@ -11,7 +11,6 @@
 
 #include <memory>
 #include <utility>
-#include <vector>
 
 namespace entities
 {
@@ -19,10 +18,9 @@ namespace entities
 FinalBoss::FinalBoss()
     : Enemy{ "Forty-Second Apostle", HEALTH }
 {
+    auto curseIntent = std::make_unique<combat::CompositeIntent>();
 
-    std::vector<std::unique_ptr<combat::IIntent>> curseIntents;
-
-    curseIntents.push_back(std::make_unique<combat::ApplyEffectIntent>(
+    curseIntent->AddIntent(std::make_unique<combat::ApplyEffectIntent>(
             "Applies Weakness for 2 turns",
             []
             {
@@ -34,7 +32,7 @@ FinalBoss::FinalBoss()
         )
     );
 
-    curseIntents.push_back(std::make_unique<combat::ApplyEffectIntent>(
+    curseIntent->AddIntent(std::make_unique<combat::ApplyEffectIntent>(
             "Applies Vulnerable for 2 turns",
             []
             {
@@ -46,25 +44,25 @@ FinalBoss::FinalBoss()
         )
     );
 
-    AddIntent(std::make_unique<combat::CompositeIntent>(std::move(curseIntents)));
+    AddIntent(std::move(curseIntent));
 
-    std::vector<std::unique_ptr<combat::IIntent>> lastLessonIntents;
+    auto lastLessonIntent = std::make_unique<combat::CompositeIntent>();
 
-    lastLessonIntents.push_back(std::make_unique<combat::AttackIntent>(LAST_LESSON_DAMAGE));
+    lastLessonIntent->AddIntent(std::make_unique<combat::AttackIntent>(LAST_LESSON_DAMAGE));
 
-    lastLessonIntents.push_back(std::make_unique<combat::BlockIntent>(LAST_LESSON_BLOCK));
+    lastLessonIntent->AddIntent(std::make_unique<combat::BlockIntent>(LAST_LESSON_BLOCK));
 
-    AddIntent(std::make_unique<combat::CompositeIntent>(std::move(lastLessonIntents)));
+    AddIntent(std::move(lastLessonIntent));
 
     AddIntent(std::make_unique<combat::BlockIntent>(HOLY_DEFENSE_BLOCK));
 
     AddIntent(std::make_unique<combat::AttackIntent>(JUDGMENT_DAMAGE));
 
-    std::vector<std::unique_ptr<combat::IIntent>> punishmentIntents;
+    auto punishmentIntent = std::make_unique<combat::CompositeIntent>();
 
-    punishmentIntents.push_back(std::make_unique<combat::AttackIntent>(PUNISHMENT_DAMAGE));
+    punishmentIntent->AddIntent(std::make_unique<combat::AttackIntent>(PUNISHMENT_DAMAGE));
 
-    punishmentIntents.push_back(std::make_unique<combat::ApplyEffectIntent>(
+    punishmentIntent->AddIntent(std::make_unique<combat::ApplyEffectIntent>(
             "Applies Stun for 1 turn",
             []
             {
@@ -76,7 +74,7 @@ FinalBoss::FinalBoss()
         )
     );
 
-    AddIntent(std::make_unique<combat::CompositeIntent>(std::move(punishmentIntents)));
+    AddIntent(std::move(punishmentIntent));
 }
 
 }

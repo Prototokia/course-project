@@ -10,47 +10,44 @@
 
 #include <memory>
 #include <utility>
-#include <vector>
 
 namespace entities
 {
 
-    Witch::Witch()
-        : Enemy{ "Witch", HEALTH }
-    {
-        AddIntent(std::make_unique<combat::AttackIntent>(ATTACK_DAMAGE));
+Witch::Witch()
+    : Enemy{ "Witch", HEALTH }
+{
+    AddIntent(std::make_unique<combat::AttackIntent>(ATTACK_DAMAGE));
 
-        std::vector<std::unique_ptr<combat::IIntent>> curseIntents;
+    auto curseIntent = std::make_unique<combat::CompositeIntent>();
 
-        curseIntents.push_back(
-            std::make_unique<combat::ApplyEffectIntent>(
-                "Applies Weakness for 1 turn",
-                []
-                {
-                    return std::make_unique<combat::WeaknessEffect>(
-                        combat::BaseEffect::DurationType::eTurns,
-                        CURSE_DURATION
-                    );
-                }
-            )
-        );
+    curseIntent->AddIntent(std::make_unique<combat::ApplyEffectIntent>(
+            "Applies Weakness for 1 turn",
+            []
+            {
+                return std::make_unique<combat::WeaknessEffect>(
+                    combat::BaseEffect::DurationType::eTurns,
+                    CURSE_DURATION
+                );
+            }
+        )
+    );
 
-        curseIntents.push_back(
-            std::make_unique<combat::ApplyEffectIntent>(
-                "Applies Vulnerable for 1 turn",
-                []
-                {
-                    return std::make_unique<combat::VulnerableEffect>(
-                        combat::BaseEffect::DurationType::eTurns,
-                        CURSE_DURATION
-                    );
-                }
-            )
-        );
+    curseIntent->AddIntent(std::make_unique<combat::ApplyEffectIntent>(
+            "Applies Vulnerable for 1 turn",
+            []
+            {
+                return std::make_unique<combat::VulnerableEffect>(
+                    combat::BaseEffect::DurationType::eTurns,
+                    CURSE_DURATION
+                );
+            }
+        )
+    );
 
-        AddIntent(std::make_unique<combat::CompositeIntent>(std::move(curseIntents)));
+    AddIntent(std::move(curseIntent));
 
-        AddIntent( std::make_unique<combat::BlockIntent>(BLOCK_AMOUNT));
-    }
+    AddIntent(std::make_unique<combat::BlockIntent>(BLOCK_AMOUNT));
+}
 
 }

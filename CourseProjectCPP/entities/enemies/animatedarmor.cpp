@@ -9,7 +9,6 @@
 
 #include <memory>
 #include <utility>
-#include <vector>
 
 namespace entities
 {
@@ -23,8 +22,7 @@ AnimatedArmor::AnimatedArmor()
 
     AddIntent(std::make_unique<combat::AttackIntent>(HEAVY_ATTACK_DAMAGE));
 
-    AddIntent(
-        std::make_unique<combat::ApplyEffectIntent>(
+    AddIntent(std::make_unique<combat::ApplyEffectIntent>(
             "Applies Weakness for 1 turn",
             []
             {
@@ -36,13 +34,13 @@ AnimatedArmor::AnimatedArmor()
         )
     );
 
-    std::vector<std::unique_ptr<combat::IIntent>> counterattackIntents;
+    auto counterattackIntent = std::make_unique<combat::CompositeIntent>();
 
-    counterattackIntents.push_back(std::make_unique<combat::AttackIntent>(ATTACK_DAMAGE));
+    counterattackIntent->AddIntent(std::make_unique<combat::AttackIntent>(ATTACK_DAMAGE));
 
-    counterattackIntents.push_back(std::make_unique<combat::BlockIntent>(BLOCK_AMOUNT));
+    counterattackIntent->AddIntent(std::make_unique<combat::BlockIntent>(BLOCK_AMOUNT));
 
-    AddIntent(std::make_unique<combat::CompositeIntent>(std::move(counterattackIntents)));
+    AddIntent(std::move(counterattackIntent));
 }
 
 }
