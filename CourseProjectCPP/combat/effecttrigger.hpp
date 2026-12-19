@@ -5,7 +5,10 @@ namespace combat
     enum class EffectTrigger
     {
         eTurnStart,
-        eTurnEnd
+        eTurnEnd,
+        eOutgoingDamage,
+        eIncomingDamage,
+        eActionCheck
     };
 }
 
