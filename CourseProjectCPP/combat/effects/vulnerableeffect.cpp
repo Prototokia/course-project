@@ -1,15 +1,26 @@
 #include "vulnerableeffect.hpp"
+#include "utils/percent.hpp"
 
 namespace combat
 {
 
 VulnerableEffect::VulnerableEffect(DurationType durationType, int remainingTurns)
-	: BaseEffect(durationType, remainingTurns)
+    : BaseEffect(durationType, remainingTurns)
 {}
 
-void VulnerableEffect::Apply(IEffectReceiver&)
+void VulnerableEffect::Apply(EffectContext& context)
 {
-	// TODO: Добавить конкретную реализацию на этапе проектирования боевой системы
+    if (context.trigger != EffectTrigger::eIncomingDamage)
+    {
+        return;
+    }
+
+    if (context.amount <= 0)
+    {
+        return;
+    }
+
+    context.amount = utils::ScaleByPercent(context.amount, VULNERABLE_MODIFIER);
 }
 
 }
