@@ -37,6 +37,8 @@ add_executable (CourseProjectCPP
     "entities/enemy.cpp"
 
     #Combat
+    "combat/combatcontroller.hpp"
+    "combat/combatcontroller.cpp"
     "combat/idamagedealer.hpp"
     "combat/itarget.hpp"
     "combat/ieffectreceiver.hpp"
