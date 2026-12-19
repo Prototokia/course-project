@@ -1,4 +1,4 @@
-#include "enemy.hpp"
+#include "entities/enemy.hpp"
 #include "combat/iintent.hpp"
 
 namespace entities
