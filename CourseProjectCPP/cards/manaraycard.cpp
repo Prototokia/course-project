@@ -12,9 +12,14 @@ ManaRayCard::ManaRayCard()
 	: BaseCard{NAME, DESCRIPTION, CardType::eAttack, MANA_COST, VALUE}
 {}
 
-bool ManaRayCard::ApplyEffect(entities::Player& player, combat::ITarget& target)
+bool ManaRayCard::ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets)
 {
-	DealDamage(player, target, GetValue());
+	if (targets.size() != 1 || targets.front() == nullptr)
+	{
+		return false;
+	}
+
+	DealDamage(player, *targets.front(), GetValue());
 
 	return true;
 }

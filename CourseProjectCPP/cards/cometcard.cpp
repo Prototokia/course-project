@@ -11,9 +11,14 @@ CometCard::CometCard()
     : BaseCard{ NAME, DESCRIPTION, CardType::eAttack, MANA_COST, VALUE }
 {}
 
-bool CometCard::ApplyEffect(entities::Player& player, combat::ITarget& target)
+bool CometCard::ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets)
 {
-    DealDamage(player, target, GetValue());
+    if (targets.size() != 1 || targets.front() == nullptr)
+    {
+        return false;
+    }
+
+    DealDamage(player, *targets.front(), GetValue());
 
     return true;
 }

@@ -12,7 +12,7 @@ ManaSparkCard::ManaSparkCard()
     : BaseCard{ NAME, DESCRIPTION, CardType::eSkill, MANA_COST, VALUE }
 {}
 
-bool ManaSparkCard::ApplyEffect(entities::Player& player, combat::ITarget&)
+bool ManaSparkCard::ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets)
 {
     player.GainMana(GetValue());
 

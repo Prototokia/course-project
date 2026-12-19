@@ -26,7 +26,7 @@ private:
         + " damage and applies Vulnerable for "
         + std::to_string(VULNERABLE_DURATION) + " turns";
 
-    bool ApplyEffect(entities::Player& player, combat::ITarget& target) override;
+    bool ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets) override;
     bool ApplyUpgrade() override;
 
 public:

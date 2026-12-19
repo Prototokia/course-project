@@ -11,7 +11,7 @@ MagicIntuitionCard::MagicIntuitionCard()
     : BaseCard{NAME, DESCRIPTION, CardType::eTalent, MANA_COST, VALUE}
 {}
 
-bool MagicIntuitionCard::ApplyEffect(entities::Player& player, combat::ITarget&)
+bool MagicIntuitionCard::ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets)
 {
     player.AddEffect(std::make_unique<combat::DrawCardPerTurnEffect>(GetValue()));
 

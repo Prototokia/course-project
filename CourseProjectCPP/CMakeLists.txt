@@ -29,6 +29,16 @@ add_executable (CourseProjectCPP
     "cards/magicintuitioncard.hpp"
     "cards/manaraycard.cpp"
     "cards/manaraycard.hpp"
+    "cards/manasparkcard.cpp"
+    "cards/manasparkcard.hpp"
+    "cards/clonecard.cpp"
+    "cards/clonecard.hpp"
+    "cards/cometcard.cpp"
+    "cards/cometcard.hpp"
+    "cards/icespearcard.hpp"
+    "cards/icespearcard.cpp"
+    "cards/skillfulbarriercard.hpp"
+    "cards/skillfulbarriercard.cpp"
 
     #Entities
     "entities/player.cpp"
@@ -68,6 +78,10 @@ add_executable (CourseProjectCPP
     "combat/effects/strengtheffect.cpp"
     "combat/effects/stuneffect.hpp"
     "combat/effects/stuneffect.cpp"
+    "combat/effects/cloneeffect.cpp"
+    "combat/effects/cloneeffect.hpp"
+    "combat/effects/drawcardperturneffect.cpp"
+    "combat/effects/drawcardperturneffect.hpp"
 
     "policies/ihealingpolicy.hpp"
     "policies/standardhealingpolicy.cpp"

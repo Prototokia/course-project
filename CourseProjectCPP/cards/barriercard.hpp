@@ -18,7 +18,7 @@ private:
 
     inline static const std::string DESCRIPTION = std::string{ "Gain " } + std::to_string(VALUE) + " block";
 
-    bool ApplyEffect(entities::Player& player, combat::ITarget& target) override;
+    bool ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets) override;
     bool ApplyUpgrade() override;
 
 public:

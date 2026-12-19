@@ -23,7 +23,7 @@ private:
         std::string{ "Gain " } + std::to_string(VALUE)
         + " block and draw " + std::to_string(CARDS_TO_DRAW) + " card";
 
-    bool ApplyEffect(entities::Player& player, combat::ITarget& target) override;
+    bool ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets) override;
     bool ApplyUpgrade() override;
 
 public:

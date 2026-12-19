@@ -12,7 +12,7 @@ CloneCard::CloneCard()
     : BaseCard{ NAME, DESCRIPTION, CardType::eTalent, MANA_COST, VALUE }
 {}
 
-bool CloneCard::ApplyEffect(entities::Player& player, combat::ITarget&)
+bool CloneCard::ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets)
 {
     player.AddEffect(std::make_unique<combat::CloneEffect>());
 

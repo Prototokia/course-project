@@ -11,7 +11,7 @@ BarrierCard::BarrierCard()
     : BaseCard{ NAME, DESCRIPTION, CardType::eSkill, MANA_COST, VALUE }
 {}
 
-bool BarrierCard::ApplyEffect(entities::Player& player, combat::ITarget& target)
+bool BarrierCard::ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets)
 {
     player.GainBlock(GetValue());
 

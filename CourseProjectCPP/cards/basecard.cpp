@@ -17,7 +17,7 @@ BaseCard::BaseCard(std::string_view name, std::string_view textAbility, CardType
     , m_value{ value }
 {}
 
-bool BaseCard::Play(entities::Player& player, combat::ITarget& target)
+bool BaseCard::Play(entities::Player& player, std::span<combat::ITarget* const> targets)
 {
     if (!player.TrySpendMana(m_manaCost))
     {
@@ -25,7 +25,7 @@ bool BaseCard::Play(entities::Player& player, combat::ITarget& target)
         return false;
     }
 
-    if (ApplyEffect(player, target))
+    if (ApplyEffect(player, targets))
     {
         player.GainMana(m_manaCost);
 

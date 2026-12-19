@@ -14,18 +14,23 @@ IceSpearCard::IceSpearCard()
     : BaseCard{ NAME, DESCRIPTION, CardType::eAttack, MANA_COST, VALUE }
 {}
 
-bool IceSpearCard::ApplyEffect(entities::Player& player, combat::ITarget& target)
+bool IceSpearCard::ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets)
 {
-    auto* enemy = dynamic_cast<entities::Enemy*>(&target);
-
-    if (enemy == nullptr)
+    if (targets.size() != 1 || targets.front() == nullptr)
     {
         return false;
     }
 
-    DealDamage(player, target, GetValue());
+    auto* effectReceiver = dynamic_cast<combat::IEffectReceiver*>(targets.front());
 
-    enemy->AddEffect(
+    if (effectReceiver == nullptr)
+    {
+        return false;
+    }
+
+    DealDamage(player, *targets.front(), GetValue());
+
+    effectReceiver->AddEffect(
         std::make_unique<combat::VulnerableEffect>(
             combat::BaseEffect::DurationType::eTurns,
             VULNERABLE_DURATION

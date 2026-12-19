@@ -21,7 +21,7 @@ private:
 
     inline static const std::string DESCRIPTION =  std::string{ "Draw " } + std::to_string(VALUE) + " additional card at the start of each turn";
 
-    bool ApplyEffect(entities::Player& player, combat::ITarget& target) override;
+    bool ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets) override;
     bool ApplyUpgrade() override;
 
 public:

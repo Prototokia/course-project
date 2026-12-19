@@ -8,6 +8,7 @@
 #include <string>
 #include <cstddef>
 #include <string_view>
+#include <span>
 
 namespace entities
 {
@@ -47,7 +48,7 @@ public:
 	BaseCard() = default;
     virtual ~BaseCard() noexcept = default;
 
-	bool Play(entities::Player& player, combat::ITarget& target);
+	bool Play(entities::Player& player, std::span<combat::ITarget* const> targets);
 	bool Upgrade();
     void ResetCombatUsage() noexcept;
 
@@ -119,7 +120,7 @@ protected:
     BaseCard& operator=(const BaseCard& other) = default;
     BaseCard& operator=(BaseCard&& other) noexcept = default;
 
-    virtual bool ApplyEffect(entities::Player& player, combat::ITarget& target) = 0;
+    virtual bool ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets) = 0;
     virtual bool ApplyUpgrade() = 0;
     
     std::string Header() const;

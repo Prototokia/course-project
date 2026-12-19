@@ -20,7 +20,7 @@ private:
 
     inline static const std::string DESCRIPTION = "Prevent the next instance of incoming damage";
 
-    bool ApplyEffect(entities::Player& player, combat::ITarget& target) override;
+    bool ApplyEffect(entities::Player& player, std::span<combat::ITarget* const> targets) override;
     bool ApplyUpgrade() override;
 
 public:
