@@ -14,8 +14,14 @@ HealIntent::HealIntent(int heal)
     }
 }
 
-void HealIntent::Execute(entities::Enemy& enemy, ITarget& target)
+void HealIntent::Execute(entities::Enemy& enemy, combat::ITarget& target)
 {
     enemy.Heal(m_heal);
 }
+
+std::string HealIntent::GetDescription() const
+{
+    return "Heal " + std::to_string(m_heal) + " health";
+}
+
 }

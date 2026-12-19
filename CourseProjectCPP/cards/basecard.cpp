@@ -19,24 +19,22 @@ BaseCard::BaseCard(std::string_view name, std::string_view textAbility, CardType
 
 bool BaseCard::Play(entities::Player& player, combat::ITarget& target)
 {
-    const auto currentMana = player.GetCurrentMana();
-
-    if (currentMana < m_manaCost)
+    if (!player.TrySpendMana(m_manaCost))
     {
-        std::cout << "Not enough mana to play card\n";
+        std::cout << "Not enough mana to play card.\n";
         return false;
     }
-    
-    player.SetCurrentMana(currentMana - m_manaCost);
 
-    if (!ApplyEffect(player, target)) {
-        player.SetCurrentMana(currentMana);
+    if (ApplyEffect(player, target))
+    {
+        player.GainMana(m_manaCost);
 
         std::cout << "The card effect could not be applied.\n";
         return false;
     }
 
-    std::cout << "The card " << m_name << " has been played. Remaining mana: " << player.GetCurrentMana();
+    std::cout << "The card " << m_name << " has been played. Remaining mana: " << player.GetCurrentMana() << '\n';
+
     m_isPlayedThisCombat = true;
 
     return true;

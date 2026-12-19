@@ -215,7 +215,7 @@ void Player::StartTurn(int cardsToDraw)
 		throw std::invalid_argument("Number of cards to draw cannot be negative.");
 	}
 
-	m_currentHealth = m_maxMana;
+	m_currentMana = m_maxMana;
 
 	ResetBlock();
 
@@ -317,13 +317,13 @@ void Player::AddEffect(std::unique_ptr<combat::BaseEffect> effect)
 	m_effects.push_front(std::move(effect));
 }
 
-void Player::ApplyEffects()
+void Player::ApplyEffects(combat::EffectContext& context)
 {
 	std::ranges::for_each(
 		m_effects,
-		[this](const auto& effect)
+		[&context](const auto& effect)
 		{
-			effect->Apply(*this);
+			effect->Apply(context);
 		}
 	);
 }

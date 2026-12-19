@@ -10,13 +10,18 @@ BlockIntent::BlockIntent(int block)
 {
     if (block < 0)
     {
-        throw std::invalid_argument("Damage cannot be negative.");
+        throw std::invalid_argument("Block cannot be negative.");
     }
 }
 
-void BlockIntent::Execute(entities::Enemy& enemy, ITarget& target)
+void BlockIntent::Execute(entities::Enemy& enemy, combat::ITarget& target)
 {
     enemy.GainBlock(m_block);
+}
+
+std::string BlockIntent::GetDescription() const
+{
+    return "Gain " + std::to_string(m_block) + " block";
 }
 
 }

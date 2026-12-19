@@ -61,7 +61,7 @@ ManaRayCard::~ManaRayCard() noexcept
 	std::cout << "[ManaRayCard] destroyed\n";
 }
 
-bool ManaRayCard::ApplyEffect(entities::Player& player)
+bool ManaRayCard::ApplyEffect(entities::Player& player, combat::ITarget& target)
 {
 	std::cout << "[ManaRayCard] deals " << GetValue() << " damage to the target.\n";
 

@@ -12,7 +12,7 @@ private:
 public:
 	StrengthEffect(DurationType durationType, int remainingTurns, int stacks);
 
-    void Apply(IEffectReceiver& target) override;
+    void Apply(EffectContext& context) override;
 
     void IncreaseStacks(int amount);
 

@@ -1,4 +1,5 @@
 #include "enemy.hpp"
+#include "combat/iintent.hpp"
 
 namespace entities
 {
@@ -94,8 +95,6 @@ void Enemy::PerformTurn(combat::ITarget& target)
 		return;
 	}
 
-	ResetBlock();
-
 	auto* currentIntent = GetCurrentIntent();
 
 	if (!currentIntent)
@@ -118,13 +117,13 @@ void Enemy::AddEffect(std::unique_ptr<combat::BaseEffect> effect)
 	m_effects.push_front(std::move(effect));
 }
 
-void Enemy::ApplyEffects()
+void Enemy::ApplyEffects(combat::EffectContext& context)
 {
 	std::ranges::for_each(
 		m_effects,
-		[this](const auto& effect)
+		[&context](const auto& effect)
 		{
-			effect->Apply(*this);
+			effect->Apply(context);
 		}
 	);
 }

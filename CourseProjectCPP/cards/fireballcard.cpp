@@ -61,7 +61,7 @@ FireballCard::~FireballCard() noexcept
 	std::cout << "[FireballCard] destroyed\n";
 }
 
-bool FireballCard::ApplyEffect(entities::Player& player)
+bool FireballCard::ApplyEffect(entities::Player& player, combat::ITarget& target)
 {
 	std::cout << "[FireballCard] deals " << GetValue() << " damage to the target.\n";
 

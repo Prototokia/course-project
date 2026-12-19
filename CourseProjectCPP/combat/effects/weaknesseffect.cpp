@@ -1,4 +1,5 @@
 #include "weaknesseffect.hpp"
+#include "utils/percent.hpp"
 
 namespace combat
 {
@@ -7,9 +8,19 @@ WeaknessEffect::WeaknessEffect(DurationType durationType, int remainingTurns)
 	: BaseEffect(durationType, remainingTurns)
 {}
 
-void WeaknessEffect::Apply(IEffectReceiver&)
+void WeaknessEffect::Apply(EffectContext& context)
 {
-	// TODO: Добавить конкретную реализацию на этапе проектирования боевой системы
+	if (context.trigger != EffectTrigger::eOutgoingDamage)
+	{
+		return;
+	}
+
+	if (context.amount <= 0)
+	{
+		return;
+	}
+	
+	context.amount = utils::ScaleByPercent(context.amount, WEAKNESS_MODIFIER);
 }
 
 }

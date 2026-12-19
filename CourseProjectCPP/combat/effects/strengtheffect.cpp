@@ -26,9 +26,24 @@ void StrengthEffect::IncreaseStacks(int amount)
     m_stacks += amount;
 }
 
-void StrengthEffect::Apply(IEffectReceiver&)
+void StrengthEffect::Apply(EffectContext& context)
 {
-    // TODO: Добавить конкретную реализацию на этапе проектирования боевой системы
+    if (context.trigger != EffectTrigger::eOutgoingDamage)
+    {
+        return;
+    }
+
+    if (context.amount <= 0)
+    {
+        return;
+    }
+
+    if (m_stacks > std::numeric_limits<int>::max() - context.amount)
+    {
+        throw std::overflow_error("Damage overflow.");
+    }
+
+    context.amount += m_stacks;
 }
 
 }

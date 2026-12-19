@@ -6,6 +6,7 @@
 #include "cards/basecard.hpp"
 #include "combat/baseeffect.hpp"
 
+
 #include <iostream>
 #include <memory>
 #include <map>
@@ -78,7 +79,7 @@ public:
 	void EndTurn();
 
 	void AddEffect(std::unique_ptr<combat::BaseEffect> effect) override;
-	void ApplyEffects() override;
+	void ApplyEffects(combat::EffectContext& context) override;
 	void RemoveExpiredEffects(bool isCombatEnd = false) override;
 
 	[[nodiscard]] std::map<std::string, std::size_t> GetDeckComposition() const;

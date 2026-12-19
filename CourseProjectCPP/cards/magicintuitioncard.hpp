@@ -28,7 +28,7 @@ public:
     std::string Describe() const override;
 
 private:
-    bool ApplyEffect(entities::Player& player) override;
+    bool ApplyEffect(entities::Player& player, combat::ITarget& target) override;
     bool ApplyUpgrade() override;
 };
 

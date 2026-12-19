@@ -20,7 +20,7 @@ BaseEffect::BaseEffect(DurationType durationType, int remainingTurns)
 		{
 			if (m_remainingTurns <= 0)
 			{
-				throw new std::invalid_argument("Turn-based effect must have positive duration");
+				throw std::invalid_argument("Turn-based effect must have positive duration");
 			}
 			break;
 		}
@@ -28,7 +28,7 @@ BaseEffect::BaseEffect(DurationType durationType, int remainingTurns)
 			m_remainingTurns = 0;
 			break;
 		default:
-			throw new std::invalid_argument("Unknown duration type");
+			throw std::invalid_argument("Unknown duration type");
 	}
 }
 
