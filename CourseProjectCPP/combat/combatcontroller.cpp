@@ -30,9 +30,9 @@ CombatController::CombatController(entities::Player& player, std::vector<std::un
 	}
 }
 
-void CombatController::UpdateCombatState() noexcept
+void CombatController::UpdateCombatState()
 {
-	if (m_state == CombatState::ePlayerVictory || m_state == CombatState::ePlayerDefeat)
+	if (IsCombatFinished())
 	{
 		return;
 	}
@@ -186,6 +186,23 @@ void CombatController::RunEnemyPhase()
 	m_player.ApplyEffects(playerStartContext);
 
 	UpdateCombatState();
+}
+
+void CombatController::FinishCombat(CombatState result)
+{
+	if (IsCombatFinished())
+	{
+		return;
+	}
+
+	if (result != CombatState::ePlayerVictory && result != CombatState::ePlayerDefeat)
+	{
+		throw std::invalid_argument("Invalid combat result.");
+	}
+
+	m_state = result;
+
+	ClearCombatEffects();
 }
 
 [[nodiscard]] bool CombatController::IsCombatFinished() const noexcept

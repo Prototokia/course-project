@@ -27,7 +27,9 @@ private:
 
 	CombatState m_state{ CombatState::eNotStarted };
 
-	void UpdateCombatState() noexcept;
+	void UpdateCombatState();
+	
+	void ClearCombatEffects();
 
 public:
 	CombatController(entities::Player& player, std::vector<std::unique_ptr<entities::Enemy>>& enemies, int cardsPerTurn);
@@ -45,6 +47,7 @@ public:
 	void CheckCombatResult() noexcept;
 	void StartCombat();
 	void RunEnemyPhase();
+	void FinishCombat(CombatState result);
 
 	[[nodiscard]] bool IsCombatFinished() const noexcept;
 
