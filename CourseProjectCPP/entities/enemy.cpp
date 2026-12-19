@@ -153,4 +153,6 @@ void Enemy::RemoveExpiredEffects(bool isCombatEnd)
 	);
 }
 
+Enemy::~Enemy() noexcept = default;
+
 }
