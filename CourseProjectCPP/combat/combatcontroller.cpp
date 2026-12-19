@@ -57,6 +57,19 @@ void CombatController::UpdateCombatState()
 	}
 }
 
+void CombatController::ClearCombatEffects()
+{
+	m_player.RemoveExpiredEffects(true);
+
+	for (const auto& enemy : m_enemies)
+	{
+		if (enemy)
+		{
+			enemy->RemoveExpiredEffects(true);
+		}
+	}
+}
+
 void CombatController::CheckCombatResult() noexcept
 {
 	if (m_state == CombatState::eNotStarted)
