@@ -9,9 +9,11 @@
 #include "cards/fireballcard.hpp"
 #include "cards/magicintuitioncard.hpp"
 #include "cards/manaraycard.hpp"
+#include "cards/cardfactory.hpp"
 
 #include "entities/player.hpp"
 #include "entities/enemy.hpp"
+#include "entities/enemies/enemyfactory.hpp"
 
 #include "combat/combatcontroller.hpp"
 #include "combat/damagedealer.hpp"
