@@ -1,4 +1,4 @@
-#include "rooms/baseroom.hpp"
+#include "dungeon/rooms/baseroom.hpp"
 
 #include <algorithm>
 #include <stdexcept>

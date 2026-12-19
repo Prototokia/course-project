@@ -8,6 +8,10 @@ namespace rooms
 
 class BaseRoom
 {
+private:
+    bool m_isVisited{ false };
+    std::vector<BaseRoom*> m_connectedRooms;
+
 public:
     virtual ~BaseRoom() noexcept = default;
 
@@ -37,10 +41,6 @@ public:
     {
         return m_connectedRooms;
     }
-
-private:
-    bool m_isVisited{ false };
-    std::vector<BaseRoom*> m_connectedRooms;
 };
 
 }
