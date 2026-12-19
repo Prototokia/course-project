@@ -1,0 +1,120 @@
+#include "combatcontroller.hpp"
+
+#include <algorithm>
+#include <stdexcept>
+
+namespace combat
+{
+
+CombatController::CombatController(entities::Player& player, std::vector<std::unique_ptr<entities::Enemy>>& enemies, int cardsPerTurn)
+	: m_player{ player }
+	, m_enemies{ enemies }
+	, m_cardsPerTurn{ cardsPerTurn }
+{
+	if (cardsPerTurn < 0)
+	{
+		throw std::invalid_argument("Cards per turn cannot be negative.");
+	}
+
+	const bool hasNullEnemy = std::ranges::any_of(
+		m_enemies,
+		[](const auto& enemy)
+		{
+			return !enemy;
+		}
+	);
+
+	if (hasNullEnemy)
+	{
+		throw std::invalid_argument("Enemy collection cannot contain null pointers.");
+	}
+}
+
+void CombatController::UpdateCombatState() noexcept
+{
+	if (m_state == CombatState::ePlayerVictory || m_state == CombatState::ePlayerDefeat)
+	{
+		return;
+	}
+
+	if (m_player.GetCurrentHealth() <= 0)
+	{
+		m_state = CombatState::ePlayerDefeat;
+		return;
+	}
+
+	const bool hasAliveEnemy = std::ranges::any_of(
+		m_enemies,
+		[](const auto& enemy)
+		{
+			return enemy && enemy->GetCurrentHealth() > 0;
+		}
+	);
+
+	if (!hasAliveEnemy)
+	{
+		m_state = CombatState::ePlayerVictory;
+	}
+}
+
+void CombatController::StartCombat()
+{
+	if (m_state != CombatState::eNotStarted)
+	{
+		throw std::logic_error("Combat has already been started.");
+	}
+
+	UpdateCombatState();
+
+	if (IsCombatFinished())
+	{
+		return;
+	}
+
+	m_player.PrepareForCombat();
+
+	m_player.StartTurn(m_cardsPerTurn);
+
+	m_state = CombatState::ePlayerTurn;
+}
+
+void CombatController::RunEnemyPhase()
+{
+	if (m_state != CombatState::ePlayerTurn)
+	{
+		throw std::logic_error("Enemy phase can only start after player turn.");
+	}
+
+	UpdateCombatState();
+
+	if (IsCombatFinished())
+	{
+		return;
+	}
+
+	m_state = CombatState::eEnemyTurn;
+
+	for (const auto& enemy : m_enemies)
+	{
+		if (enemy->GetCurrentHealth() <= 0)
+		{
+			continue;
+		}
+
+		enemy->PerformTurn(m_player);
+
+		UpdateCombatState();
+
+		if (IsCombatFinished())
+		{
+			return;
+		}
+	}
+}
+
+[[nodiscard]] bool CombatController::IsCombatFinished() const noexcept
+{
+	return m_state == CombatState::ePlayerVictory || m_state == CombatState::ePlayerDefeat;
+}
+
+}
