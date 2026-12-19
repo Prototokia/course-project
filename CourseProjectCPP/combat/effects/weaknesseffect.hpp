@@ -7,10 +7,12 @@ namespace combat
 
 class WeaknessEffect final : public BaseEffect
 {
+private:
+	static constexpr double WEAKNESS_MODIFIER = 75.0;
 public:
 	WeaknessEffect(DurationType durationType, int remainingTurns);
 
-	void Apply(IEffectReceiver& target, combat::EffectTrigger trigger) override;
+	void Apply(EffectContext& context) override;
 };
 
 }
