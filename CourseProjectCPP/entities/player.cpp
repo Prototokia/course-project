@@ -215,7 +215,7 @@ void Player::StartTurn(int cardsToDraw)
 		throw std::invalid_argument("Number of cards to draw cannot be negative.");
 	}
 
-	m_currentHealth = m_maxMana;
+	m_currentMana = m_maxMana;
 
 	ResetBlock();
 
