@@ -21,6 +21,8 @@ add_executable (CourseProjectCPP
     "cards/basecard.hpp"
     "cards/cardpile.cpp"
     "cards/cardpile.hpp"
+    "cards/cardfactory.cpp"
+    "cards/cardfactory.hpp"
     "cards/barriercard.cpp"
     "cards/barriercard.hpp"
     "cards/fireballcard.cpp"
@@ -39,6 +41,14 @@ add_executable (CourseProjectCPP
     "cards/icespearcard.cpp"
     "cards/skillfulbarriercard.hpp"
     "cards/skillfulbarriercard.cpp"
+    "cards/fractalcard.hpp"
+    "cards/fractalcard.cpp"
+    "cards/healingcard.hpp"
+    "cards/healingcard.cpp"
+    "cards/doomstarscard.hpp"
+    "cards/doomstarscard.cpp"
+    "cards/soulsiphonecard.hpp"
+    "cards/soulsiphonecard.cpp"
 
     #Entities
     "entities/player.cpp"
@@ -82,6 +92,8 @@ add_executable (CourseProjectCPP
     "combat/effects/cloneeffect.hpp"
     "combat/effects/drawcardperturneffect.cpp"
     "combat/effects/drawcardperturneffect.hpp"
+    "combat/effects/soulsiphoneeffect.cpp"
+    "combat/effects/soulsiphoneeffect.hpp"
 
     "policies/ihealingpolicy.hpp"
     "policies/standardhealingpolicy.cpp"
