@@ -7,9 +7,15 @@
 namespace combat
 {
 
-ApplyEffectIntent::ApplyEffectIntent(std::function<std::unique_ptr<BaseEffect>()> effectFactory)
-    : m_effectFactory{ std::move(effectFactory) }
+ApplyEffectIntent::ApplyEffectIntent(std::string description, std::function<std::unique_ptr<BaseEffect>()> effectFactory)
+    : m_description{ description }
+    , m_effectFactory{ std::move(effectFactory) }
 {
+    if (m_description.empty())
+    {
+        throw std::invalid_argument("Effect description cannot be empty.");
+    }
+
     if (!m_effectFactory)
     {
         throw std::invalid_argument("Effect factory cannot be empty.");
@@ -33,6 +39,11 @@ void ApplyEffectIntent::Execute(entities::Enemy&, combat::ITarget& target)
     }
 
     effectReceiver->AddEffect(std::move(effect));
+}
+
+std::string ApplyEffectIntent::GetDescription() const
+{
+    return m_description;
 }
 
 }

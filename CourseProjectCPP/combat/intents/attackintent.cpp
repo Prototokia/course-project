@@ -19,4 +19,9 @@ void AttackIntent::Execute(entities::Enemy& enemy, combat::ITarget& target)
     target.TakeDamage(m_damage);
 }
 
+std::string AttackIntent::GetDescription() const
+{
+    return "Attack: " + std::to_string(m_damage) + " damage";
+}
+
 }

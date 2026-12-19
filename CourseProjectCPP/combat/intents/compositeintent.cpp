@@ -23,4 +23,26 @@ void CompositeIntent::Execute(entities::Enemy& enemy, combat::ITarget& target)
 	}
 }
 
+[[nodiscard]] std::string CompositeIntent::GetDescription() const
+{
+	std::string description;
+
+	for (const auto& intent : m_intents)
+	{
+		if (!description.empty())
+		{
+			description += " + ";
+		}
+
+		description += intent->GetDescription();
+	}
+
+	if (description.empty())
+	{
+		return "No actions";
+	}
+
+	return description;
+}
+
 }
