@@ -57,6 +57,16 @@ void CombatController::UpdateCombatState() noexcept
 	}
 }
 
+void CombatController::CheckCombatResult() noexcept
+{
+	if (m_state == CombatState::eNotStarted)
+	{
+		return;
+	}
+
+	UpdateCombatState();
+}
+
 void CombatController::StartCombat()
 {
 	if (m_state != CombatState::eNotStarted)

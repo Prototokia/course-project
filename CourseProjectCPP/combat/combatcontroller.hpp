@@ -42,6 +42,7 @@ public:
 
 	~CombatController() noexcept = default;
 
+	void CheckCombatResult() noexcept;
 	void StartCombat();
 	void RunEnemyPhase();
 
