@@ -5,6 +5,7 @@
 #include "witch.hpp"
 #include "ghost.hpp"
 #include "animatedarmor.hpp"
+#include "finalboss.hpp"
 
 #include <stdexcept>
 #include <unordered_map>
@@ -21,7 +22,8 @@ std::unique_ptr<Enemy> EnemyFactory::Create(std::string_view enemyId)
         { "skeleton", []() -> std::unique_ptr<Enemy> { return std::make_unique<Skeleton>(); } },
         { "witch", []() -> std::unique_ptr<Enemy> { return std::make_unique<Witch>(); } },
         { "ghost", []() -> std::unique_ptr<Enemy> { return std::make_unique<Ghost>(); } },
-        { "animated-armor", []() -> std::unique_ptr<Enemy> { return std::make_unique<AnimatedArmor>(); } }
+        { "animated-armor", []() -> std::unique_ptr<Enemy> { return std::make_unique<AnimatedArmor>(); } },
+        { "final-boss", []() -> std::unique_ptr<Enemy> { return std::make_unique<FinalBoss>(); } }
     };
 
     const auto it = creators.find(enemyId);
