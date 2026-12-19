@@ -86,6 +86,15 @@ void CombatController::StartCombat()
 	m_player.StartTurn(m_cardsPerTurn);
 
 	m_state = CombatState::ePlayerTurn;
+
+	EffectContext context{
+		EffectTrigger::eTurnStart,
+		m_player
+	};
+
+	m_player.ApplyEffects(context);
+
+	UpdateCombatState();
 }
 
 void CombatController::RunEnemyPhase()
@@ -94,6 +103,14 @@ void CombatController::RunEnemyPhase()
 	{
 		throw std::logic_error("Enemy phase can only start after player turn.");
 	}
+
+	EffectContext playerEndContext{
+		EffectTrigger::eTurnEnd,
+		m_player
+	};
+
+	m_player.ApplyEffects(playerEndContext);
+	m_player.RemoveExpiredEffects();
 
 	UpdateCombatState();
 
@@ -111,7 +128,43 @@ void CombatController::RunEnemyPhase()
 			continue;
 		}
 
+		enemy->ResetBlock();
+
+		EffectContext enemyStartContext{
+			EffectTrigger::eTurnStart,
+			*enemy
+		};
+
+		enemy->ApplyEffects(enemyStartContext);
+
+		if (enemy->GetCurrentHealth() <= 0)
+		{
+			UpdateCombatState();
+
+			if (IsCombatFinished())
+			{
+				return;
+			}
+
+			continue;
+		}
+
 		enemy->PerformTurn(m_player);
+
+		UpdateCombatState();
+
+		if (IsCombatFinished())
+		{
+			return;
+		}
+
+		EffectContext enemyEndContext{
+			EffectTrigger::eTurnEnd,
+			*enemy
+		};
+
+		enemy->ApplyEffects(enemyEndContext);
+		enemy->RemoveExpiredEffects();
 
 		UpdateCombatState();
 
@@ -124,6 +177,15 @@ void CombatController::RunEnemyPhase()
 	m_player.StartTurn(m_cardsPerTurn);
 
 	m_state = CombatState::ePlayerTurn;
+
+	EffectContext playerStartContext{
+		EffectTrigger::eTurnStart,
+		m_player
+	};
+
+	m_player.ApplyEffects(playerStartContext);
+
+	UpdateCombatState();
 }
 
 [[nodiscard]] bool CombatController::IsCombatFinished() const noexcept
