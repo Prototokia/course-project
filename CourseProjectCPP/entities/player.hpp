@@ -75,7 +75,7 @@ public:
 	void PrepareForCombat();
 
 	void StartTurn(int cardsToDraw);
-	bool PlayCard(int cardIndex, combat::ITarget& target);
+	bool PlayCard(int cardIndex, std::span<combat::ITarget* const> targets);
 	void EndTurn();
 
 	void AddEffect(std::unique_ptr<combat::BaseEffect> effect) override;

@@ -1,4 +1,4 @@
-#include "enemy.hpp"
+#include "entities/enemy.hpp"
 #include "combat/iintent.hpp"
 
 namespace entities
@@ -152,5 +152,7 @@ void Enemy::RemoveExpiredEffects(bool isCombatEnd)
 		}
 	);
 }
+
+Enemy::~Enemy() noexcept = default;
 
 }

@@ -181,7 +181,7 @@ bool Player::DrawCard()
 	return true;
 }
 
-bool Player::PlayCard(int cardIndex, combat::ITarget& target)
+bool Player::PlayCard(int cardIndex, std::span<combat::ITarget* const> targets)
 {
 	if (cardIndex < 0 || cardIndex >= m_hand.GetCount())
 	{
@@ -196,7 +196,7 @@ bool Player::PlayCard(int cardIndex, combat::ITarget& target)
 
 		return false;
 	}
-	if (!cardToPlay->Play(*this, target))
+	if (!cardToPlay->Play(*this, targets))
 	{
 		return false;
 	}

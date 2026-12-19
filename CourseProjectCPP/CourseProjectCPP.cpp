@@ -2,81 +2,125 @@
 //
 #include "CourseProjectCPP.h"
 
-int main()
+void RunCombatScenario()
 {
-    entities::Player player{ 30, 3, 0 };
+    entities::Player player{ 100, 3, 0 };
 
-    player.AddCardToDeck(std::make_shared<cards::ManaRayCard>());
+    auto fireStorm = cards::CardFactory::Create("fire-storm");
+
+    player.AddCardToDeck(
+        std::shared_ptr<cards::BaseCard>{ std::move(fireStorm) }
+    );
 
     std::vector<std::unique_ptr<entities::Enemy>> enemies;
 
-    auto enemy = std::make_unique<entities::Enemy>("Training Dummy", 14);
+    enemies.push_back(
+        entities::EnemyFactory::Create("slime")
+    );
 
-    auto combination = std::make_unique<combat::CompositeIntent>();
+    enemies.push_back(
+        entities::EnemyFactory::Create("skeleton")
+    );
 
-    combination->AddIntent(
-        std::make_unique<combat::AttackIntent>(3));
-
-    combination->AddIntent(
-        std::make_unique<combat::BlockIntent>(2));
-
-    enemy->AddIntent(std::move(combination));
-
-    enemies.push_back(std::move(enemy));
-
-    combat::CombatController controller{
-        player,
-        enemies,
-        1
-    };
+    combat::CombatController controller{ player, enemies, 1 };
 
     controller.StartCombat();
 
-    std::cout << "Combat started!\n";
-
-    int round = 1;
+    int turn = 1;
 
     while (!controller.IsCombatFinished())
     {
-        std::cout << "\n===== ROUND " << round << " =====\n";
+        std::cout << "\n========== TURN " << turn << " ==========\n";
 
-        if (controller.GetCombatState() ==
-            combat::CombatController::CombatState::ePlayerTurn)
+        std::cout << "Player HP: " << player.GetCurrentHealth() << '\n';
+        std::cout << "Player mana: " << player.GetCurrentMana() << '\n';
+
+        for (const auto& enemy : enemies)
         {
-            std::cout << "Player turn\n";
-
-            // Игрок разыгрывает карту.
-            const bool played = player.PlayCard(0, *enemies.front());
-
-            if (played)
+            if (enemy->GetCurrentHealth() <= 0)
             {
-                std::cout << "Enemy health: "
-                    << enemies.front()->GetCurrentHealth()
-                    << '\n';
+                continue;
             }
 
-            player.EndTurn();
-
-            controller.RunEnemyPhase();
-
-            std::cout << "Player health: "
-                << player.GetCurrentHealth()
+            std::cout << enemy->GetName()
+                << " intent: "
+                << enemy->GetCurrentIntent()->GetDescription()
                 << '\n';
         }
 
-        ++round;
+        std::vector<combat::ITarget*> targets;
+
+        for (const auto& enemy : enemies)
+        {
+            if (enemy->GetCurrentHealth() > 0)
+            {
+                targets.push_back(enemy.get());
+            }
+        }
+
+        if (targets.empty())
+        {
+            break;
+        }
+
+        const bool cardPlayed = player.PlayCard(
+            0,
+            std::span<combat::ITarget* const>{ targets }
+        );
+
+        if (!cardPlayed)
+        {
+            std::cout << "Failed to play Fire Storm.\n";
+            break;
+        }
+
+        std::cout << "\nAfter Fire Storm:\n";
+
+        for (const auto& enemy : enemies)
+        {
+            std::cout << enemy->GetName()
+                << " HP: " << enemy->GetCurrentHealth()
+                << '\n';
+        }
+
+        controller.RunEnemyPhase();
+
+        std::cout << "\nAfter enemy phase:\n";
+
+        std::cout << "Player HP: "
+            << player.GetCurrentHealth() << '\n';
+
+        for (const auto& enemy : enemies)
+        {
+            std::cout << enemy->GetName()
+                << " HP: " << enemy->GetCurrentHealth()
+                << '\n';
+        }
+
+        ++turn;
     }
 
-    if (controller.GetCombatState() ==
-        combat::CombatController::CombatState::ePlayerVictory)
+    std::cout << "\n========== COMBAT FINISHED ==========\n";
+
+    switch (controller.GetCombatState())
     {
-        std::cout << "\nPLAYER VICTORY!\n";
+    case combat::CombatController::CombatState::ePlayerVictory:
+        std::cout << "PLAYER VICTORY!\n";
+        break;
+
+    case combat::CombatController::CombatState::ePlayerDefeat:
+        std::cout << "PLAYER DEFEAT!\n";
+        break;
+
+    default:
+        std::cout << "COMBAT NOT FINISHED.\n";
+        break;
     }
-    else if (controller.GetCombatState() ==
-        combat::CombatController::CombatState::ePlayerDefeat)
-    {
-        std::cout << "\nPLAYER DEFEAT!\n";
-    }
+}
+
+int main()
+{
+    RunCombatScenario();
 
     return 0;
 }

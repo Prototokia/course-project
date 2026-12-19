@@ -41,6 +41,8 @@ add_executable (CourseProjectCPP
     "cards/icespearcard.cpp"
     "cards/skillfulbarriercard.hpp"
     "cards/skillfulbarriercard.cpp"
+    "cards/firestormcard.hpp"
+    "cards/firestormcard.cpp"
     "cards/fractalcard.hpp"
     "cards/fractalcard.cpp"
     "cards/healingcard.hpp"
@@ -55,6 +57,22 @@ add_executable (CourseProjectCPP
     "entities/player.hpp"
     "entities/enemy.hpp"
     "entities/enemy.cpp"
+
+    #Enemies
+    "entities/enemies/enemyfactory.hpp"
+    "entities/enemies/enemyfactory.cpp"
+    "entities/enemies/slime.hpp"
+    "entities/enemies/slime.cpp"
+    "entities/enemies/skeleton.hpp"
+    "entities/enemies/skeleton.cpp"
+    "entities/enemies/witch.hpp"
+    "entities/enemies/witch.cpp"
+    "entities/enemies/ghost.hpp"
+    "entities/enemies/ghost.cpp"
+    "entities/enemies/animatedarmor.hpp"
+    "entities/enemies/animatedarmor.cpp"
+    "entities/enemies/finalboss.hpp"
+    "entities/enemies/finalboss.cpp"
 
     #Combat
     "combat/combatcontroller.hpp"

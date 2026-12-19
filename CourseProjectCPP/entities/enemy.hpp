@@ -49,7 +49,7 @@ public:
 	Enemy& operator=(const Enemy&) = delete;
 	Enemy& operator=(Enemy&&) = delete;
 
-	~Enemy() noexcept override = default;
+	~Enemy() noexcept override;
 
 	void TakeDamage(int damageAmount) override;
 	void Heal(int healAmount);

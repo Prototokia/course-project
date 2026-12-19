@@ -25,7 +25,7 @@ bool BaseCard::Play(entities::Player& player, std::span<combat::ITarget* const> 
         return false;
     }
 
-    if (ApplyEffect(player, targets))
+    if (!ApplyEffect(player, targets))
     {
         player.GainMana(m_manaCost);
 
