@@ -39,7 +39,7 @@ void CombatController::UpdateCombatState()
 
 	if (m_player.GetCurrentHealth() <= 0)
 	{
-		m_state = CombatState::ePlayerDefeat;
+		FinishCombat(CombatState::ePlayerDefeat);
 		return;
 	}
 
@@ -53,7 +53,7 @@ void CombatController::UpdateCombatState()
 
 	if (!hasAliveEnemy)
 	{
-		m_state = CombatState::ePlayerVictory;
+		FinishCombat(CombatState::ePlayerVictory);
 	}
 }
 
