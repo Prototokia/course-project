@@ -3,19 +3,32 @@
 
 #pragma once
 
-#include "entities/player.hpp"
-#include "cards/cardpile.hpp"
 #include "cards/basecard.hpp"
-#include "cards/manaraycard.hpp"
+#include "cards/cardpile.hpp"
 #include "cards/barriercard.hpp"
-#include "cards/magicintuitioncard.hpp"
 #include "cards/fireballcard.hpp"
-#include "policies/enhancedhealingpolicy.hpp"
-#include "exceptions/gameruleexceptions.hpp"
+#include "cards/magicintuitioncard.hpp"
+#include "cards/manaraycard.hpp"
+
+#include "entities/player.hpp"
+#include "entities/enemy.hpp"
+
+#include "combat/combatcontroller.hpp"
 #include "combat/idamagedealer.hpp"
 #include "combat/itarget.hpp"
-#include "utils/percent.hpp"
-#include "shop/shopcatalog.hpp"
+#include "combat/ieffectreceiver.hpp"
+#include "combat/baseeffect.hpp"
+
+#include "combat/iintent.hpp"
+#include "combat/intents/attackintent.hpp"
+#include "combat/intents/blockintent.hpp"
+#include "combat/intents/healintent.hpp"
+#include "combat/intents/applyeffectintent.hpp"
+#include "combat/intents/compositeintent.hpp"
+
+#include "combat/effects/weaknesseffect.hpp"
+#include "combat/effects/vulnerableeffect.hpp"
+#include "combat/effects/strengtheffect.hpp"
 
 #include <iostream>
 #include <algorithm>
