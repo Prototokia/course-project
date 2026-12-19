@@ -2,7 +2,6 @@
 
 #include "combat/itarget.hpp"
 #include "combat/ieffectreceiver.hpp"
-#include "combat/iintent.hpp"
 #include "combat/baseeffect.hpp"
 
 #include <cstddef>
