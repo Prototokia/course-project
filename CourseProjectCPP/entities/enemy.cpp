@@ -1,4 +1,5 @@
 #include "enemy.hpp"
+#include "combat/iintent.hpp"
 
 namespace entities
 {
@@ -118,13 +119,13 @@ void Enemy::AddEffect(std::unique_ptr<combat::BaseEffect> effect)
 	m_effects.push_front(std::move(effect));
 }
 
-void Enemy::ApplyEffects()
+void Enemy::ApplyEffects(combat::EffectTrigger effectTrigger)
 {
 	std::ranges::for_each(
 		m_effects,
-		[this](const auto& effect)
+		[this, effectTrigger](const auto& effect)
 		{
-			effect->Apply(*this);
+			effect->Apply(*this, effectTrigger);
 		}
 	);
 }

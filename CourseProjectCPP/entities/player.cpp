@@ -317,13 +317,13 @@ void Player::AddEffect(std::unique_ptr<combat::BaseEffect> effect)
 	m_effects.push_front(std::move(effect));
 }
 
-void Player::ApplyEffects()
+void Player::ApplyEffects(combat::EffectTrigger effectTrigger)
 {
 	std::ranges::for_each(
 		m_effects,
-		[this](const auto& effect)
+		[this, effectTrigger](const auto& effect)
 		{
-			effect->Apply(*this);
+			effect->Apply(*this, effectTrigger);
 		}
 	);
 }

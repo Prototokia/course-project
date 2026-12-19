@@ -78,7 +78,7 @@ public:
 	void EndTurn();
 
 	void AddEffect(std::unique_ptr<combat::BaseEffect> effect) override;
-	void ApplyEffects() override;
+	void ApplyEffects(combat::EffectTrigger effectTrigger) override;
 	void RemoveExpiredEffects(bool isCombatEnd = false) override;
 
 	[[nodiscard]] std::map<std::string, std::size_t> GetDeckComposition() const;
