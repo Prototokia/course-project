@@ -16,6 +16,11 @@
 #include <string_view>
 #include <utility>
 
+namespace combat
+{
+	class IIntent;
+}
+
 namespace entities
 {
 
