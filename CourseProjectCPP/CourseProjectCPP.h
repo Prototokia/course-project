@@ -20,6 +20,7 @@
 #include "combat/itarget.hpp"
 #include "combat/ieffectreceiver.hpp"
 #include "combat/baseeffect.hpp"
+#include "combat/battlereward.hpp"
 
 #include "combat/iintent.hpp"
 #include "combat/intents/attackintent.hpp"

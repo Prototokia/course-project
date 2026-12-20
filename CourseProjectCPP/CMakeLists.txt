@@ -83,6 +83,8 @@ add_executable (CourseProjectCPP
     "combat/ieffectreceiver.hpp"
     "combat/baseeffect.hpp"
     "combat/baseeffect.cpp"
+    "combat/battlereward.hpp"
+    "combat/battlereward.cpp"
 
     #Intents
     "combat/iintent.hpp"
