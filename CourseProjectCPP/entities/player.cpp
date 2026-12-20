@@ -152,11 +152,24 @@ bool Player::DrawCard()
 		while (m_discard.GetCount() > 0)
 		{
 			auto recycledCard = m_discard.DrawCard();
+			auto card = recycledCard.lock();
 
-			if (!recycledCard.expired())
+			if (!card)
 			{
-				m_draw.AddCard(std::move(recycledCard));
+				continue;
 			}
+
+			if (card->GetCardType() == cards::BaseCard::CardType::eTalent && card->HasBeenPlayedThisCombat())
+			{
+				continue;
+			}
+
+			m_draw.AddCard(std::move(recycledCard));
+		}
+
+		if (m_draw.GetCount() == 0)
+		{
+			return false;
 		}
 
 		m_draw.Shuffle();
