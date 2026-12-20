@@ -1,6 +1,6 @@
 #include "dungeon/rooms/restroom.hpp"
 
-#include "utils/input.hpp"
+#include "utils/readinteger.hpp"
 
 #include <algorithm>
 #include <iostream>

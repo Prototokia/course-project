@@ -3,7 +3,7 @@
 #include "combat/combatcontroller.hpp"
 #include "combat/battlereward.hpp"
 #include "combat/iintent.hpp"
-#include "utils/input.hpp"
+#include "utils/readinteger.hpp"
 
 #include <iostream>
 #include <limits>

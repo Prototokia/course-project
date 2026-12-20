@@ -48,4 +48,4 @@ public:
     bool TryPurchase(entities::Player& player);
 };
 
-}#pragma once
+}

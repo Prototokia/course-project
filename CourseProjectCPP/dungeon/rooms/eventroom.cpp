@@ -9,7 +9,7 @@
 
 #include "dungeon/rooms/combatroom.hpp"
 
-#include "utils/input.hpp"
+#include "utils/readinteger.hpp"
 
 #include <iostream>
 #include <memory>

@@ -139,11 +139,29 @@ add_executable (CourseProjectCPP
     "policies/enhancedhealingpolicy.cpp"
     "policies/enhancedhealingpolicy.hpp"
 
+    #Dungeon rooms
+    "dungeon/rooms/baseroom.hpp"
+    "dungeon/rooms/baseroom.cpp"
+
+    #Shop
+    "dungeon/rooms/shop/offer.hpp"
+    "dungeon/rooms/shop/offer.cpp"
+    "dungeon/rooms/shop/shopcatalog.hpp"
+    "dungeon/rooms/shop/shopcatalog.cpp"
+    "dungeon/rooms/shop/shoproom.hpp"
+    "dungeon/rooms/shop/shoproom.cpp"
+
+    "dungeon/rooms/restroom.hpp"
+    "dungeon/rooms/restroom.cpp"
+    "dungeon/rooms/combatroom.hpp"
+    "dungeon/rooms/combatroom.cpp"
+    "dungeon/rooms/eventroom.hpp"
+    "dungeon/rooms/eventroom.cpp"
+
     "exceptions/gameruleexceptions.hpp"
 
-    "shop/shopcatalog.hpp"
-
     "utils/percent.hpp"
+    "utils/readinteger.hpp"
 )
 
 target_include_directories(CourseProjectCPP PRIVATE
