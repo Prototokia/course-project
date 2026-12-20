@@ -3,6 +3,7 @@
 
 #pragma once
 #include "utils/consolecolor.hpp"
+#include "ui/combatview.hpp"
 
 #include "cards/basecard.hpp"
 #include "cards/cardpile.hpp"

@@ -16,6 +16,9 @@ add_executable (CourseProjectCPP
     "CourseProjectCPP.cpp" 
     "CourseProjectCPP.h"
 
+    "ui/combatview.hpp"
+    "ui/combatview.cpp"
+
     "gamesession.cpp"
     "gamesession.hpp"
     
