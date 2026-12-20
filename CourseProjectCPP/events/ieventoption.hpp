@@ -2,6 +2,11 @@
 
 #include <string>
 #include "entities/player.hpp"
+#include "events/eventaction.hpp"
+
+#include <cstddef>
+#include <optional>
+#include <string_view>
 
 
 namespace events
@@ -14,9 +19,11 @@ public:
 
     [[nodiscard]] virtual bool CanChoose(const entities::Player& player) const = 0;
 
-    virtual void Execute(entities::Player& player) = 0;
+    [[nodiscard]]
+    virtual std::optional<EventAction> Execute(entities::Player& player, std::optional<std::size_t> cardIndex = std::nullopt) = 0;
 
-    [[nodiscard]] virtual std::string GetDescription() const = 0;
+    [[nodiscard]]
+    virtual std::string_view GetDescription() const noexcept = 0;
 };
 
 }

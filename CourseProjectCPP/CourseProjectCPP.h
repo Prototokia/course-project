@@ -15,6 +15,9 @@
 #include "entities/enemy.hpp"
 #include "entities/enemies/enemyfactory.hpp"
 
+#include "events/ieventoption.hpp"
+#include "events/randomevent.hpp"
+
 #include "combat/combatcontroller.hpp"
 #include "combat/damagedealer.hpp"
 #include "combat/itarget.hpp"

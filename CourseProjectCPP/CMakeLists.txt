@@ -74,6 +74,11 @@ add_executable (CourseProjectCPP
     "entities/enemies/finalboss.hpp"
     "entities/enemies/finalboss.cpp"
 
+    #Events
+    "events/ieventoption.hpp"
+    "events/randomevent.hpp"
+    "events/randomevent.cpp"
+
     #Combat
     "combat/combatcontroller.hpp"
     "combat/combatcontroller.cpp"

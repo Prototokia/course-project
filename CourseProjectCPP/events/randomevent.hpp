@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -16,7 +17,9 @@ class RandomEvent final
 {
 private:
     std::string m_description;
+
     std::vector<std::unique_ptr<IEventOption>> m_options;
+
     bool m_isCompleted{ false };
 
 public:
@@ -30,18 +33,23 @@ public:
 
     void AddOption(std::unique_ptr<IEventOption> option);
 
-    [[nodiscard]] std::vector<std::size_t> FindAvailableOptions(const entities::Player& player) const;
+    [[nodiscard]]
+    std::vector<std::size_t> FindAvailableOptions(const entities::Player& player) const;
 
-    bool SelectOption(std::size_t optionIndex, entities::Player& player);
+    [[nodiscard]]
+    std::optional<EventAction> SelectOption(std::size_t optionIndex, entities::Player& player, std::optional<std::size_t> cardIndex = std::nullopt);
 
-    [[nodiscard]] const IEventOption* GetOption(std::size_t optionIndex) const noexcept;
+    [[nodiscard]]
+    const IEventOption* GetOption(std::size_t optionIndex) const noexcept;
 
-    [[nodiscard]] std::string_view GetDescription() const noexcept
+    [[nodiscard]]
+    std::string_view GetDescription() const noexcept
     {
         return m_description;
     }
 
-    [[nodiscard]] bool IsCompleted() const noexcept
+    [[nodiscard]]
+    bool IsCompleted() const noexcept
     {
         return m_isCompleted;
     }
