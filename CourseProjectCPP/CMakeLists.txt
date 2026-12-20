@@ -167,6 +167,7 @@ add_executable (CourseProjectCPP
 
     "utils/percent.hpp"
     "utils/readinteger.hpp"
+    "utils/consolecolor.hpp"
 )
 
 target_include_directories(CourseProjectCPP PRIVATE

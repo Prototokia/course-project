@@ -12,6 +12,8 @@
 
 int main()
 {
+    utils::console::EnableVirtualTerminalProcessing();
+
     game::GameSession session;
 
     session.StartNewGame();
