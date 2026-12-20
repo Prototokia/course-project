@@ -1,6 +1,13 @@
 ﻿// CourseProjectCPP.cpp: определяет точку входа для приложения.
-//
+
 #include "CourseProjectCPP.h"
+
+#include <iostream>
+#include <memory>
+#include <span>
+#include <vector>
+#include <cstddef>
+#include <utility>
 
 void RunCombatScenario()
 {
@@ -32,8 +39,11 @@ void RunCombatScenario()
     {
         std::cout << "\n========== TURN " << turn << " ==========\n";
 
-        std::cout << "Player HP: " << player.GetCurrentHealth() << '\n';
-        std::cout << "Player mana: " << player.GetCurrentMana() << '\n';
+        std::cout << "Player HP: "
+            << player.GetCurrentHealth() << '\n';
+
+        std::cout << "Player mana: "
+            << player.GetCurrentMana() << '\n';
 
         for (const auto& enemy : enemies)
         {
@@ -117,6 +127,7 @@ void RunCombatScenario()
         break;
     }
 
+    // Получение награды после победы.
     if (controller.GetCombatState() ==
         combat::CombatController::CombatState::ePlayerVictory)
     {
@@ -125,48 +136,100 @@ void RunCombatScenario()
         if (!reward)
         {
             std::cout << "Failed to generate reward.\n";
-            return;
-        }
-
-        std::cout << "\n========== BATTLE REWARD ==========\n";
-        std::cout << "Coins: " << reward->GetCoins() << '\n';
-
-        const auto& cardOptions = reward->GetCardOptions();
-
-        for (std::size_t i = 0; i < cardOptions.size(); ++i)
-        {
-            std::cout << "\n[" << i << "]\n";
-            std::cout << *cardOptions[i] << '\n';
-        }
-
-        std::cout << "\nChoose a card (0-2): ";
-
-        std::size_t selectedIndex{};
-        std::cin >> selectedIndex;
-
-        const int previousCoins = player.GetCoins();
-
-        if (reward->ChooseCard(player, selectedIndex))
-        {
-            std::cout << "\nReward claimed!\n";
-            std::cout << "Coins received: "
-                << player.GetCoins() - previousCoins << '\n';
-
-            std::cout << "Current coins: "
-                << player.GetCoins() << '\n';
-
-            std::cout << "\nUpdated deck:\n";
-
-            for (const auto& [cardName, count] : player.GetDeckComposition())
-            {
-                std::cout << cardName << ": " << count << '\n';
-            }
         }
         else
         {
-            std::cout << "Invalid reward selection.\n";
+            std::cout << "\n========== BATTLE REWARD ==========\n";
+
+            std::cout << "Coins: "
+                << reward->GetCoins() << '\n';
+
+            const auto& cardOptions = reward->GetCardOptions();
+
+            for (std::size_t i = 0; i < cardOptions.size(); ++i)
+            {
+                std::cout << "\n[" << i << "]\n";
+                std::cout << *cardOptions[i] << '\n';
+            }
+
+            std::cout << "\nChoose a card (0-2): ";
+
+            std::size_t selectedIndex{};
+
+            if (!(std::cin >> selectedIndex))
+            {
+                std::cout << "Invalid input.\n";
+            }
+            else
+            {
+                const int previousCoins = player.GetCoins();
+
+                if (reward->ChooseCard(player, selectedIndex))
+                {
+                    std::cout << "\nReward claimed!\n";
+
+                    std::cout << "Coins received: "
+                        << player.GetCoins() - previousCoins << '\n';
+
+                    std::cout << "Current coins: "
+                        << player.GetCoins() << '\n';
+
+                    std::cout << "\nUpdated deck:\n";
+
+                    for (const auto& [cardName, count] :
+                        player.GetDeckComposition())
+                    {
+                        std::cout << cardName << ": " << count << '\n';
+                    }
+
+                    // Проверка 1: нельзя получить одну награду дважды.
+                    std::cout << "\n========== REPEATED CLAIM CHECK ==========\n";
+
+                    const int coinsAfterFirstClaim = player.GetCoins();
+
+                    const bool secondClaimAccepted =
+                        reward->ChooseCard(player, selectedIndex);
+
+                    const bool coinsUnchanged =
+                        player.GetCoins() == coinsAfterFirstClaim;
+
+                    std::cout << "Second claim rejected: "
+                        << (!secondClaimAccepted ? "yes" : "no")
+                        << '\n';
+
+                    std::cout << "Coins unchanged: "
+                        << (coinsUnchanged ? "yes" : "no")
+                        << '\n';
+                }
+                else
+                {
+                    std::cout << "Invalid reward selection.\n";
+                }
+            }
         }
     }
+
+    std::cout << "\n========== DEFEAT REWARD CHECK ==========\n";
+
+    entities::Player defeatedPlayer{ 100, 3, 0 };
+
+    std::vector<std::unique_ptr<entities::Enemy>> defeatedEnemies;
+
+    combat::CombatController defeatController{
+        defeatedPlayer,
+        defeatedEnemies,
+        1
+    };
+
+    defeatController.FinishCombat(
+        combat::CombatController::CombatState::ePlayerDefeat
+    );
+
+    auto defeatReward = combat::BattleReward::Generate(defeatController);
+
+    std::cout << "Reward generated after defeat: "
+        << (defeatReward.has_value() ? "yes" : "no")
+        << '\n';
 }
 
 int main()
