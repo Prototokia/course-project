@@ -140,6 +140,8 @@ add_executable (CourseProjectCPP
     "policies/enhancedhealingpolicy.hpp"
 
     #Dungeon rooms
+    "dungeon/dungeonmap.hpp"
+    "dungeon/dungeonmap.cpp"
     "dungeon/rooms/baseroom.hpp"
     "dungeon/rooms/baseroom.cpp"
 

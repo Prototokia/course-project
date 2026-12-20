@@ -50,6 +50,7 @@
 #include "dungeon/rooms/restroom.hpp"
 #include "dungeon/rooms/combatroom.hpp"
 #include "dungeon/rooms/eventroom.hpp"
+#include "dungeon/dungeonmap.hpp"
 
 #include "events/options/eventoptions.hpp"
 
