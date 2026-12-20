@@ -1,5 +1,5 @@
 #include "dungeon/rooms/shop/shoproom.hpp"
-#include "utils/readinteger.hpp"
+#include "ui/consoleinput.hpp"
 
 #include <iostream>
 #include <limits>
@@ -49,7 +49,7 @@ void ShopRoom::Interact(entities::Player& player)
 
         int choice{};
 
-        if (!utils::ReadInteger(std::cin, choice))
+        if (!ui::ConsoleInput::ReadInteger(std::cin, choice))
         {
             if (std::cin.eof())
             {
@@ -110,7 +110,7 @@ void ShopRoom::Interact(entities::Player& player)
 
             int cardChoice{};
 
-            if (!utils::ReadInteger(std::cin, cardChoice))
+            if (!ui::ConsoleInput::ReadInteger(std::cin, cardChoice))
             {
                 if (std::cin.eof())
                 {

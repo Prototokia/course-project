@@ -3,7 +3,7 @@
 #include "combat/combatcontroller.hpp"
 #include "combat/battlereward.hpp"
 #include "combat/iintent.hpp"
-#include "utils/readinteger.hpp"
+#include "ui/consoleinput.hpp"
 #include "ui/combatview.hpp"
 
 #include <iostream>
@@ -72,7 +72,7 @@ void CombatRoom::Interact(entities::Player& player)
 
         int cardChoice{};
 
-        if (!utils::ReadInteger(std::cin, cardChoice))
+        if (!ui::ConsoleInput::ReadInteger(std::cin, cardChoice))
         {
             if (std::cin.eof())
             {
@@ -117,7 +117,7 @@ void CombatRoom::Interact(entities::Player& player)
 
             int targetChoice{};
 
-            if (!utils::ReadInteger(std::cin, targetChoice))
+            if (!ui::ConsoleInput::ReadInteger(std::cin, targetChoice))
             {
                 if (std::cin.eof())
                 {
@@ -187,7 +187,7 @@ void CombatRoom::Interact(entities::Player& player)
 
             int selectedIndex{};
 
-            if (!utils::ReadInteger(std::cin, selectedIndex))
+            if (!ui::ConsoleInput::ReadInteger(std::cin, selectedIndex))
             {
                 if (std::cin.eof())
                 {

@@ -28,7 +28,8 @@ public:
         eNotStarted,
         eInProgress,
         eVictory,
-        eDefeat
+        eDefeat,
+        eAbandoned
     };
 
 private:

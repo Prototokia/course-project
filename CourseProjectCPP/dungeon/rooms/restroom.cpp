@@ -1,6 +1,6 @@
 #include "dungeon/rooms/restroom.hpp"
 
-#include "utils/readinteger.hpp"
+#include "ui/consoleinput.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -64,7 +64,7 @@ void RestRoom::Interact(entities::Player& player)
 
         int choice{};
 
-        if (!utils::ReadInteger(std::cin, choice))
+        if (!ui::ConsoleInput::ReadInteger(std::cin, choice))
         {
             if (std::cin.eof())
             {
@@ -113,7 +113,7 @@ void RestRoom::Interact(entities::Player& player)
 
             int cardChoice{};
 
-            if (!utils::ReadInteger(std::cin, cardChoice))
+            if (!ui::ConsoleInput::ReadInteger(std::cin, cardChoice))
             {
                 if (std::cin.eof())
                 {

@@ -9,7 +9,7 @@
 
 #include "dungeon/rooms/combatroom.hpp"
 
-#include "utils/readinteger.hpp"
+#include "ui/consoleinput.hpp"
 
 #include <iostream>
 #include <memory>
@@ -60,7 +60,7 @@ void EventRoom::Interact(entities::Player& player)
 
         int choice{};
 
-        if (!utils::ReadInteger(std::cin, choice))
+        if (!ui::ConsoleInput::ReadInteger(std::cin, choice))
         {
             if (std::cin.eof())
             {
@@ -104,7 +104,7 @@ void EventRoom::Interact(entities::Player& player)
 
             int cardChoice{};
 
-            if (!utils::ReadInteger(std::cin, cardChoice))
+            if (!ui::ConsoleInput::ReadInteger(std::cin, cardChoice))
             {
                 if (std::cin.eof())
                 {
@@ -177,7 +177,7 @@ void EventRoom::Interact(entities::Player& player)
 
                 int cardChoice{};
 
-                if (!utils::ReadInteger(std::cin, cardChoice))
+                if (!ui::ConsoleInput::ReadInteger(std::cin, cardChoice))
                 {
                     if (std::cin.eof())
                     {
