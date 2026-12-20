@@ -282,4 +282,22 @@ void CombatRoom::Interact(entities::Player& player)
     }
 }
 
+bool CombatRoom::IsCleared() const noexcept
+{
+    if (m_enemies.empty())
+    {
+        return false;
+    }
+
+    for (const auto& enemy : m_enemies)
+    {
+        if (!enemy || enemy->GetCurrentHealth() > 0)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 }

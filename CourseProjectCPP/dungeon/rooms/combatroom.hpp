@@ -18,6 +18,9 @@ public:
     explicit CombatRoom(std::vector<std::unique_ptr<entities::Enemy>> enemies);
 
     void Interact(entities::Player& player) override;
+
+    [[nodiscard]]
+    bool IsCleared() const noexcept;
 };
 
 }
