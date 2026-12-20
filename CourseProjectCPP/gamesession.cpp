@@ -2,15 +2,16 @@
 
 #include "cards/cardfactory.hpp"
 #include "dungeon/rooms/combatroom.hpp"
-#include "dungeon/rooms/eventroom.hpp"
-#include "dungeon/rooms/restroom.hpp"
-#include "dungeon/rooms/shop/shoproom.hpp"
+
 #include "ui/consoleinput.hpp"
+#include "ui/dungeonview.hpp"
+#include "utils/consolecolor.hpp"
 
 #include <iostream>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
+#include <string>
 
 namespace game
 {
@@ -58,6 +59,9 @@ void GameSession::Run()
         return;
     }
 
+    ui::DungeonView view;
+    std::string statusMessage;
+
     try
     {
         while (m_runState == RunState::eInProgress)
@@ -66,8 +70,6 @@ void GameSession::Run()
             {
                 throw std::logic_error("Current room is null.");
             }
-
-            std::cout << "\n========== CURRENT ROOM ==========\n";
 
             m_currentRoom->Interact(m_player);
 
@@ -100,51 +102,26 @@ void GameSession::Run()
                 throw std::logic_error("No available rooms to continue the run.");
             }
 
-            std::cout << "\n========== AVAILABLE ROOMS ==========\n";
+            view.RenderAvailableRooms(
+                m_player,
+                availableRooms,
+                m_dungeonMap.GetFinalRoom(),
+                statusMessage
+            );
 
-            for (std::size_t i = 0; i < availableRooms.size(); ++i)
-            {
-                auto* room = availableRooms[i];
-
-                std::string_view roomName{ "Unknown room" };
-
-                if (room == m_dungeonMap.GetFinalRoom())
-                {
-                    roomName = "Final Boss";
-                }
-                else if (dynamic_cast<dungeon::CombatRoom*>(room))
-                {
-                    roomName = "Combat";
-                }
-                else if (dynamic_cast<dungeon::EventRoom*>(room))
-                {
-                    roomName = "Event";
-                }
-                else if (dynamic_cast<dungeon::ShopRoom*>(room))
-                {
-                    roomName = "Shop";
-                }
-                else if (dynamic_cast<dungeon::RestRoom*>(room))
-                {
-                    roomName = "Rest";
-                }
-
-                std::cout << i + 1 << ". " << roomName << '\n';
-            }
-
-            std::cout << "\nChoose the next room: ";
+            statusMessage.clear();
 
             int choice{};
 
             if (!ui::ConsoleInput::ReadInteger(std::cin, choice))
             {
-                std::cout << "Invalid input.\n";
+                statusMessage = "Invalid input.";
                 continue;
             }
 
             if (choice < 1 || choice > static_cast<int>(availableRooms.size()))
             {
-                std::cout << "Invalid room selection.\n";
+                statusMessage = "Invalid room selection.";
                 continue;
             }
 
@@ -156,7 +133,11 @@ void GameSession::Run()
         m_runState = RunState::eAbandoned;
     }
 
-    std::cout << "\n========== RUN FINISHED ==========\n";
+    utils::console::Clear();
+
+    std::cout << utils::console::CYAN
+        << "================================ RUN FINISHED ================================\n"
+        << utils::console::RESET << '\n';
 
     std::cout << "Player HP: " << m_player.GetCurrentHealth()
         << '/' << m_player.GetMaxHealth() << '\n';
@@ -166,15 +147,21 @@ void GameSession::Run()
     switch (m_runState)
     {
     case RunState::eVictory:
-        std::cout << "\nVICTORY! You defeated the Final Boss!\n";
+        std::cout << utils::console::GREEN << utils::console::BOLD
+            << "\nVICTORY! You defeated the Final Boss!\n"
+            << utils::console::RESET;
         break;
 
     case RunState::eDefeat:
-        std::cout << "\nDEFEAT! Your adventure has ended.\n";
+        std::cout << utils::console::RED << utils::console::BOLD
+            << "\nDEFEAT! Your adventure has ended.\n"
+            << utils::console::RESET;
         break;
 
     case RunState::eAbandoned:
-        std::cout << "\nRUN ABANDONED. You left the adventure.\n";
+        std::cout << utils::console::YELLOW
+            << "\nRUN ABANDONED. You left the adventure.\n"
+            << utils::console::RESET;
         break;
 
     default:
