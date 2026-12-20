@@ -14,10 +14,15 @@ int main()
 {
     utils::console::EnableVirtualTerminalProcessing();
 
-    game::GameSession session;
+    ui::MainMenu mainMenu;
 
-    session.StartNewGame();
-    session.Run();
+    if (mainMenu.Run() == ui::MainMenu::Choice::eNewGame)
+    {
+        game::GameSession session;
+
+        session.StartNewGame();
+        session.Run();
+    }
 
     return 0;
 }

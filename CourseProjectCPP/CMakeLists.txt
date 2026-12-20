@@ -20,6 +20,8 @@ add_executable (CourseProjectCPP
     "ui/combatview.cpp"
     "ui/consoleinput.hpp"
     "ui/consoleinput.cpp"
+    "ui/mainmenu.hpp"
+    "ui/mainmenu.cpp"
 
     "gamesession.cpp"
     "gamesession.hpp"
