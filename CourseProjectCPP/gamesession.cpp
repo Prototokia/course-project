@@ -58,8 +58,6 @@ void GameSession::Run()
         return;
     }
 
-    std::cout << "\nPress Q at any input prompt to quit the game.\n\n";
-
     try
     {
         while (m_runState == RunState::eInProgress)

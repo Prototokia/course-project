@@ -1,19 +1,19 @@
 #include "dungeon/rooms/eventroom.hpp"
 
-#include "events/eventfactory.hpp"
-#include "events/eventaction.hpp"
-
+#include "cards/basecard.hpp"
 #include "cards/cardfactory.hpp"
-
-#include "entities/enemies/enemyfactory.hpp"
-
 #include "dungeon/rooms/combatroom.hpp"
-
+#include "entities/enemies/enemyfactory.hpp"
+#include "events/eventaction.hpp"
+#include "events/eventfactory.hpp"
 #include "ui/consoleinput.hpp"
+#include "utils/consolecolor.hpp"
 
 #include <iostream>
 #include <memory>
 #include <optional>
+#include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -32,13 +32,96 @@ void EventRoom::Interact(entities::Player& player)
 
     auto event = events::EventFactory::CreateRandom();
 
-    std::cout << "\n========== RANDOM EVENT ==========\n";
-    std::cout << event->GetDescription() << "\n";
+    const std::string border(78, '=');
+    std::string statusMessage;
+
+    auto renderHeader = [&](std::string_view section)
+        {
+            utils::console::Clear();
+
+            std::cout << utils::console::CYAN << border << '\n'
+                << utils::console::RESET;
+
+            std::cout << utils::console::BOLD << utils::console::MAGENTA
+                << "\n                         RANDOM EVENT\n"
+                << utils::console::RESET;
+
+            std::cout << utils::console::BOLD << "                         "
+                << event->GetDescription() << '\n';
+
+            std::cout << utils::console::CYAN << border << '\n'
+                << utils::console::RESET;
+
+            const int health = player.GetCurrentHealth();
+            const int maxHealth = player.GetMaxHealth();
+
+            const auto healthColor = health <= maxHealth / 4
+                ? utils::console::RED
+                : health <= maxHealth / 2
+                ? utils::console::YELLOW
+                : utils::console::GREEN;
+
+            std::cout << "\nPLAYER  HP: " << healthColor
+                << health << '/' << maxHealth << utils::console::RESET
+                << "  |  COINS: " << utils::console::YELLOW
+                << player.GetCoins() << utils::console::RESET << "\n\n";
+
+            if (!section.empty())
+            {
+                std::cout << utils::console::BOLD << utils::console::CYAN
+                    << section << utils::console::RESET << "\n\n";
+            }
+        };
+
+    auto printCard = [](std::size_t index, const cards::BaseCard& card)
+        {
+            std::string_view typeName;
+            std::string_view typeColor;
+
+            switch (card.GetCardType())
+            {
+            case cards::BaseCard::CardType::eAttack:
+                typeName = "ATTACK";
+                typeColor = utils::console::RED;
+                break;
+
+            case cards::BaseCard::CardType::eSkill:
+                typeName = "SKILL";
+                typeColor = utils::console::BLUE;
+                break;
+
+            case cards::BaseCard::CardType::eTalent:
+                typeName = "TALENT";
+                typeColor = utils::console::MAGENTA;
+                break;
+
+            default:
+                typeName = "UNKNOWN";
+                typeColor = utils::console::GRAY;
+                break;
+            }
+
+            std::cout << '[' << index + 1 << "] "
+                << typeColor << utils::console::BOLD
+                << card.GetName() << utils::console::RESET
+                << "  |  " << typeColor << typeName
+                << utils::console::RESET
+                << "  |  " << card.GetCost() << " MANA";
+
+            if (card.IsUpgraded())
+            {
+                std::cout << "  |  " << utils::console::GREEN
+                    << "UPGRADED" << utils::console::RESET;
+            }
+
+            std::cout << "\n    " << card.GetTextAbility() << "\n\n";
+        };
 
     while (!event->IsCompleted())
     {
-        const auto availableOptions =
-            event->FindAvailableOptions(player);
+        renderHeader("AVAILABLE OPTIONS");
+
+        const auto availableOptions = event->FindAvailableOptions(player);
 
         if (availableOptions.empty())
         {
@@ -46,14 +129,26 @@ void EventRoom::Interact(entities::Player& player)
             return;
         }
 
-        std::cout << "\nAvailable options:\n";
-
-        for (std::size_t i = 0; i < availableOptions.size(); ++i)
+        for (std::size_t i = 0; i < availableOptions.size(); i++)
         {
             const auto* option = event->GetOption(availableOptions[i]);
 
-            std::cout << i + 1 << ". "
+            if (!option)
+            {
+                continue;
+            }
+
+            std::cout << utils::console::CYAN << '[' << i + 1 << ']'
+                << utils::console::RESET << " "
                 << option->GetDescription() << '\n';
+        }
+
+        if (!statusMessage.empty())
+        {
+            std::cout << '\n' << utils::console::YELLOW
+                << statusMessage << utils::console::RESET << '\n';
+
+            statusMessage.clear();
         }
 
         std::cout << "\nChoose an option: ";
@@ -62,19 +157,13 @@ void EventRoom::Interact(entities::Player& player)
 
         if (!ui::ConsoleInput::ReadInteger(std::cin, choice))
         {
-            if (std::cin.eof())
-            {
-                return;
-            }
-
-            std::cout << "Invalid input.\n";
+            statusMessage = "Invalid input.";
             continue;
         }
 
-        if (choice < 1
-            || choice > static_cast<int>(availableOptions.size()))
+        if (choice < 1 || choice > static_cast<int>(availableOptions.size()))
         {
-            std::cout << "Invalid option.\n";
+            statusMessage = "Invalid option.";
             continue;
         }
 
@@ -83,46 +172,84 @@ void EventRoom::Interact(entities::Player& player)
 
         const auto* selectedOption = event->GetOption(optionIndex);
 
+        if (!selectedOption)
+        {
+            statusMessage = "Selected option is unavailable.";
+            continue;
+        }
+
         std::optional<std::size_t> cardIndex;
 
         if (selectedOption->RequiresCardSelection())
         {
-            std::cout << "\n========== YOUR DECK ==========\n";
+            const int deckSize = player.GetDeckCardCount();
 
-            for (int i = 0; i < player.GetDeckCardCount(); ++i)
+            if (deckSize <= 0)
             {
-                const auto card = player.GetDeckCardAt(i);
-
-                if (card)
-                {
-                    std::cout << "\n[" << i + 1 << "]\n";
-                    std::cout << *card << '\n';
-                }
+                std::cout << "Your deck is empty.\n";
+                return;
             }
 
-            std::cout << "\nChoose a card: ";
+            std::string cardStatus;
 
-            int cardChoice{};
-
-            if (!ui::ConsoleInput::ReadInteger(std::cin, cardChoice))
+            while (true)
             {
-                if (std::cin.eof())
+                renderHeader("YOUR DECK");
+
+                for (int i = 0; i < deckSize; i++)
                 {
-                    return;
+                    const auto card = player.GetDeckCardAt(i);
+
+                    if (card)
+                    {
+                        printCard(static_cast<std::size_t>(i), *card);
+                    }
                 }
 
-                std::cout << "Invalid input.\n";
+                if (!cardStatus.empty())
+                {
+                    std::cout << utils::console::YELLOW
+                        << cardStatus << utils::console::RESET << "\n\n";
+
+                    cardStatus.clear();
+                }
+
+                std::cout << "Choose a card (0 to cancel): ";
+
+                int cardChoice{};
+
+                if (!ui::ConsoleInput::ReadInteger(std::cin, cardChoice))
+                {
+                    cardStatus = "Invalid input.";
+                    continue;
+                }
+
+                if (cardChoice == 0)
+                {
+                    break;
+                }
+
+                if (cardChoice < 1 || cardChoice > deckSize)
+                {
+                    cardStatus = "Invalid card selection.";
+                    continue;
+                }
+
+                if (!player.GetDeckCardAt(cardChoice - 1))
+                {
+                    cardStatus = "Selected card is unavailable.";
+                    continue;
+                }
+
+                cardIndex = static_cast<std::size_t>(cardChoice - 1);
+                break;
+            }
+
+            if (!cardIndex)
+            {
+                statusMessage = "Card selection cancelled.";
                 continue;
             }
-
-            if (cardChoice < 1
-                || cardChoice > player.GetDeckCardCount())
-            {
-                std::cout << "Invalid card selection.\n";
-                continue;
-            }
-
-            cardIndex = static_cast<std::size_t>(cardChoice - 1);
         }
 
         const auto action = event->SelectOption(
@@ -133,21 +260,29 @@ void EventRoom::Interact(entities::Player& player)
 
         if (!action)
         {
-            std::cout << "Failed to execute event option.\n";
+            statusMessage = "Failed to execute event option.";
             continue;
         }
 
         switch (*action)
         {
         case events::EventAction::eNone:
+        {
+            utils::console::Clear();
 
-            std::cout << "\nEvent completed.\n";
+            std::cout << utils::console::GREEN << utils::console::BOLD
+                << "\nEVENT COMPLETED!\n"
+                << utils::console::RESET;
+
+            std::cout << "Player HP: " << player.GetCurrentHealth() << '/' << player.GetMaxHealth() << '\n';
+
+            std::cout << "Coins: " << player.GetCoins() << '\n';
+
             return;
+        }
 
         case events::EventAction::eStartWitchCombat:
         {
-            std::cout << "\nThe witch challenges you to combat!\n";
-
             std::vector<std::unique_ptr<entities::Enemy>> enemies;
 
             enemies.push_back(entities::EnemyFactory::Create("witch"));
@@ -161,51 +296,90 @@ void EventRoom::Interact(entities::Player& player)
 
         case events::EventAction::eCardReward:
         {
-            std::cout << "\n========== TREASURE REWARD ==========\n";
-
             auto cardOptions = cards::CardFactory::CreateRandomSelection(3);
 
-            for (std::size_t i = 0; i < cardOptions.size(); ++i)
+            if (cardOptions.empty())
             {
-                std::cout << "\n[" << i + 1 << "]\n";
-                std::cout << *cardOptions[i] << '\n';
+                std::cout << "Failed to generate card reward.\n";
+                return;
             }
+
+            std::string rewardStatus;
 
             while (true)
             {
-                std::cout << "\nChoose a card (1-" << cardOptions.size() << "): ";
+                utils::console::Clear();
+
+                std::cout << utils::console::CYAN << border << '\n'
+                    << utils::console::RESET;
+
+                std::cout << utils::console::BOLD << utils::console::YELLOW
+                    << "\n                         TREASURE REWARD\n"
+                    << utils::console::RESET;
+
+                std::cout << utils::console::CYAN << border << "\n\n"
+                    << utils::console::RESET;
+
+                std::cout << "Choose one card to add to your deck:\n\n";
+
+                for (std::size_t i = 0; i < cardOptions.size(); ++i)
+                {
+                    if (cardOptions[i])
+                    {
+                        printCard(i, *cardOptions[i]);
+                    }
+                }
+
+                if (!rewardStatus.empty())
+                {
+                    std::cout << utils::console::YELLOW
+                        << rewardStatus << utils::console::RESET << "\n\n";
+
+                    rewardStatus.clear();
+                }
+
+                std::cout << "Choose a card (1-" << cardOptions.size() << "): ";
 
                 int cardChoice{};
 
                 if (!ui::ConsoleInput::ReadInteger(std::cin, cardChoice))
                 {
-                    if (std::cin.eof())
-                    {
-                        return;
-                    }
-
-                    std::cout << "Invalid input.\n";
+                    rewardStatus = "Invalid input.";
                     continue;
                 }
 
-                if (cardChoice < 1 || cardChoice > static_cast<int>(cardOptions.size()))
+                if (cardChoice < 1 ||
+                    cardChoice > static_cast<int>(cardOptions.size()))
                 {
-                    std::cout << "Invalid card selection.\n";
+                    rewardStatus = "Invalid card selection.";
+                    continue;
+                }
+
+                auto& selectedOption =
+                    cardOptions[static_cast<std::size_t>(cardChoice - 1)];
+
+                if (!selectedOption)
+                {
+                    rewardStatus = "Selected card is unavailable.";
                     continue;
                 }
 
                 std::shared_ptr<cards::BaseCard> selectedCard{
-                    std::move(cardOptions[static_cast<std::size_t>(cardChoice - 1)])
+                    std::move(selectedOption)
                 };
 
                 player.AddCardToDeck(selectedCard);
 
-                std::cout << "\nCard added to your deck!\n";
+                std::cout << '\n' << utils::console::GREEN
+                    << utils::console::BOLD
+                    << "CARD ADDED TO YOUR DECK!\n"
+                    << utils::console::RESET;
+
+                std::cout << "Current deck size: " << player.GetDeckCardCount() << '\n';
 
                 return;
             }
         }
-
         }
     }
 }
