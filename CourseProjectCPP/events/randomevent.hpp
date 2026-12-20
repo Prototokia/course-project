@@ -13,7 +13,7 @@
 namespace events
 {
 
-class RandomEvent final
+class RandomEvent
 {
 private:
     std::string m_description;

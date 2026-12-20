@@ -17,6 +17,10 @@
 
 #include "events/ieventoption.hpp"
 #include "events/randomevent.hpp"
+#include "events/eventaction.hpp"
+#include "events/ieventoption.hpp"
+#include "events/randomevent.hpp"
+#include "events/eventfactory.hpp"
 
 #include "combat/combatcontroller.hpp"
 #include "combat/damagedealer.hpp"
