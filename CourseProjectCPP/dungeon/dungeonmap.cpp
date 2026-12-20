@@ -234,12 +234,12 @@ std::vector<BaseRoom*> DungeonMap::FindAvailableRooms(const BaseRoom& room) cons
 
 bool DungeonMap::ContainsRoom(const BaseRoom& room) const noexcept
 {
-	return std::ranges::any_of(
-		m_rooms,
-		[&room](const std::unique_ptr<BaseRoom>& ownedRoom)
-		{
-			return ownedRoom.get() == &room;
-		}
-	)
+    return std::ranges::any_of(
+        m_rooms,
+        [&room](const std::unique_ptr<BaseRoom>& ownedRoom)
+        {
+            return ownedRoom.get() == &room;
+        }
+    );
 }
 }
