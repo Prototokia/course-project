@@ -9,7 +9,7 @@ namespace combat
 {
 
 DrawCardPerTurnEffect::DrawCardPerTurnEffect(int cardsToDraw)
-    : BaseEffect{ DurationType::eUntilCombatEnd, 0 }
+    : BaseEffect{ "Draw card per turn", DurationType::eUntilCombatEnd, 0}
     , m_cardsToDraw{ cardsToDraw }
 {
     if (cardsToDraw <= 0)

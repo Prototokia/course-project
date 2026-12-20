@@ -15,6 +15,11 @@ public:
     SoulSiphonEffect(int manaPerTurn, int healthCost);
 
     void Apply(EffectContext& context) override;
+
+    std::string Describe() const override
+    {
+        return "Soul Siphon: +" + std::to_string(m_manaPerTurn) + " mana, -" + std::to_string(m_healthCost) + " HP per turn";
+    }
 };
 
 }

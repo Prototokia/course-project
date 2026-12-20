@@ -155,4 +155,20 @@ void Enemy::RemoveExpiredEffects(bool isCombatEnd)
 
 Enemy::~Enemy() noexcept = default;
 
+
+[[nodiscard]] std::vector<const combat::BaseEffect*> Enemy::GetEffects() const
+{
+	std::vector<const combat::BaseEffect*> effects;
+	effects.reserve(m_effects.size());
+
+	for (const auto& effect : m_effects)
+	{
+		if (effect)
+		{
+			effects.push_back(effect.get());
+		}
+	}
+
+	return effects;
+}
 }

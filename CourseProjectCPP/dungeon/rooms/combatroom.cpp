@@ -57,7 +57,7 @@ void CombatRoom::Interact(entities::Player& player)
         {
             statusMessage = "Player cannot act this turn.";
 
-            view.RenderCombatScreen(player, m_enemies, turn, statusMessage);
+            view.RenderCombatScreen(player, m_enemies, turn, false, statusMessage);
             statusMessage.clear();
 
             controller.RunEnemyPhase();
@@ -65,7 +65,7 @@ void CombatRoom::Interact(entities::Player& player)
             continue;
         }
 
-        view.RenderCombatScreen(player, m_enemies, turn, statusMessage);
+        view.RenderCombatScreen(player, m_enemies, turn, true, statusMessage);
         statusMessage.clear();
 
         std::cout << "Choose a card: ";

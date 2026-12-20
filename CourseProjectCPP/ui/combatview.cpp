@@ -1,6 +1,7 @@
 #include "ui/combatview.hpp"
 
 #include "cards/basecard.hpp"
+#include "combat/baseeffect.hpp"
 #include "combat/iintent.hpp"
 #include "utils/consolecolor.hpp"
 
@@ -83,9 +84,48 @@ std::vector<std::string> CombatView::WrapText(std::string_view text, std::size_t
     return lines;
 }
 
-void CombatView::RenderPanels(
-    const std::vector<std::vector<std::string>>& panels,
-    const std::vector<std::string_view>& titleColors)
+std::string CombatView::DescribeEffects(const combat::IEffectReceiver& receiver)
+{
+    const auto effects = receiver.GetEffects();
+
+    if (effects.empty())
+    {
+        return "None";
+    }
+
+    std::string description;
+
+    for (const auto* effect : effects)
+    {
+        if (!effect)
+        {
+            continue;
+        }
+
+        if (!description.empty())
+        {
+            description += ", ";
+        }
+
+        description += effect->Describe();
+
+        if (effect->GetDurationType() == combat::BaseEffect::DurationType::eTurns)
+        {
+            const int remainingTurns = effect->GetRemainingTurns();
+
+            description += " (" + std::to_string(remainingTurns);
+            description += remainingTurns == 1 ? " turn)" : " turns)";
+        }
+        else
+        {
+            description += " (until combat ends)";
+        }
+    }
+
+    return description.empty() ? "None" : description;
+}
+
+void CombatView::RenderPanels(const std::vector<std::vector<std::string>>& panels, const std::vector<std::string_view>& titleColors)
 {
     for (std::size_t i = 0; i < panels.size(); i += 2)
     {
@@ -192,9 +232,7 @@ void CombatView::RenderPanels(
     }
 }
 
-std::vector<std::string> CombatView::CreateEnemyPanel(
-    const entities::Enemy& enemy,
-    std::size_t index)
+std::vector<std::string> CombatView::CreateEnemyPanel(const entities::Enemy& enemy, std::size_t index)
 {
     std::vector<std::string> lines;
 
@@ -211,6 +249,8 @@ std::vector<std::string> CombatView::CreateEnemyPanel(
     {
         lines.push_back("Intent: " + intent->GetDescription());
     }
+
+    lines.push_back("Effects: " + DescribeEffects(enemy));
 
     return lines;
 }
@@ -256,11 +296,7 @@ std::vector<std::string> CombatView::CreateCardPanel(
     return lines;
 }
 
-void CombatView::RenderCombatScreen(
-    const entities::Player& player,
-    const std::vector<std::unique_ptr<entities::Enemy>>& enemies,
-    int round,
-    std::string_view statusMessage) const
+void CombatView::RenderCombatScreen(const entities::Player& player, const std::vector<std::unique_ptr<entities::Enemy>>& enemies, int round, bool canPlayerAct, std::string_view statusMessage) const
 {
     utils::console::Clear();
 
@@ -283,7 +319,16 @@ void CombatView::RenderCombatScreen(
         << "     MANA: " << utils::console::BLUE
         << player.GetCurrentMana() << '/' << player.GetMaxMana() << utils::console::RESET
         << "     BLOCK: " << utils::console::CYAN
-        << player.GetBlock() << utils::console::RESET << "\n\n";
+        << player.GetBlock() << utils::console::RESET << '\n';
+
+    const std::string playerEffects = "Effects: " + DescribeEffects(player);
+
+    for (const auto& line : WrapText(playerEffects, PANEL_WIDTH * 2 + 2))
+    {
+        std::cout << line << '\n';
+    }
+
+    std::cout << '\n';
 
     std::cout << utils::console::BOLD << utils::console::RED
         << "ENEMIES" << utils::console::RESET << "\n\n";
@@ -314,6 +359,15 @@ void CombatView::RenderCombatScreen(
     {
         std::cout << utils::console::YELLOW << statusMessage
             << utils::console::RESET << "\n\n";
+    }
+
+    if (!canPlayerAct)
+    {
+        std::cout << utils::console::RED << utils::console::BOLD
+            << "YOU ARE STUNNED! Your turn is skipped."
+            << utils::console::RESET << "\n\n";
+
+        return;
     }
 
     std::cout << utils::console::BOLD << utils::console::GREEN

@@ -5,7 +5,7 @@ namespace combat
 {
 
 VulnerableEffect::VulnerableEffect(DurationType durationType, int remainingTurns)
-    : BaseEffect(durationType, remainingTurns)
+    : BaseEffect("Vulnerable", durationType, remainingTurns)
 {}
 
 void VulnerableEffect::Apply(EffectContext& context)

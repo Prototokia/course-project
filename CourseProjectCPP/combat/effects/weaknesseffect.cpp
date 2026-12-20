@@ -5,7 +5,7 @@ namespace combat
 {
 
 WeaknessEffect::WeaknessEffect(DurationType durationType, int remainingTurns)
-	: BaseEffect(durationType, remainingTurns)
+	: BaseEffect("Weakness", durationType, remainingTurns)
 {}
 
 void WeaknessEffect::Apply(EffectContext& context)

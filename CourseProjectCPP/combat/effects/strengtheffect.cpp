@@ -7,7 +7,7 @@ namespace combat
 {
 
 StrengthEffect::StrengthEffect(DurationType durationType, int remainingTurns, int stacks)
-    : BaseEffect{ durationType, remainingTurns }
+    : BaseEffect{ "Strength", durationType, remainingTurns}
     , m_stacks{ stacks }
 {
     if (stacks <= 0)

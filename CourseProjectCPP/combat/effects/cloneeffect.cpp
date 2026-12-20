@@ -5,7 +5,7 @@ namespace combat
 {
 
 CloneEffect::CloneEffect()
-    : BaseEffect{ DurationType::eUntilCombatEnd, 0 }
+    : BaseEffect{ "Clone", DurationType::eUntilCombatEnd, 0}
 {}
 
 void CloneEffect::Apply(EffectContext& context)

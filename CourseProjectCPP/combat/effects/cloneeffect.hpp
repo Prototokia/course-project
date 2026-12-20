@@ -20,6 +20,11 @@ public:
     {
         return m_isConsumed;
     }
+
+    std::string Describe() const override
+    {
+        return m_isConsumed ? "Clone (consumed)" : "Clone (ready)";
+    }
 };
 
 }

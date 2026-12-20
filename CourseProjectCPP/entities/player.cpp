@@ -376,4 +376,20 @@ void Player::RemoveExpiredEffects(bool isCombatEnd)
 	);
 }
 
+[[nodiscard]] std::vector<const combat::BaseEffect*> Player::GetEffects() const
+{
+	std::vector<const combat::BaseEffect*> effects;
+	effects.reserve(m_effects.size());
+
+	for (const auto& effect : m_effects)
+	{
+		if (effect)
+		{
+			effects.push_back(effect.get());
+		}
+	}
+
+	return effects;
+}
+
 } // namespace entities

@@ -5,8 +5,9 @@
 namespace combat
 {
 
-BaseEffect::BaseEffect(DurationType durationType, int remainingTurns)
-	: m_durationType{ durationType }
+BaseEffect::BaseEffect(std::string_view name, DurationType durationType, int remainingTurns)
+	: m_name { name }
+	, m_durationType{ durationType }
 	, m_remainingTurns{ remainingTurns }
 {
 	if (remainingTurns < 0)
@@ -48,6 +49,11 @@ void BaseEffect::AdvanceTurn() noexcept
 	{
 		m_remainingTurns--;
 	}
+}
+
+[[nodiscard]] std::string BaseEffect::Describe() const
+{
+	return std::string{ m_name };
 }
 
 }
