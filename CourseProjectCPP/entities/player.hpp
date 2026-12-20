@@ -72,6 +72,7 @@ public:
 
 	bool DrawCard();
 	void AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card);
+	bool RemoveCardFromDeck(int cardIndex);
 	void PrepareForCombat();
 
 	void StartTurn(int cardsToDraw);
@@ -112,6 +113,18 @@ public:
 	[[nodiscard]] int GetBlock() const
 	{
 		return m_block;
+	}
+
+	[[nodiscard]]
+	int GetDeckCardCount() const
+	{
+		return m_deck.GetCount();
+	}
+
+	[[nodiscard]]
+	std::shared_ptr<cards::BaseCard> GetDeckCardAt(int index) const
+	{
+		return m_deck.GetCardAt(index).lock();
 	}
 };
 

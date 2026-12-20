@@ -83,6 +83,12 @@ public:
     }
 
     [[nodiscard]]
+    bool IsUpgraded() const noexcept
+    {
+        return m_isUpgraded;
+    }
+
+    [[nodiscard]]
     bool HasBeenPlayedThisCombat() const noexcept
     {
         return m_isPlayedThisCombat;

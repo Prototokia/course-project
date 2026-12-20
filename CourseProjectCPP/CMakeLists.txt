@@ -74,6 +74,24 @@ add_executable (CourseProjectCPP
     "entities/enemies/finalboss.hpp"
     "entities/enemies/finalboss.cpp"
 
+    #Events
+    "events/eventaction.hpp"
+    "events/ieventoption.hpp"
+    "events/randomevent.hpp"
+    "events/randomevent.cpp"
+    "events/eventfactory.hpp"
+    "events/eventfactory.cpp"
+    "events/options/eventoptions.hpp"
+    "events/options/eventoptions.cpp"
+    "events/witchdealevent.hpp"
+    "events/witchdealevent.cpp"
+    "events/altarofforgettingevent.hpp"
+    "events/altarofforgettingevent.cpp"
+    "events/brokenanvilevent.hpp"
+    "events/brokenanvilevent.cpp"
+    "events/treasurechestevent.hpp"
+    "events/treasurechestevent.cpp"
+
     #Combat
     "combat/combatcontroller.hpp"
     "combat/combatcontroller.cpp"

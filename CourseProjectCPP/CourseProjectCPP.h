@@ -15,6 +15,15 @@
 #include "entities/enemy.hpp"
 #include "entities/enemies/enemyfactory.hpp"
 
+#include "events/ieventoption.hpp"
+#include "events/randomevent.hpp"
+#include "events/eventaction.hpp"
+#include "events/eventfactory.hpp"
+#include "events/witchdealevent.hpp"
+#include "events/altarofforgettingevent.hpp"
+#include "events/brokenanvilevent.hpp"
+#include "events/treasurechestevent.hpp"
+
 #include "combat/combatcontroller.hpp"
 #include "combat/damagedealer.hpp"
 #include "combat/itarget.hpp"
