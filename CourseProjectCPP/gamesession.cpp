@@ -25,21 +25,13 @@ void GameSession::StartNewGame()
     for (int i = 0; i < STARTING_MANA_RAY_COUNT; i++)
     {
         auto card = cards::CardFactory::Create("mana-ray");
-
-        if (!m_player.AddCardToDeck(std::shared_ptr<cards::BaseCard>{ std::move(card) }))
-        {
-            throw std::logic_error("Failed to add starting card to player deck.");
-        }
+        m_player.AddCardToDeck(std::shared_ptr<cards::BaseCard>{ std::move(card) });
     }
 
     for (int i = 0; i < STARTING_BARRIER_COUNT; i++)
     {
         auto card = cards::CardFactory::Create("barrier");
-
-        if (!m_player.AddCardToDeck(std::shared_ptr<cards::BaseCard>{ std::move(card) }))
-        {
-            throw std::logic_error("Failed to add starting card to player deck.");
-        }
+        m_player.AddCardToDeck(std::shared_ptr<cards::BaseCard>{ std::move(card) });
     }
 
     m_dungeonMap = dungeon::DungeonMap::Generate();
@@ -110,7 +102,7 @@ void GameSession::Run()
 
         for (std::size_t i = 0; i < availableRooms.size(); ++i)
         {
-            const auto* room = availableRooms[i];
+            auto* room = availableRooms[i];
 
             std::string_view roomName{ "Unknown room" };
 
