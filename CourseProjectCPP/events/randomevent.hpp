@@ -31,6 +31,8 @@ public:
     RandomEvent(RandomEvent&&) noexcept = default;
     RandomEvent& operator=(RandomEvent&&) noexcept = default;
 
+    virtual ~RandomEvent() noexcept = default;
+
     void AddOption(std::unique_ptr<IEventOption> option);
 
     [[nodiscard]]
