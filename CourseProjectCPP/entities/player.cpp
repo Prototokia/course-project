@@ -261,6 +261,29 @@ void Player::AddCardToDeck(const std::shared_ptr<cards::BaseCard>& card)
 	m_deck.AddCard(std::weak_ptr<cards::BaseCard>{ card });
 }
 
+bool Player::RemoveCardFromDeck(int cardIndex)
+{
+	auto card = m_deck.GetCardAt(cardIndex).lock();
+
+	if (!card)
+	{
+		return false;
+	}
+
+	const auto ownedCard = std::ranges::find(m_ownedCards, card);
+
+	if (ownedCard == m_ownedCards.end())
+	{
+		return false;
+	}
+
+	m_deck.RemoveCardAt(cardIndex);
+
+	m_ownedCards.erase(ownedCard);
+
+	return true;
+}
+
 void Player::PrepareForCombat()
 {
 	m_hand.Clear();
