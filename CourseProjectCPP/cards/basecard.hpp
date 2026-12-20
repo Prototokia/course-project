@@ -119,6 +119,12 @@ public:
         m_value = value;
     }
 
+    [[nodiscard]]
+    virtual bool RequiresTargetSelection() const noexcept
+    {
+        return false;
+    }
+
 protected:
     BaseCard(const BaseCard& other) = default;
     BaseCard(BaseCard&& other) noexcept = default;

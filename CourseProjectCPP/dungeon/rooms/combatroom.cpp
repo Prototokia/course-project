@@ -90,53 +90,68 @@ void CombatRoom::Interact(entities::Player& player)
             continue;
         }
 
-        if (cardChoice < 1 || cardChoice > player.GetHandCardCount())
+        const int handSize = player.GetHandCardCount();
+
+        if (cardChoice < 1 || cardChoice > handSize)
         {
             statusMessage = "Invalid card selection.";
             continue;
         }
 
         const int cardIndex = cardChoice - 1;
+        const auto card = player.GetHandCardAt(cardIndex);
 
-        view.RenderTargetSelection(m_enemies);
-
-        std::cout << "Choose target: ";
-
-        int targetChoice{};
-
-        if (!utils::ReadInteger(std::cin, targetChoice))
+        if (!card)
         {
-            if (std::cin.eof())
+            statusMessage = "Selected card is unavailable.";
+            continue;
+        }
+
+        std::optional<std::size_t> targetIndex;
+
+        if (card->RequiresTargetSelection())
+        {
+            view.RenderTargetSelection(m_enemies);
+
+            std::cout << "Choose target: ";
+
+            int targetChoice{};
+
+            if (!utils::ReadInteger(std::cin, targetChoice))
             {
-                return;
+                if (std::cin.eof())
+                {
+                    return;
+                }
+
+                statusMessage = "Invalid input.";
+                continue;
             }
 
-            statusMessage = "Invalid input.";
-            continue;
+            if (targetChoice == 0)
+            {
+                statusMessage = "Target selection cancelled.";
+                continue;
+            }
+
+            if (targetChoice < 1 ||
+                static_cast<std::size_t>(targetChoice) > m_enemies.size())
+            {
+                statusMessage = "Invalid target.";
+                continue;
+            }
+
+            const std::size_t selectedTarget =
+                static_cast<std::size_t>(targetChoice - 1);
+
+            if (m_enemies[selectedTarget]->GetCurrentHealth() <= 0)
+            {
+                statusMessage = "This enemy has already been defeated.";
+                continue;
+            }
+
+            targetIndex = selectedTarget;
         }
-
-        if (targetChoice == 0)
-        {
-            statusMessage = "Target selection cancelled.";
-            continue;
-        }
-
-        if (targetChoice < 1 ||
-            static_cast<std::size_t>(targetChoice) > m_enemies.size())
-        {
-            statusMessage = "Invalid target.";
-            continue;
-        }
-
-        const std::size_t targetIndexValue = static_cast<std::size_t>(targetChoice - 1);
-
-        if (m_enemies[targetIndexValue]->GetCurrentHealth() <= 0)
-        {
-            statusMessage = "This enemy has already been defeated.";
-            continue;
-        }
-
-        const std::optional<std::size_t> targetIndex{ targetIndexValue };
 
         if (controller.TryPlayCard(cardIndex, targetIndex))
         {
