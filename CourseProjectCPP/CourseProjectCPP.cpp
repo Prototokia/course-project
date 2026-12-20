@@ -116,6 +116,57 @@ void RunCombatScenario()
         std::cout << "COMBAT NOT FINISHED.\n";
         break;
     }
+
+    if (controller.GetCombatState() ==
+        combat::CombatController::CombatState::ePlayerVictory)
+    {
+        auto reward = combat::BattleReward::Generate(controller);
+
+        if (!reward)
+        {
+            std::cout << "Failed to generate reward.\n";
+            return;
+        }
+
+        std::cout << "\n========== BATTLE REWARD ==========\n";
+        std::cout << "Coins: " << reward->GetCoins() << '\n';
+
+        const auto& cardOptions = reward->GetCardOptions();
+
+        for (std::size_t i = 0; i < cardOptions.size(); ++i)
+        {
+            std::cout << "\n[" << i << "]\n";
+            std::cout << *cardOptions[i] << '\n';
+        }
+
+        std::cout << "\nChoose a card (0-2): ";
+
+        std::size_t selectedIndex{};
+        std::cin >> selectedIndex;
+
+        const int previousCoins = player.GetCoins();
+
+        if (reward->ChooseCard(player, selectedIndex))
+        {
+            std::cout << "\nReward claimed!\n";
+            std::cout << "Coins received: "
+                << player.GetCoins() - previousCoins << '\n';
+
+            std::cout << "Current coins: "
+                << player.GetCoins() << '\n';
+
+            std::cout << "\nUpdated deck:\n";
+
+            for (const auto& [cardName, count] : player.GetDeckComposition())
+            {
+                std::cout << cardName << ": " << count << '\n';
+            }
+        }
+        else
+        {
+            std::cout << "Invalid reward selection.\n";
+        }
+    }
 }
 
 int main()
