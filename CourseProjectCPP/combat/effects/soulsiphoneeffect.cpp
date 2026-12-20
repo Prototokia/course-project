@@ -9,7 +9,7 @@ namespace combat
 {
 
 SoulSiphonEffect::SoulSiphonEffect(int manaPerTurn, int healthCost)
-    : BaseEffect{ DurationType::eUntilCombatEnd, 0 }
+    : BaseEffect{ "Soul Siphon", DurationType::eUntilCombatEnd, 0}
     , m_manaPerTurn{ manaPerTurn }
     , m_healthCost{ healthCost }
 {

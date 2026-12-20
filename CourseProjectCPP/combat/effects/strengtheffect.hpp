@@ -21,6 +21,11 @@ public:
     {
         return m_stacks;
     }
+
+    std::string Describe() const override
+    {
+        return "Strength x" + std::to_string(m_stacks);
+    }
 };
 
 }

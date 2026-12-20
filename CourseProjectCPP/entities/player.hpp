@@ -83,6 +83,9 @@ public:
 	void ApplyEffects(combat::EffectContext& context) override;
 	void RemoveExpiredEffects(bool isCombatEnd = false) override;
 
+	[[nodiscard]]
+	std::vector<const combat::BaseEffect*> GetEffects() const override;
+
 	[[nodiscard]] std::map<std::string, std::size_t> GetDeckComposition() const;
 
 	[[nodiscard]] int GetMaxHealth() const

@@ -12,10 +12,17 @@
 
 int main()
 {
-    game::GameSession session;
+    utils::console::EnableVirtualTerminalProcessing();
 
-    session.StartNewGame();
-    session.Run();
+    ui::MainMenu mainMenu;
+
+    if (mainMenu.Run() == ui::MainMenu::Choice::eNewGame)
+    {
+        game::GameSession session;
+
+        session.StartNewGame();
+        session.Run();
+    }
 
     return 0;
 }

@@ -16,6 +16,14 @@ add_executable (CourseProjectCPP
     "CourseProjectCPP.cpp" 
     "CourseProjectCPP.h"
 
+    "ui/combatview.hpp"
+    "ui/combatview.cpp"
+    "ui/consoleinput.hpp"
+    "ui/consoleinput.cpp"
+    "ui/mainmenu.hpp"
+    "ui/mainmenu.cpp"
+    "ui/dungeonview.hpp"
+    "ui/dungeonview.cpp"
     "gamesession.cpp"
     "gamesession.hpp"
     
@@ -167,6 +175,7 @@ add_executable (CourseProjectCPP
 
     "utils/percent.hpp"
     "utils/readinteger.hpp"
+    "utils/consolecolor.hpp"
 )
 
 target_include_directories(CourseProjectCPP PRIVATE

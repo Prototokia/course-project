@@ -2,7 +2,10 @@
 // или включаемые файлы для конкретного проекта.
 
 #pragma once
-
+#include "utils/consolecolor.hpp"
+#include "ui/combatview.hpp"
+#include "ui/mainmenu.hpp"
+#include "ui/dungeonview.hpp"
 #include "cards/basecard.hpp"
 #include "cards/cardpile.hpp"
 #include "cards/barriercard.hpp"

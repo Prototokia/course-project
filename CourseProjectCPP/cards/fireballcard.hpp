@@ -29,6 +29,11 @@ public:
 	std::unique_ptr<BaseCard> Clone() const override;
 	std::string Describe() const override;
 
+	[[nodiscard]]
+	bool RequiresTargetSelection() const noexcept override
+	{
+		return true;
+	}
 };
 
 }

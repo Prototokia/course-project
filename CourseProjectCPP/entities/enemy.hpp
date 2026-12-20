@@ -64,6 +64,9 @@ public:
 	void ApplyEffects(combat::EffectContext& context) override;
 	void RemoveExpiredEffects(bool isCombatEnd = false) override;
 
+	[[nodiscard]]
+	std::vector<const combat::BaseEffect*> GetEffects() const override;
+
 	[[nodiscard]] combat::IIntent* GetCurrentIntent() noexcept
 	{
 		if (m_intents.empty())

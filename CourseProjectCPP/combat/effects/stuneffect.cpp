@@ -4,7 +4,7 @@ namespace combat
 {
 
 StunEffect::StunEffect(DurationType durationType, int remainingTurns)
-    : BaseEffect(durationType, remainingTurns)
+    : BaseEffect("Stun", durationType, remainingTurns)
 {}
 
 void StunEffect::Apply(EffectContext& context)

@@ -1,6 +1,8 @@
 #pragma once
 #include "combat/effectcontext.hpp"
 
+#include <string>
+
 namespace combat
 {
 
@@ -16,11 +18,12 @@ public:
 	};
 
 private:
+	std::string_view m_name;
 	DurationType m_durationType;
 	int m_remainingTurns{0};
 
 public:
-	explicit BaseEffect(DurationType durationType, int remainingTurns);
+	explicit BaseEffect(std::string_view name, DurationType durationType, int remainingTurns);
 
 	virtual ~BaseEffect() noexcept = default;
 
@@ -42,6 +45,9 @@ public:
 	{
 		return m_remainingTurns;
 	}
+
+	[[nodiscard]]
+	virtual std::string Describe() const;
 };
 
 }
