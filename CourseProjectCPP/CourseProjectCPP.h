@@ -10,6 +10,7 @@
 #include "cards/magicintuitioncard.hpp"
 #include "cards/manaraycard.hpp"
 #include "cards/cardfactory.hpp"
+#include "gamesession.hpp";
 
 #include "entities/player.hpp"
 #include "entities/enemy.hpp"

@@ -15,6 +15,9 @@ project ("CourseProjectCPP")
 add_executable (CourseProjectCPP 
     "CourseProjectCPP.cpp" 
     "CourseProjectCPP.h"
+
+    "gamesession.cpp"
+    "gamesession.hpp"
     
     #Cards
     "cards/basecard.cpp"
