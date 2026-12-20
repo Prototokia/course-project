@@ -20,6 +20,9 @@ public:
     [[nodiscard]] virtual bool CanChoose(const entities::Player& player) const = 0;
 
     [[nodiscard]]
+    virtual bool RequiresCardSelection() const noexcept = 0;
+
+    [[nodiscard]]
     virtual std::optional<EventAction> Execute(entities::Player& player, std::optional<std::size_t> cardIndex = std::nullopt) = 0;
 
     [[nodiscard]]

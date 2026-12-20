@@ -61,7 +61,7 @@ std::optional<EventAction> RandomEvent::SelectOption(std::size_t optionIndex, en
 
     IEventOption& option = *m_options[optionIndex];
 
-    if (!option.CanChoose(player))
+    if (!option.CanChoose(player) || option.RequiresCardSelection() != cardIndex.has_value())
     {
         return std::nullopt;
     }

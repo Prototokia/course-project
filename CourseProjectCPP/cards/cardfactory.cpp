@@ -17,6 +17,11 @@
 
 #include <stdexcept>
 #include <unordered_map>
+#include <algorithm>
+#include <array>
+#include <random>
+#include <vector>
+
 
 namespace cards
 {
@@ -50,6 +55,47 @@ std::unique_ptr<BaseCard> CardFactory::Create(std::string_view cardId)
     }
 
     return it->second();
+}
+
+std::vector<std::unique_ptr<BaseCard>> CardFactory::CreateRandomSelection(std::size_t count)
+{
+    static constexpr std::array<std::string_view, 14> CARD_IDS{
+        "mana-ray",
+        "fireball",
+        "barrier",
+        "magic-intuition",
+        "mana-flash",
+        "clone",
+        "comet",
+        "ice-spear",
+        "skillful-barrier",
+        "fractal",
+        "fire-storm",
+        "healing",
+        "doom-stars",
+        "soul-siphon"
+    };
+
+    if (count > CARD_IDS.size())
+    {
+        throw std::invalid_argument("Requested card selection exceeds card catalog size.");
+    }
+
+    auto shuffledCardIds = CARD_IDS;
+
+    std::mt19937 generator{ std::random_device{}() };
+
+    std::shuffle(shuffledCardIds.begin(), shuffledCardIds.end(), generator);
+
+    std::vector<std::unique_ptr<BaseCard>> cardOptions;
+    cardOptions.reserve(count);
+
+    for (std::size_t i = 0; i < count; i++)
+    {
+        cardOptions.push_back(Create(shuffledCardIds[i]));
+    }
+
+    return cardOptions;
 }
 
 }
