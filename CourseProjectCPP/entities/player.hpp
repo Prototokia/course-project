@@ -126,6 +126,18 @@ public:
 	{
 		return m_deck.GetCardAt(index).lock();
 	}
+
+	[[nodiscard]]
+	int GetHandCardCount() const
+	{
+		return m_hand.GetCount();
+	}
+
+	[[nodiscard]]
+	std::shared_ptr<cards::BaseCard> GetHandCardAt(int index) const
+	{
+		return m_hand.GetCardAt(index).lock();
+	}
 };
 
 } // namespace entities

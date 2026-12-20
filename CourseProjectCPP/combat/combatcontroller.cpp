@@ -1,7 +1,11 @@
 #include "combatcontroller.hpp"
+#include "combat/itarget.hpp"
 
 #include <algorithm>
 #include <stdexcept>
+#include <array>
+#include <span>
+#include <vector>
 
 namespace combat
 {
@@ -125,6 +129,8 @@ void CombatController::RunEnemyPhase()
 	{
 		throw std::logic_error("It is not the player's turn");
 	}
+
+	m_player.EndTurn();
 
 	EffectContext playerEndContext{
 		EffectTrigger::eTurnEnd,
@@ -250,6 +256,57 @@ void CombatController::FinishCombat(CombatState result)
 [[nodiscard]] bool CombatController::IsCombatFinished() const noexcept
 {
 	return m_state == CombatState::ePlayerVictory || m_state == CombatState::ePlayerDefeat;
+}
+
+bool CombatController::TryPlayCard(int cardIndex,std::span<ITarget* const> targets)
+{
+	if (m_state != CombatState::ePlayerTurn || !m_playerCanAct)
+	{
+		return false;
+	}
+
+	if (!m_player.PlayCard(cardIndex, targets))
+	{
+		return false;
+	}
+
+	UpdateCombatState();
+
+	return true;
+}
+
+bool CombatController::TryPlayCard(int cardIndex, std::optional<std::size_t> targetIndex)
+{
+	if (targetIndex)
+	{
+		if (*targetIndex >= m_enemies.size())
+		{
+			return false;
+		}
+
+		auto& enemy = m_enemies[*targetIndex];
+
+		if (!enemy || enemy->GetCurrentHealth() <= 0)
+		{
+			return false;
+		}
+
+		std::array<ITarget*, 1> targets{ enemy.get() };
+
+		return TryPlayCard(cardIndex, std::span<ITarget* const>{ targets } );
+	}
+
+	std::vector<ITarget*> targets;
+
+	for (const auto& enemy : m_enemies)
+	{
+		if (enemy && enemy->GetCurrentHealth() > 0)
+		{
+			targets.push_back(enemy.get());
+		}
+	}
+
+	return TryPlayCard(cardIndex, std::span<ITarget* const>{ targets });
 }
 
 }

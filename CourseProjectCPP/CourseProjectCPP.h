@@ -42,6 +42,19 @@
 #include "combat/effects/vulnerableeffect.hpp"
 #include "combat/effects/strengtheffect.hpp"
 
+
+#include "dungeon/rooms/baseroom.hpp"
+#include "dungeon/rooms/shop/offer.hpp"
+#include "dungeon/rooms/shop/shopcatalog.hpp"
+#include "dungeon/rooms/shop/shoproom.hpp"
+#include "dungeon/rooms/restroom.hpp"
+#include "dungeon/rooms/combatroom.hpp"
+#include "dungeon/rooms/eventroom.hpp"
+
+#include "events/options/eventoptions.hpp"
+
+#include "utils/readinteger.hpp"
+
 #include <iostream>
 #include <algorithm>
 #include <array>
