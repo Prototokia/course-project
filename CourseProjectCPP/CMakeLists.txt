@@ -83,6 +83,14 @@ add_executable (CourseProjectCPP
     "events/eventfactory.cpp"
     "events/options/eventoptions.hpp"
     "events/options/eventoptions.cpp"
+    "events/witchdealevent.hpp"
+    "events/witchdealevent.cpp"
+    "events/altarofforgettingevent.hpp"
+    "events/altarofforgettingevent.cpp"
+    "events/brokenanvilevent.hpp"
+    "events/brokenanvilevent.cpp"
+    "events/treasurechestevent.hpp"
+    "events/treasurechestevent.cpp"
 
     #Combat
     "combat/combatcontroller.hpp"
