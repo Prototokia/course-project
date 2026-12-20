@@ -154,6 +154,50 @@ DungeonMap::RoomLayers DungeonMap::CreateIntermediateRooms(const Paths& paths, s
     return layers;
 }
 
+DungeonMap DungeonMap::Generate()
+{
+    std::mt19937 generator{ std::random_device{}() };
+
+    DungeonMap map;
+
+    const Paths paths = map.GeneratePaths(generator);
+
+    static constexpr std::array<std::string_view, 5> ENEMY_IDS{"slime", "skeleton", "witch", "ghost", "animated-armor"};
+
+    auto shuffledIds = ENEMY_IDS;
+    std::shuffle(shuffledIds.begin(), shuffledIds.end(), generator);
+
+    std::uniform_int_distribution<int> countDistribution{ 1, 2 };
+    const int enemyCount = countDistribution(generator);
+
+    std::vector<std::unique_ptr<entities::Enemy>> enemies;
+
+    for (int i = 0; i < enemyCount; ++i)
+    {
+        enemies.push_back(entities::EnemyFactory::Create(shuffledIds[i]));
+    }
+
+    auto& startRoom = map.AddRoom(std::make_unique<CombatRoom>(std::move(enemies)));
+
+    map.SetStartRoom(startRoom);
+
+    const RoomLayers layers = map.CreateIntermediateRooms(paths, generator);
+
+    auto& preBossRoom = map.AddRoom(std::make_unique<RestRoom>());
+
+    std::vector<std::unique_ptr<entities::Enemy>> bossEnemies;
+    bossEnemies.push_back(entities::EnemyFactory::Create("final-boss"));
+
+    auto& finalRoom = map.AddRoom(std::make_unique<CombatRoom>(std::move(bossEnemies)));
+
+    map.SetFinalRoom(finalRoom);
+
+    map.ConnectPaths(paths, layers, startRoom, preBossRoom);
+    preBossRoom.ConnectTo(finalRoom);
+
+    return map;
+}
+
 BaseRoom& DungeonMap::AddRoom(std::unique_ptr<BaseRoom> room)
 {
 	if (!room)
