@@ -1,13 +1,20 @@
 ﻿using CourseProjectCS.Cards;
 using CourseProjectCS.Combat;
+using CourseProjectCS.Combat.Effects;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace CourseProjectCS.Entities {
-    internal class Player : ITarget {
+    internal class Player : ITarget, IEffectReceiver {
         private const int MaxHandSize = 10;
-        private readonly LinkedList<IEffect> _effects = new();
+        private readonly LinkedList<BaseEffect> _effects = new();
+
+        public IReadOnlyList<BaseEffect> Effects {
+            get {
+                return Array.AsReadOnly(_effects.ToArray());
+            }
+        }
         private readonly CardPile _deck = new CardPile(CardPileType.Deck);
         private readonly CardPile _hand = new CardPile(CardPileType.Hand);
         private readonly CardPile _draw = new CardPile(CardPileType.Draw);
@@ -105,9 +112,9 @@ namespace CourseProjectCS.Entities {
         public bool TrySpendCoins(int amount) {
             ArgumentOutOfRangeException.ThrowIfNegative(amount);
 
-            if (_coins < amount) {
+            if (_coins < amount) 
                 return false;
-            }
+            
 
             _coins -= amount;
             return true;
@@ -126,7 +133,7 @@ namespace CourseProjectCS.Entities {
                 }
 
                 while (_discard.Count > 0) {
-                    BaseCard? card = _discard.DrawCard();
+                    var card = _discard.DrawCard();
 
                     if (card is not null) {
                         _draw.AddCard(card);
@@ -136,7 +143,7 @@ namespace CourseProjectCS.Entities {
                 _draw.Shuffle();
             }
 
-            BaseCard? drawnCard = _draw.DrawCard();
+            var drawnCard = _draw.DrawCard();
 
             if (drawnCard is null) {
                 return false;
@@ -156,7 +163,7 @@ namespace CourseProjectCS.Entities {
                 return false;
             }
 
-            BaseCard card = _hand[cardIndex];
+            var card = _hand[cardIndex];
 
             if (!card.Play(this)) {
                 return false;
@@ -203,7 +210,7 @@ namespace CourseProjectCS.Entities {
 
         public void EndTurn() {
             while (_hand.Count > 0) {
-                BaseCard? card = _hand.RemoveCardAt(_hand.Count - 1);
+                var card = _hand.RemoveCardAt(_hand.Count - 1);
 
                 if (card is not null) {
                     _discard.AddCard(card);
@@ -213,25 +220,27 @@ namespace CourseProjectCS.Entities {
             CurrentMana = 0;
         }
 
-        public void AddEffect(IEffect effect) {
+        public void AddEffect(BaseEffect effect) {
             ArgumentNullException.ThrowIfNull(effect);
 
             _effects.AddFirst(effect);
         }
 
-        public void ApplyEffects() {
-            foreach (IEffect effect in _effects) {
-                effect.Apply(this);
+        public void ApplyEffects(EffectContext context) {
+            ArgumentNullException.ThrowIfNull(context);
+
+            foreach (BaseEffect effect in _effects) {
+                effect.Apply(context);
             }
         }
 
-        public void RemoveExpiredEffects() {
-            LinkedListNode<IEffect>? current = _effects.First;
+        public void RemoveExpiredEffects(bool isCombatEnd = false) {
+            var current = _effects.First;
 
             while (current is not null) {
-                LinkedListNode<IEffect>? next = current.Next;
+                var next = current.Next;
 
-                if (current.Value.IsExpired) {
+                if (current.Value.IsExpired(isCombatEnd)) {
                     _effects.Remove(current);
                 }
 
