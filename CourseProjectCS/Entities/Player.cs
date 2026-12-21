@@ -235,6 +235,12 @@ namespace CourseProjectCS.Entities {
         }
 
         public void RemoveExpiredEffects(bool isCombatEnd = false) {
+            if (!isCombatEnd) {
+                foreach (var effect in _effects) {
+                    effect.AdvanceTurn();
+                }
+            }
+
             var current = _effects.First;
 
             while (current is not null) {
