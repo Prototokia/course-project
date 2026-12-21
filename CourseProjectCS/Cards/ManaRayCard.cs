@@ -1,44 +1,48 @@
 ﻿using CourseProjectCS.Combat;
 using CourseProjectCS.Entities;
-using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace CourseProjectCS.Cards {
     internal sealed class ManaRayCard : BaseCard, IDamageDealer {
-        private const int UpgradeValue = 3;
-        public ManaRayCard(string name, string textAbility, int cost, int value) : base(name, textAbility, CardType.Attack, cost, value) { }
-        public ManaRayCard(ManaRayCard other) : base(other) { }
-        protected override bool ApplyEffect(Player player) {
-            if (player == null) return false;
+        private const int ManaCost = 1;
+        private const int InitialValue = 5;
+        private const int UpgradeBonus = 3;
 
-            Console.WriteLine($"Карта {Name} наносит {Value} урона");
+        public ManaRayCard() : base("Луч маны", "Наносит 5 урона", CardType.Attack, ManaCost, InitialValue) {}
+
+        protected override bool ApplyEffect(Player player, IReadOnlyList<ITarget> targets) {
+            if (targets.Count != 1) {
+                return false;
+            }
+
+            var target = targets[0];
+
+            if (target is null) {
+                return false;
+            }
+
+            ((IDamageDealer)this).DealDamage(player, target, Value);
 
             return true;
         }
+
         protected override bool ApplyUpgrade() {
-            Value += UpgradeValue;
-
-            TextAbility = TextAbility.Replace('5', '8');
-
-            Console.WriteLine($"[ManaRayCard] урон увеличен до {Value}");
+            Value += UpgradeBonus;
+            TextAbility = $"Наносит {Value} урона";
 
             return true;
         }
+
         public override BaseCard Clone() {
-            return new ManaRayCard(this);
+            return (ManaRayCard)MemberwiseClone();
         }
 
         public override string Describe() {
-            return base.Describe() + $"\nЗначение улучшения: {UpgradeValue}";
+            return base.Describe()
+                + $"\nЭффект: наносит {Value} урона.";
+
         }
 
-        public void DealDamage(ITarget target) {
-            target.TakeDamage(Value);
-        }
-
-        public new string GetKind() {
-            return "ManaRayCard";
-        }
+        public override bool RequiresTargetSelection => true;
     }
 }

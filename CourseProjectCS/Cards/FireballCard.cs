@@ -1,42 +1,41 @@
 ﻿using CourseProjectCS.Combat;
 using CourseProjectCS.Entities;
-using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Xml.Linq;
 
 namespace CourseProjectCS.Cards {
-    internal class FireballCard : BaseCard, IDamageDealer {
-        private const int UpgradeValue = 8;
-        public FireballCard(string name, string textAbility, int cost, int value) : base(name, textAbility, CardType.Attack, cost, value) { }
-        public FireballCard(FireballCard other) : base(other) { }
-        protected override bool ApplyEffect(Player player) {
-            if (player == null) return false;
+    internal sealed class FireballCard : BaseCard, IDamageDealer {
+        private const int ManaCost = 2;
+        private const int InitialValue = 12;
+        private const int UpgradeBonus = 5;
 
-            Console.WriteLine($"Карта {Name} наносит {Value} урона");
+        public FireballCard() : base("Огненный шар", "Наносит 12 урона", CardType.Attack, ManaCost, InitialValue) {}
+
+        protected override bool ApplyEffect(Player player, IReadOnlyList<ITarget> targets) {
+            if (targets.Count != 1 || targets[0] is null) {
+                return false;
+            }
+
+            ((IDamageDealer)this).DealDamage(player, targets[0], Value);
 
             return true;
         }
+
         protected override bool ApplyUpgrade() {
-            Value += UpgradeValue;
-
-            TextAbility = TextAbility.Replace("12", "20");
-
-            Console.WriteLine($"[FireballCard] урон увеличен до {Value}");
+            Value += UpgradeBonus;
+            TextAbility = $"Наносит {Value} урона";
 
             return true;
         }
+
         public override BaseCard Clone() {
-            return new FireballCard(this);
+            return (FireballCard)MemberwiseClone();
         }
 
         public override string Describe() {
-            return base.Describe() + $"\nЗначение улучшения: {UpgradeValue}";
+            return base.Describe()
+                + $"\nЭффект: наносит {Value} урона.";
         }
 
-        public void DealDamage(ITarget target) {
-            target.TakeDamage(Value);
-        }
+        public override bool RequiresTargetSelection => true;
     }
 }
-
