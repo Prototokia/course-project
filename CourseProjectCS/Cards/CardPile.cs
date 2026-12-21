@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Numerics;
-using System.Runtime.InteropServices;
-using System.Text;
+using System.Linq;
 
 namespace CourseProjectCS.Cards {
     internal class CardPile {
@@ -10,30 +8,21 @@ namespace CourseProjectCS.Cards {
         public CardPileType Type { get; }
         public int Count => _cards.Count;
         public BaseCard this[int index] => _cards[index];
-        public ReadOnlySpan<BaseCard> CardsReadOnlySpan => CollectionsMarshal.AsSpan(_cards);
-        public CardPile(CardPileType type) {
-            Type = type;
-        }
+        public CardPile(CardPileType type) { Type = type; }
 
         public override string ToString() {
             return $"Колода карт: {Type}. Количество карт: {_cards.Count}";
         }
-        public void AddCard(BaseCard? card) {
-            if (card == null) {
-                Console.WriteLine("Нельзя добавить null");
+        public void AddCard(BaseCard card) {
+            ArgumentNullException.ThrowIfNull(card);
 
-                return;
-            }
-            
             _cards.Add(card);
         }
 
         public BaseCard? RemoveCardAt(int index) {
-            if (index < 0 || index >= _cards.Count) {
-                Console.WriteLine("Индекс выходит за границы.");
-
+            if (index < 0 || index >= _cards.Count) 
                 return null;
-            }
+            
             var removedCard = _cards[index];
             
             _cards.RemoveAt(index);
@@ -42,24 +31,20 @@ namespace CourseProjectCS.Cards {
         }
 
         public BaseCard? DrawCard() {
-            if (_cards.Count == 0) {
-                Console.WriteLine("Стопка пуста, добирать нечего.");
-
+            if (_cards.Count == 0) 
                 return null;
-            }
-            var drawedCard = _cards[_cards.Count - 1];
+            
+            var drawnCard = _cards[_cards.Count - 1];
 
             _cards.RemoveAt(_cards.Count - 1);
 
-            return drawedCard;
+            return drawnCard;
         }
 
         public void Shuffle() {
-            if (_cards.Count < 2) {
-                Console.WriteLine("Слишком мало карт для тасовки");
-
+            if (_cards.Count < 2) 
                 return;
-            }
+
             for (int i = _cards.Count - 1; i > 0; i--) {
                 int j = Random.Shared.Next(i + 1);
 
@@ -67,14 +52,8 @@ namespace CourseProjectCS.Cards {
             }
         }
 
-        public BaseCard? FindFirstCard(CardSearchCriteria criteria) {
-            return criteria switch {
-                NameSearchCriteria nameSearchCriteria => _cards.FirstOrDefault(card => card.Name == nameSearchCriteria.Name),
-
-                TypeSearchCriteria typeSearchCriteria => _cards.FirstOrDefault(card => card.Type == typeSearchCriteria.Type),
-
-                _ => throw new ArgumentException("Неизвестный критерий поиска", nameof(criteria))
-            };
+        public void Clear() {
+            _cards.Clear();
         }
 
         public bool HasCardOfType(CardType cardType) {
