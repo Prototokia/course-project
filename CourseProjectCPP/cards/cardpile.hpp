@@ -86,24 +86,9 @@ public:
 			));
 	}
 
-	[[nodiscard]] int GetCapacity() const
-	{
-		return static_cast<int>(m_cards.capacity());
-	}
-
 	[[nodiscard]] std::span<const std::weak_ptr<BaseCard>> GetCards() const
 	{
 		return m_cards;
-	}
-
-	[[nodiscard]] CardPileType GetCardPileType() const
-	{
-		return m_type;
-	}
-
-	void SetCardPileType(CardPileType cardPileType)
-	{
-		m_type = cardPileType;
 	}
 };
 

@@ -72,7 +72,7 @@ void CardPile::Shuffle()
 {
 	RemoveExpiredCards();
 
-	int minCardsToShuffle = 2;
+	constexpr std::size_t minCardsToShuffle = 2;
 
 	if (m_cards.size() < minCardsToShuffle)
 	{
