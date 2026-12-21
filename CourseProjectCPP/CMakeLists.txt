@@ -143,12 +143,6 @@ add_executable (CourseProjectCPP
     "combat/effects/soulsiphoneeffect.cpp"
     "combat/effects/soulsiphoneeffect.hpp"
 
-    "policies/ihealingpolicy.hpp"
-    "policies/standardhealingpolicy.cpp"
-    "policies/standardhealingpolicy.hpp"
-    "policies/enhancedhealingpolicy.cpp"
-    "policies/enhancedhealingpolicy.hpp"
-
     #Dungeon rooms
     "dungeon/dungeonmap.hpp"
     "dungeon/dungeonmap.cpp"
@@ -173,7 +167,6 @@ add_executable (CourseProjectCPP
     "exceptions/gameruleexceptions.hpp"
 
     "utils/percent.hpp"
-    "utils/readinteger.hpp"
     "utils/consolecolor.hpp"
 )
 
