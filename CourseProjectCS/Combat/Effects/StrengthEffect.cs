@@ -4,7 +4,7 @@
 
         public int Stacks => _stacks;
 
-        public StrengthEffect(EffectDurationType durationType, int remainingTurns, int stacks) : base("Strength", durationType, remainingTurns) 
+        public StrengthEffect(EffectDurationType durationType, int remainingTurns, int stacks) : base("Сила", durationType, remainingTurns) 
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(stacks);
 

@@ -4,7 +4,7 @@ namespace CourseProjectCS.Combat.Effects {
     internal sealed class WeaknessEffect : BaseEffect {
         private const double WeaknessModifier = 75.0;
 
-        public WeaknessEffect(EffectDurationType durationType, int remainingTurns) : base("Weakness", durationType, remainingTurns) {}
+        public WeaknessEffect(EffectDurationType durationType, int remainingTurns) : base("Слабость", durationType, remainingTurns) {}
 
         public override void Apply(EffectContext context) {
             if (context.Trigger != EffectTrigger.OutgoingDamage ||

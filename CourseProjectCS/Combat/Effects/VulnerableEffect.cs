@@ -4,7 +4,7 @@ namespace CourseProjectCS.Combat.Effects {
     internal sealed class VulnerableEffect : BaseEffect {
         private const double VulnerableModifier = 125.0;
 
-        public VulnerableEffect(EffectDurationType durationType, int remainingTurns) : base("Vulnarable", durationType, remainingTurns) { }
+        public VulnerableEffect(EffectDurationType durationType, int remainingTurns) : base("Уязвимость", durationType, remainingTurns) { }
 
         public override void Apply(EffectContext context) {
             if (context.Trigger != EffectTrigger.OutgoingDamage ||

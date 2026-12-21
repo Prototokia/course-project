@@ -1,14 +1,11 @@
 ﻿using CourseProjectCS.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CourseProjectCS.Combat.Effects {
     internal sealed class SoulSiphonEffect : BaseEffect {
         private readonly int _manaPerTurn;
         private readonly int _healthCost;
 
-        public SoulSiphonEffect(int manaPerTurn, int healthCost) : base("Soul Siphon", EffectDurationType.UntilCombatEnd, 0) {
+        public SoulSiphonEffect(int manaPerTurn, int healthCost) : base("Сифон души", EffectDurationType.UntilCombatEnd, 0) {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(manaPerTurn);
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(healthCost);
 
@@ -22,7 +19,7 @@ namespace CourseProjectCS.Combat.Effects {
             
 
             if (context.Receiver is not Player player) 
-                throw new InvalidOperationException("Soul Siphon effect requires a Player.");
+                throw new InvalidOperationException("Этот эффект требует игрока");
             
 
             player.GainMana(_manaPerTurn);
@@ -34,7 +31,7 @@ namespace CourseProjectCS.Combat.Effects {
         }
 
         public override string Describe() {
-            return $"Soul Siphon: +{_manaPerTurn} mana, -{_healthCost} HP per turn";
+            return $"Сифон души: +{_manaPerTurn} маны, -{_healthCost} HP за ход";
         }
     }
 }
