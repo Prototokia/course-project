@@ -2,8 +2,6 @@
 #include "entities/player.hpp"
 
 #include <iostream>
-#include <utility>
-#include <memory>
 #include <stdexcept>
 
 namespace cards

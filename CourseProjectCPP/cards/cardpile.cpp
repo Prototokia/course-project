@@ -1,5 +1,11 @@
 #include "cardpile.hpp"
 
+#include <algorithm>
+#include <cstddef>
+#include <random>
+#include <stdexcept>
+#include <utility>
+
 namespace cards
 {
 

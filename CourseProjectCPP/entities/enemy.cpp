@@ -1,6 +1,11 @@
 #include "entities/enemy.hpp"
 #include "combat/iintent.hpp"
 
+#include <algorithm>
+#include <limits>
+#include <stdexcept>
+#include <utility>
+
 namespace entities
 {
 

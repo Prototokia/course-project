@@ -9,12 +9,8 @@
 #include <list>
 #include <memory>
 #include <vector>
-#include <algorithm>
-#include <limits>
-#include <stdexcept>
 #include <string>
 #include <string_view>
-#include <utility>
 
 namespace combat
 {

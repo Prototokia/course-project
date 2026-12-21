@@ -2,12 +2,11 @@
 
 #include "combat/combatcontroller.hpp"
 #include "combat/battlereward.hpp"
-#include "combat/iintent.hpp"
 #include "ui/consoleinput.hpp"
 #include "ui/combatview.hpp"
+#include "cards/basecard.hpp"
 
 #include <iostream>
-#include <limits>
 #include <optional>
 #include <stdexcept>
 #include <utility>
