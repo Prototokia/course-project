@@ -1,4 +1,4 @@
-﻿using CourseProjectCS.Entities;
+﻿using CourseProjectCS.Entities.Enemies;
 using System.Collections.Generic;
 using System.Linq;
 

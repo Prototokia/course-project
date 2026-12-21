@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace CourseProjectCS.Entities {
+namespace CourseProjectCS.Entities.Enemies {
     internal class Enemy : ITarget, IEffectReceiver, IDamageDealer {
         private readonly string _name;
         private readonly List<IIntent> _intents = [];

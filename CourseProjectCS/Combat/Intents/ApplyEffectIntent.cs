@@ -1,5 +1,5 @@
 ﻿using CourseProjectCS.Combat.Effects;
-using CourseProjectCS.Entities;
+using CourseProjectCS.Entities.Enemies;
 using System;
 
 namespace CourseProjectCS.Combat.Intents {
