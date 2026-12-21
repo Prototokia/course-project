@@ -14,7 +14,6 @@ project ("CourseProjectCPP")
 # Добавьте источник в исполняемый файл этого проекта.
 add_executable (CourseProjectCPP 
     "CourseProjectCPP.cpp" 
-    "CourseProjectCPP.h"
 
     "ui/combatview.hpp"
     "ui/combatview.cpp"
