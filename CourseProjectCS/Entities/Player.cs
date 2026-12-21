@@ -1,7 +1,5 @@
 ﻿using CourseProjectCS.Cards;
 using CourseProjectCS.Combat;
-using CourseProjectCS.Policies;
-using CourseProjectCS.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -9,7 +7,6 @@ using System.Text;
 namespace CourseProjectCS.Entities {
     internal class Player : ITarget {
         private const int MaxHandSize = 10;
-        private const int CardTypesCount = 3;
         private readonly LinkedList<IEffect> _effects = new();
         private readonly CardPile _deck = new CardPile(CardPileType.Deck);
         private readonly CardPile _hand = new CardPile(CardPileType.Hand);
@@ -19,32 +16,13 @@ namespace CourseProjectCS.Entities {
         public int CurrentHealth { get; private set; }
         public int MaxMana { get; private set; }
         public int CurrentMana { get; private set; }
-        public int MaxCoins { get; private set; }
-        public int CurrentCoins { get; private set; }
-        public Func<int, int, int, int>? HealingFunction { get; set; }
-        public IHealingPolicy HealingPolicy { get; set; } = new StandardHealingPolicy();
-
-        public int[] DeckStatistics {
-            get {
-                int[] statistics = new int[CardTypesCount];
-
-                for (int i = 0; i < _deck.Count; i++) {
-                    switch (_deck[i].Type) {
-                        case CardType.Attack:
-                            statistics[0]++;
-                            break;
-                        case CardType.Skill:
-                            statistics[1]++;
-                            break;
-                        case CardType.Talent:
-                            statistics[2]++;
-                            break;
-                    }
-                }
-
-                return statistics;
-            }
-        }
+        public int CurrentBlock { get; private set; }
+        private int _coins;
+        public int Coins => _coins;
+        public int HandSize => _hand.Count;
+        public int DeckSize => _deck.Count;
+        public int DrawPileSize => _draw.Count;
+        public int DiscardPileSize => _discard.Count;
 
         public SortedDictionary<string, int> DeckComposition {
             get {
@@ -62,17 +40,19 @@ namespace CourseProjectCS.Entities {
         }
 
         public Player(int health, int mana, int coins) {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(health);
+            ArgumentOutOfRangeException.ThrowIfNegative(mana);
+            ArgumentOutOfRangeException.ThrowIfNegative(coins);
+
             MaxHealth = health;
             CurrentHealth = MaxHealth;
             MaxMana = mana;
             CurrentMana = MaxMana;
-            MaxCoins = coins;
-            CurrentCoins = MaxCoins;
-            HealingFunction = null;
+            _coins = coins;
         }
 
         public override string ToString() {
-            return $"Характеристики игрока. Текущее здоровье: {CurrentHealth}, Текущая мана: {CurrentMana}, Текущее количество монет: {CurrentCoins}.\n" +
+            return $"Характеристики игрока. Текущее здоровье: {CurrentHealth}, Текущая мана: {CurrentMana}, Текущее количество монет: {_coins}.\n" +
                 $"Количество карт в колоде: {_deck.Count}\n" +
                 $"Количество карт в руке: {_hand.Count}\n" +
                 $"Количество карт в доборе: {_draw.Count}\n" +
@@ -80,96 +60,34 @@ namespace CourseProjectCS.Entities {
         }
 
         public void TakeDamage(int damageAmount) {
-            if (damageAmount < 0) {
-                throw new InvalidAmountException("Количество урона не может быть отрицательным");
-            }
-            
-            CurrentHealth -= damageAmount;
+            ArgumentOutOfRangeException.ThrowIfNegative(damageAmount);
 
-            if (CurrentHealth < 0) CurrentHealth = 0;
+            int blockedDamage = Math.Min(CurrentBlock, damageAmount);
+            CurrentBlock -= blockedDamage;
+
+            int remainingDamage = damageAmount - blockedDamage;
+            CurrentHealth = Math.Max(0, CurrentHealth - remainingDamage);
         }
 
         public void Heal(int healAmount) {
-            if (healAmount < 0) {
-                throw new InvalidAmountException("Количество лечения не может быть отрицательным");
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(healAmount);
 
-            if (HealingFunction is not null) {
-                CurrentHealth = HealingFunction(CurrentHealth, MaxHealth, healAmount);
-                return;
-            }
-
-            CurrentHealth = HealingPolicy.CalculateNewHealth(CurrentHealth, MaxHealth, healAmount);
+            int missingHealth = MaxHealth - CurrentHealth;
+            CurrentHealth += Math.Min(missingHealth, healAmount);
         }
 
-        public bool DrawCard() {
-            if (_draw.Count == 0) {
-                if (_discard.Count == 0) {
-                    Console.WriteLine("Стопки добора и сброса пусты. Добирать нечего");
+        public void GainBlock(int amount) {
+            ArgumentOutOfRangeException.ThrowIfNegative(amount);
 
-                    return false;
-                }
-
-                while (_discard.Count > 0) {
-                    var recycledCard = _discard.DrawCard();
-
-                    if (recycledCard != null) {
-                        _draw.AddCard(recycledCard);
-                    }
-                }
-
-                _draw.Shuffle();
-            }
-
-            var drawedCard = _draw.DrawCard();
-
-            if (drawedCard == null) {
-                return false;
-            }
-
-            if (_hand.Count >= MaxHandSize) {
-                Console.WriteLine("Рука заполнена!");
-
-                _discard.AddCard(drawedCard);
-            }
-            else {
-                _hand.AddCard(drawedCard);
-            }
-
-            return true;
+            CurrentBlock += amount;
         }
 
-        public bool PlayCard(int cardIndex) {
-            if (cardIndex < 0 || cardIndex >= _hand.Count) {
-                Console.WriteLine("Индекс карты невалиден.");
-
-                return false;
-            }
-
-            var cardToPlay = _hand[cardIndex];
-
-            if (!cardToPlay.Play(this)) {
-                return false;
-            }
-
-            _hand.RemoveCardAt(cardIndex);
-            _discard.AddCard(cardToPlay);
-
-            return true;
+        public void ResetBlock() {
+            CurrentBlock = 0;
         }
 
-        public void AddCardToDeck(BaseCard card) {
-            _deck.AddCard(card);
-        }
-
-        public void PrepareForCombat() {
-            for (int i = 0; i < _deck.Count; i++) {
-                _draw.AddCard(_deck[i]);
-            }
-        }
         public bool TrySpendMana(int amount) {
-            if (amount < 0)
-                return false;
+            ArgumentOutOfRangeException.ThrowIfNegative(amount);
 
             if (CurrentMana < amount)
                 return false;
@@ -179,30 +97,139 @@ namespace CourseProjectCS.Entities {
         }
 
         public void GainMana(int amount) {
-            if (amount < 0)
-                return;
+            ArgumentOutOfRangeException.ThrowIfNegative(amount);
 
-            CurrentMana = Math.Min(MaxMana, CurrentMana + amount);
+            CurrentMana += amount;
+        }
+
+        public bool TrySpendCoins(int amount) {
+            ArgumentOutOfRangeException.ThrowIfNegative(amount);
+
+            if (_coins < amount) {
+                return false;
+            }
+
+            _coins -= amount;
+            return true;
+        }
+
+        public void GainCoins(int amount) {
+            ArgumentOutOfRangeException.ThrowIfNegative(amount);
+
+            _coins += amount;
+        }
+
+        public bool DrawCard() {
+            if (_draw.Count == 0) {
+                if (_discard.Count == 0) {
+                    return false;
+                }
+
+                while (_discard.Count > 0) {
+                    BaseCard? card = _discard.DrawCard();
+
+                    if (card is not null) {
+                        _draw.AddCard(card);
+                    }
+                }
+
+                _draw.Shuffle();
+            }
+
+            BaseCard? drawnCard = _draw.DrawCard();
+
+            if (drawnCard is null) {
+                return false;
+            }
+
+            if (_hand.Count >= MaxHandSize) {
+                _discard.AddCard(drawnCard);
+                return true;
+            }
+
+            _hand.AddCard(drawnCard);
+            return true;
+        }
+
+        public bool PlayCard(int cardIndex) {
+            if (cardIndex < 0 || cardIndex >= _hand.Count) {
+                return false;
+            }
+
+            BaseCard card = _hand[cardIndex];
+
+            if (!card.Play(this)) {
+                return false;
+            }
+
+            _hand.RemoveCardAt(cardIndex);
+            _discard.AddCard(card);
+
+            return true;
+        }
+
+        public void AddCardToDeck(BaseCard card) {
+            ArgumentNullException.ThrowIfNull(card);
+
+            _deck.AddCard(card);
+        }
+
+        public void PrepareForCombat() {
+            _hand.Clear();
+            _draw.Clear();
+            _discard.Clear();
+
+            for (int i = 0; i < _deck.Count; i++) {
+                _draw.AddCard(_deck[i]);
+            }
+
+            _draw.Shuffle();
+
+            CurrentMana = MaxMana;
+            ResetBlock();
+            _effects.Clear();
+        }
+
+        public void StartTurn(int cardsToDraw) {
+            ArgumentOutOfRangeException.ThrowIfNegative(cardsToDraw);
+
+            CurrentMana = MaxMana;
+            ResetBlock();
+
+            for (int i = 0; i < cardsToDraw; i++) {
+                DrawCard();
+            }
+        }
+
+        public void EndTurn() {
+            while (_hand.Count > 0) {
+                BaseCard? card = _hand.RemoveCardAt(_hand.Count - 1);
+
+                if (card is not null) {
+                    _discard.AddCard(card);
+                }
+            }
+
+            CurrentMana = 0;
         }
 
         public void AddEffect(IEffect effect) {
-            if (effect == null)
-                throw new ArgumentNullException();
+            ArgumentNullException.ThrowIfNull(effect);
 
             _effects.AddFirst(effect);
         }
 
         public void ApplyEffects() {
-            foreach (var effect in _effects) {
+            foreach (IEffect effect in _effects) {
                 effect.Apply(this);
             }
         }
 
         public void RemoveExpiredEffects() {
-            var current = _effects.First;
+            LinkedListNode<IEffect>? current = _effects.First;
 
-            while (current != null) {
-                var next = current.Next;
+            while (current is not null) {
+                LinkedListNode<IEffect>? next = current.Next;
 
                 if (current.Value.IsExpired) {
                     _effects.Remove(current);

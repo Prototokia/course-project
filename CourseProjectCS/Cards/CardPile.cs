@@ -11,7 +11,7 @@ namespace CourseProjectCS.Cards {
         public CardPile(CardPileType type) { Type = type; }
 
         public override string ToString() {
-            return $"Колода карт: {Type}. Количество карт: {_cards.Count}";
+            return $"Стопка карт: {Type}. Количество карт: {_cards.Count}";
         }
         public void AddCard(BaseCard card) {
             ArgumentNullException.ThrowIfNull(card);
