@@ -1,52 +1,38 @@
-﻿using CourseProjectCS.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using CourseProjectCS.Combat;
+using CourseProjectCS.Combat.Effects;
+using CourseProjectCS.Entities;
 
 namespace CourseProjectCS.Cards {
     internal sealed class MagicIntuitionCard : BaseCard {
-        private const int UpgradeCostValue = 1;
-        private const int UpgradeDrawValue = 1;
-        public MagicIntuitionCard(string name, string textAbility, int cost, int value) : base(name, textAbility, CardType.Talent, cost, value) { }
-        public MagicIntuitionCard(MagicIntuitionCard other) : base(other) { }
+        private const int ManaCost = 2;
+        private const int InitialValue = 1;
+        private const int UpgradeCostReduction = 1;
+        private const int UpgradeDrawBonus = 1;
 
-        protected override bool ApplyEffect(Player player) {
-            int drawnCards = 0;
+        public MagicIntuitionCard() : base("Магическая интуиция", "Добирать 1 дополнительную карту в начале каждого хода", CardType.Talent, ManaCost, InitialValue) {}
 
-            for (int i = 0; i < Value; i++) {
-                if (!player.DrawCard()) {
-                    break;
-                }
-
-                drawnCards++;
-            }
-
-            if (drawnCards == 0) {
-                Console.WriteLine("[MagicIntuitionCard] нет доступных карт");
-
-                return false;
-            }
-
-            Console.WriteLine($"[MagicIntuitionCard] добрано карт: {drawnCards}");
+        protected override bool ApplyEffect(Player player, IReadOnlyList<ITarget> targets) {
+            player.AddEffect(new DrawCardPerTurnEffect(Value));
 
             return true;
         }
 
         protected override bool ApplyUpgrade() {
-            Value += UpgradeDrawValue;
-            Cost -= UpgradeCostValue;
+            Cost -= UpgradeCostReduction;
+            Value += UpgradeDrawBonus;
 
-            TextAbility = $"Немедленно доберите {Value} карт";
+            TextAbility = $"Добирать {Value} дополнительные карты в начале каждого хода";
 
             return true;
         }
 
         public override BaseCard Clone() {
-            return new MagicIntuitionCard(this);
+            return (MagicIntuitionCard)MemberwiseClone();
         }
 
         public override string Describe() {
-            return base.Describe();
+            return base.Describe()
+                + $"\nЭффект: добирать {Value} дополнительные карты в начале каждого хода.";
         }
     }
 }
