@@ -5,11 +5,25 @@ using System.Text;
 
 namespace CourseProjectCS.Utils {
     internal static class NumericUtils {
-        public static double Percent<T>(T part, T whole) where T : INumber<T> {
-            if (whole == T.Zero)
-                throw new DivideByZeroException("Деление на ноль");
+            public static T ScaleByPercent<T>(T value, double percentage) where T : INumber<T> {
 
-            return 100.0 * double.CreateChecked(part) / double.CreateChecked(whole);
-        }
+                if (!double.IsFinite(percentage) || percentage < 0.0) {
+                    throw new ArgumentOutOfRangeException(nameof(percentage), "Процент должен быть конечным и неотрицательным.");
+                }
+
+                var result = double.CreateChecked(value) * (percentage / 100.0);
+
+                if (!double.IsFinite(result)) {
+                    throw new OverflowException("Переполнение при расчёте процентов.");
+                }
+
+                var isIntegral = typeof(T).GetInterfaces().Any(type => type.IsGenericType && type.GetGenericTypeDefinition() == typeof(IBinaryInteger<>));
+
+                if (isIntegral) {
+                    result = Math.Floor(result);
+                }
+
+                return T.CreateChecked(result);
+            }
     }
 }
