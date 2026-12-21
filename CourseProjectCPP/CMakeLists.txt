@@ -9,7 +9,7 @@ if (POLICY CMP0141)
   set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
 
-project ("CourseProjectCPP")
+project ("CourseProjectCPP" LANGUAGES CXX)
 
 # Добавьте источник в исполняемый файл этого проекта.
 add_executable (CourseProjectCPP 
@@ -142,6 +142,8 @@ add_executable (CourseProjectCPP
     "combat/effects/drawcardperturneffect.hpp"
     "combat/effects/soulsiphoneeffect.cpp"
     "combat/effects/soulsiphoneeffect.hpp"
+    "combat/effectcontext.hpp"
+    "combat/effecttrigger.hpp"
 
     #Dungeon rooms
     "dungeon/dungeonmap.hpp"
@@ -178,4 +180,8 @@ set_target_properties(CourseProjectCPP PROPERTIES
     CXX_EXTENSIONS OFF
 )
 
-# TODO: Добавьте тесты и целевые объекты, если это необходимо.
+if(MSVC)
+    target_compile_options(CourseProjectCPP PRIVATE /W4)
+else()
+    target_compile_options(CourseProjectCPP PRIVATE -Wall -Wextra -Wpedantic)
+endif()
