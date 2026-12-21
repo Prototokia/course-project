@@ -164,8 +164,6 @@ add_executable (CourseProjectCPP
     "dungeon/rooms/eventroom.hpp"
     "dungeon/rooms/eventroom.cpp"
 
-    "exceptions/gameruleexceptions.hpp"
-
     "utils/percent.hpp"
     "utils/consolecolor.hpp"
 )
