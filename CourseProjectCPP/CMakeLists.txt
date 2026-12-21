@@ -9,12 +9,11 @@ if (POLICY CMP0141)
   set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
 
-project ("CourseProjectCPP")
+project ("CourseProjectCPP" LANGUAGES CXX)
 
 # Добавьте источник в исполняемый файл этого проекта.
 add_executable (CourseProjectCPP 
     "CourseProjectCPP.cpp" 
-    "CourseProjectCPP.h"
 
     "ui/combatview.hpp"
     "ui/combatview.cpp"
@@ -143,12 +142,8 @@ add_executable (CourseProjectCPP
     "combat/effects/drawcardperturneffect.hpp"
     "combat/effects/soulsiphoneeffect.cpp"
     "combat/effects/soulsiphoneeffect.hpp"
-
-    "policies/ihealingpolicy.hpp"
-    "policies/standardhealingpolicy.cpp"
-    "policies/standardhealingpolicy.hpp"
-    "policies/enhancedhealingpolicy.cpp"
-    "policies/enhancedhealingpolicy.hpp"
+    "combat/effectcontext.hpp"
+    "combat/effecttrigger.hpp"
 
     #Dungeon rooms
     "dungeon/dungeonmap.hpp"
@@ -171,10 +166,7 @@ add_executable (CourseProjectCPP
     "dungeon/rooms/eventroom.hpp"
     "dungeon/rooms/eventroom.cpp"
 
-    "exceptions/gameruleexceptions.hpp"
-
     "utils/percent.hpp"
-    "utils/readinteger.hpp"
     "utils/consolecolor.hpp"
 )
 
@@ -188,4 +180,8 @@ set_target_properties(CourseProjectCPP PROPERTIES
     CXX_EXTENSIONS OFF
 )
 
-# TODO: Добавьте тесты и целевые объекты, если это необходимо.
+if(MSVC)
+    target_compile_options(CourseProjectCPP PRIVATE /W4)
+else()
+    target_compile_options(CourseProjectCPP PRIVATE -Wall -Wextra -Wpedantic)
+endif()

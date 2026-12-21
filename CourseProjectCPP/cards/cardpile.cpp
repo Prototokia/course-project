@@ -1,5 +1,11 @@
 #include "cardpile.hpp"
 
+#include <algorithm>
+#include <cstddef>
+#include <random>
+#include <stdexcept>
+#include <utility>
+
 namespace cards
 {
 
@@ -72,7 +78,7 @@ void CardPile::Shuffle()
 {
 	RemoveExpiredCards();
 
-	int minCardsToShuffle = 2;
+	constexpr std::size_t minCardsToShuffle = 2;
 
 	if (m_cards.size() < minCardsToShuffle)
 	{

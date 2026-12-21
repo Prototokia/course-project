@@ -1,10 +1,8 @@
 #include "basecard.hpp"
 #include "entities/player.hpp"
-#include "exceptions/gameruleexceptions.hpp"
 
 #include <iostream>
-#include <utility>
-#include <memory>
+#include <stdexcept>
 
 namespace cards
 {
@@ -44,7 +42,7 @@ bool BaseCard::Upgrade()
 {
     if (m_isUpgraded)
     {
-        throw game::CardAlreadyUpgraded{ GetName() };
+        throw std::logic_error("Card has already been upgraded: " + m_name);
     }
 
     if (!ApplyUpgrade())

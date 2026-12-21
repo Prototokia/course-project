@@ -1,14 +1,8 @@
 ﻿// CourseProjectCPP.cpp: определяет точку входа для приложения.
 
-#include "CourseProjectCPP.h"
-
-#include <iostream>
-#include <memory>
-#include <span>
-#include <vector>
-#include <cstddef>
-#include <utility>
-#include <unordered_set>
+#include "gamesession.hpp"
+#include "ui/mainmenu.hpp"
+#include "utils/consolecolor.hpp"
 
 int main()
 {

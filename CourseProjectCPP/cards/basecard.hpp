@@ -2,13 +2,11 @@
 
 #include "combat/itarget.hpp"
 
-#include <iostream>
-#include <cstdint>
+#include <iosfwd>
 #include <memory>
-#include <string>
-#include <cstddef>
-#include <string_view>
 #include <span>
+#include <string>
+#include <string_view>
 
 namespace entities
 {

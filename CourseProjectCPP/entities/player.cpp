@@ -1,6 +1,9 @@
 #include "player.hpp"
-#include "policies/standardhealingpolicy.hpp"
-#include "exceptions/gameruleexceptions.hpp"
+
+#include <algorithm>
+#include <limits>
+#include <stdexcept>
+#include <utility>
 
 namespace entities
 {

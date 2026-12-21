@@ -1,13 +1,11 @@
 #pragma once
 
-#include <string>
 #include "entities/player.hpp"
 #include "events/eventaction.hpp"
 
 #include <cstddef>
 #include <optional>
 #include <string_view>
-
 
 namespace events
 {
