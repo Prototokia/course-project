@@ -1,6 +1,7 @@
 ﻿using CourseProjectCS.Cards;
 using CourseProjectCS.Combat;
 using CourseProjectCS.Combat.Effects;
+using CourseProjectCS.Entities.Enemies;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -158,14 +159,14 @@ namespace CourseProjectCS.Entities {
             return true;
         }
 
-        public bool PlayCard(int cardIndex) {
+        public bool PlayCard(int cardIndex, IReadOnlyList<ITarget>? targets = null) {
             if (cardIndex < 0 || cardIndex >= _hand.Count) {
                 return false;
             }
 
             var card = _hand[cardIndex];
 
-            if (!card.Play(this)) {
+            if (!card.Play(this, targets)) {
                 return false;
             }
 
