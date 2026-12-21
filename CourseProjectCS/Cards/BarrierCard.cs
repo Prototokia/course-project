@@ -1,39 +1,34 @@
-﻿using CourseProjectCS.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using CourseProjectCS.Combat;
+using CourseProjectCS.Entities;
 
 namespace CourseProjectCS.Cards {
     internal sealed class BarrierCard : BaseCard {
-        private const int UpgradeValue = 2;
-        public BarrierCard(string name, string textAbility, int cost, int value) : base(name, textAbility, CardType.Skill, cost, value) { }
-        public BarrierCard(BarrierCard other) : base(other) { }
+        private const int ManaCost = 1;
+        private const int InitialValue = 5;
+        private const int UpgradeBonus = 3;
 
-        protected override bool ApplyEffect(Player player) {
-            if (player == null) return false;
+        public BarrierCard(): base("Барьер", "Получить 5 блока", CardType.Skill, ManaCost, InitialValue) {}
 
-
-            Console.WriteLine($"Карта {Name} дает {Value} защиты");
-
+        protected override bool ApplyEffect(Player player, IReadOnlyList<ITarget> targets) {
+            player.GainBlock(Value);
             return true;
         }
 
         protected override bool ApplyUpgrade() {
-            Value += UpgradeValue;
-
-            TextAbility = TextAbility.Replace('5', '7');
-
-            Console.WriteLine($"[BarrierCard] защита увеличена до {Value}");
+            Value += UpgradeBonus;
+            TextAbility = $"Получить {Value} блока";
 
             return true;
         }
 
         public override BaseCard Clone() {
-            return new BarrierCard(this);
+            return (BarrierCard)MemberwiseClone();
         }
 
         public override string Describe() {
-            return Header() + $"\nСпособность {TextAbility}\nЗначение {Value}\nУлучшена {IsUpgraded}";
+            return Header()
+                + $"\nСпособность: {TextAbility}"
+                + $"\nЭффект: даёт {Value} блока.";
         }
     }
 }
