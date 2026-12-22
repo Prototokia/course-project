@@ -13,6 +13,14 @@ namespace CourseProjectCS.Entities {
             ["final-boss"] = static () => new FinalBoss()
         };
 
+        private static readonly string[] RandomEnemyIds = [
+            "animated-armor",
+            "ghost",
+            "skeleton",
+            "slime",
+            "witch"
+        ];
+
         public static Enemy Create(string enemyId) {
             ArgumentException.ThrowIfNullOrWhiteSpace(enemyId);
 
@@ -21,6 +29,28 @@ namespace CourseProjectCS.Entities {
             }
 
             return creator();
+        }
+
+        public static List<Enemy> CreateRandomEnemies(Random random) {
+            ArgumentNullException.ThrowIfNull(random);
+
+            var availableEnemyIds = (string[])RandomEnemyIds.Clone();
+
+            for (var i = availableEnemyIds.Length - 1; i > 0; i--) {
+                var j = random.Next(i + 1);
+
+                (availableEnemyIds[i], availableEnemyIds[j]) =
+                    (availableEnemyIds[j], availableEnemyIds[i]);
+            }
+
+            var enemyCount = random.Next(1, 3);
+            var enemies = new List<Enemy>(enemyCount);
+
+            for (var i = 0; i < enemyCount; i++) {
+                enemies.Add(Create(availableEnemyIds[i]));
+            }
+
+            return enemies;
         }
     }
 }
