@@ -136,9 +136,19 @@ namespace CourseProjectCS.Entities {
                 while (_discard.Count > 0) {
                     var card = _discard.DrawCard();
 
-                    if (card is not null) {
-                        _draw.AddCard(card);
+                    if (card is null) {
+                        continue;
                     }
+
+                    if (card.Type == CardType.Talent && card.HasBeenPlayedThisCombat) {
+                        continue;
+                    }
+
+                    _draw.AddCard(card);
+                }
+
+                if (_draw.Count == 0) {
+                    return false;
                 }
 
                 _draw.Shuffle();
@@ -191,8 +201,9 @@ namespace CourseProjectCS.Entities {
             _draw.Clear();
             _discard.Clear();
 
-            for (int i = 0; i < _deck.Count; i++) {
-                _draw.AddCard(_deck[i]);
+            foreach (var card in _deck.Cards) {
+                card.ResetCombatUsage();
+                _draw.AddCard(card);
             }
 
             _draw.Shuffle();
