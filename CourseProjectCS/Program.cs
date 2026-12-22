@@ -1,17 +1,6 @@
-﻿using CourseProjectCS.Cards;
-using CourseProjectCS.Combat;
-using CourseProjectCS.Entities;
-using CourseProjectCS.Exceptions;
-using CourseProjectCS.Game;
-using CourseProjectCS.Policies;
-using CourseProjectCS.Shop;
+﻿using CourseProjectCS.Game;
 using CourseProjectCS.UI;
-using CourseProjectCS.Utils;
-using System.Collections.Generic;
-using System.IO;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using CardCollection = System.Collections.Generic.List<CourseProjectCS.Cards.BaseCard>;
+
 
 namespace CourseProjectCS {
     internal class Program {

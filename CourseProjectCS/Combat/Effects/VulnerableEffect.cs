@@ -7,8 +7,7 @@ namespace CourseProjectCS.Combat.Effects {
         public VulnerableEffect(EffectDurationType durationType, int remainingTurns) : base("Уязвимость", durationType, remainingTurns) { }
 
         public override void Apply(EffectContext context) {
-            if (context.Trigger != EffectTrigger.OutgoingDamage ||
-                context.Amount <= 0) {
+            if (context.Trigger != EffectTrigger.IncomingDamage || context.Amount <= 0) {
                 return;
             }
 
