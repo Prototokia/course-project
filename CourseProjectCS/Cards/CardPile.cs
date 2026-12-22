@@ -7,6 +7,7 @@ namespace CourseProjectCS.Cards {
         private readonly List<BaseCard> _cards = [];
         public CardPileType Type { get; }
         public int Count => _cards.Count;
+        public IReadOnlyList<BaseCard> Cards => _cards;
         public BaseCard this[int index] => _cards[index];
         public CardPile(CardPileType type) { Type = type; }
 

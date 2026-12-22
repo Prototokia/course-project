@@ -27,8 +27,8 @@ namespace CourseProjectCS.Entities {
         public int CurrentBlock { get; private set; }
         private int _coins;
         public int Coins => _coins;
-        public int HandSize => _hand.Count;
-        public int DeckSize => _deck.Count;
+        public IReadOnlyList<BaseCard> Deck => _deck.Cards;
+        public IReadOnlyList<BaseCard> Hand => _hand.Cards;
         public int DrawPileSize => _draw.Count;
         public int DiscardPileSize => _discard.Count;
 
@@ -180,6 +180,10 @@ namespace CourseProjectCS.Entities {
             ArgumentNullException.ThrowIfNull(card);
 
             _deck.AddCard(card);
+        }
+
+        public bool RemoveCardFromDeck(int cardIndex) {
+            return _deck.RemoveCardAt(cardIndex) is not null;
         }
 
         public void PrepareForCombat() {
