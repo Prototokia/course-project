@@ -1,6 +1,7 @@
 ﻿using CourseProjectCS.Cards;
-using CourseProjectCS.Dungeon.Rooms;
 using CourseProjectCS.Entities;
+using CourseProjectCS.UI;
+using CourseProjectCS.Utils;
 using System;
 
 namespace CourseProjectCS.Dungeon.Rooms.Shop {
@@ -17,52 +18,51 @@ namespace CourseProjectCS.Dungeon.Rooms.Shop {
 
             MarkVisited();
 
-            var removeCardChoice = _catalog.Offers.Count + 1;
+            int removeCardChoice = _catalog.Offers.Count + 1;
             var statusMessage = string.Empty;
 
             while (true) {
                 RenderHeader(player, "ДОСТУПНЫЕ ПРЕДЛОЖЕНИЯ");
 
-                for (var i = 0; i < _catalog.Offers.Count; i++) {
+                for (int i = 0; i < _catalog.Offers.Count; i++) {
                     var offer = _catalog.Offers[i];
 
                     Console.WriteLine();
                     PrintCard(i, offer.Card);
 
-                    Console.WriteLine(
-                        $"Цена: {offer.Price} монет | Остаток: {offer.Stock}");
+                    Console.Write("Цена: ");
+                    ConsoleColors.Write(offer.Price.ToString(), ConsoleColor.Yellow);
+
+                    Console.Write(" монет | Остаток: ");
+                    Console.WriteLine(offer.Stock);
 
                     if (!offer.IsInStock) {
-                        Console.WriteLine("НЕТ В НАЛИЧИИ");
+                        ConsoleColors.WriteLine("НЕТ В НАЛИЧИИ", ConsoleColor.Red);
                     }
                     else if (player.Coins < offer.Price) {
-                        Console.WriteLine("НЕДОСТАТОЧНО МОНЕТ");
+                        ConsoleColors.WriteLine("НЕДОСТАТОЧНО МОНЕТ", ConsoleColor.Red);
                     }
                 }
 
-                Console.WriteLine("----------------------------------------");
+                ConsoleColors.WriteLine("----------------------------------------", ConsoleColor.Gray);
 
-                Console.WriteLine(
-                    $"[{removeCardChoice}] Удалить карту из колоды " +
-                    $"| {ShopCatalog.CardRemovalPrice} монет");
+                Console.Write($"[{removeCardChoice}] Удалить карту из колоды | ");
+
+                ConsoleColors.WriteLine($"{ShopCatalog.CardRemovalPrice} монет", ConsoleColor.Yellow);
 
                 Console.WriteLine("[0] Покинуть магазин");
 
                 if (!string.IsNullOrEmpty(statusMessage)) {
                     Console.WriteLine();
-                    Console.WriteLine(statusMessage);
+
+                    ConsoleColors.WriteLine(statusMessage, ConsoleColor.Yellow);
+
                     statusMessage = string.Empty;
                 }
 
                 Console.Write("\nВыберите действие: ");
 
-                var input = Console.ReadLine();
-
-                if (input is null) {
-                    return;
-                }
-
-                if (!int.TryParse(input, out var choice)) {
+                if (!ConsoleInput.TryReadInteger(out var choice)) {
                     statusMessage = "Некорректный ввод.";
                     continue;
                 }
@@ -101,19 +101,21 @@ namespace CourseProjectCS.Dungeon.Rooms.Shop {
         }
 
         private static void RenderHeader(Player player, string section) {
-            Console.Clear();
+            ConsoleColors.Clear();
 
             var border = new string('=', 78);
 
-            Console.WriteLine(border);
-            Console.WriteLine("                         МАГАЗИН ТОРГОВЦА");
-            Console.WriteLine(border);
+            ConsoleColors.WriteLine(border, ConsoleColor.Cyan);
 
-            Console.WriteLine(
-                $"\nИГРОК  Здоровье: {player.CurrentHealth}/{player.MaxHealth}" +
-                $"  |  Монеты: {player.Coins}\n");
+            ConsoleColors.WriteLine("                         МАГАЗИН ТОРГОВЦА", ConsoleColor.Yellow);
 
-            Console.WriteLine(section);
+            ConsoleColors.WriteLine(border, ConsoleColor.Cyan);
+
+            Console.Write($"\nИГРОК  Здоровье: {player.CurrentHealth}/{player.MaxHealth}" + "  |  Монеты: ");
+
+            ConsoleColors.WriteLine(player.Coins.ToString(), ConsoleColor.Yellow);
+
+            ConsoleColors.WriteLine(section, ConsoleColor.Cyan);
             Console.WriteLine();
         }
 
@@ -125,11 +127,17 @@ namespace CourseProjectCS.Dungeon.Rooms.Shop {
                 _ => "НЕИЗВЕСТНО"
             };
 
-            Console.WriteLine(
-                $"[{index + 1}] {card.Name} | {typeName} | {card.Cost} маны");
+            var color = card.Type switch {
+                CardType.Attack => ConsoleColor.Red,
+                CardType.Skill => ConsoleColor.Blue,
+                CardType.Talent => ConsoleColor.Magenta,
+                _ => ConsoleColor.Gray
+            };
+
+            ConsoleColors.WriteLine($"[{index + 1}] {card.Name} | {typeName} | {card.Cost} маны", color);
 
             if (card.IsUpgraded) {
-                Console.WriteLine("    УЛУЧШЕНА");
+                ConsoleColors.WriteLine("    УЛУЧШЕНА", ConsoleColor.Green);
             }
 
             Console.WriteLine($"    {card.TextAbility}");
@@ -145,33 +153,31 @@ namespace CourseProjectCS.Dungeon.Rooms.Shop {
             while (true) {
                 RenderHeader(player, "ВАША КОЛОДА");
 
-                for (var i = 0; i < player.Deck.Count; i++) {
+                for (int i = 0; i < player.Deck.Count; i++) {
                     PrintCard(i, player.Deck[i]);
                     Console.WriteLine();
                 }
 
-                Console.WriteLine("----------------------------------------");
+                ConsoleColors.WriteLine("----------------------------------------", ConsoleColor.Gray);
 
-                Console.WriteLine(
-                    $"Стоимость удаления карты: " +
-                    $"{ShopCatalog.CardRemovalPrice} монет");
+                Console.Write("Стоимость удаления карты: ");
+
+                ConsoleColors.WriteLine($"{ShopCatalog.CardRemovalPrice} монет", ConsoleColor.Yellow);
 
                 if (!string.IsNullOrEmpty(statusMessage)) {
                     Console.WriteLine();
-                    Console.WriteLine(statusMessage);
+
+                    ConsoleColors.WriteLine(
+                        statusMessage,
+                        ConsoleColor.Yellow);
+
                     statusMessage = string.Empty;
                 }
 
                 Console.WriteLine("[0] Отмена");
                 Console.Write("\nВыберите карту для удаления: ");
 
-                var input = Console.ReadLine();
-
-                if (input is null) {
-                    return "Удаление карты отменено.";
-                }
-
-                if (!int.TryParse(input, out var choice)) {
+                if (!ConsoleInput.TryReadInteger(out var choice)) {
                     statusMessage = "Некорректный ввод.";
                     continue;
                 }

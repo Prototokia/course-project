@@ -1,5 +1,7 @@
 ﻿using CourseProjectCS.Cards;
 using CourseProjectCS.Entities;
+using CourseProjectCS.UI;
+using CourseProjectCS.Utils;
 using System;
 using System.Collections.Generic;
 
@@ -29,7 +31,7 @@ namespace CourseProjectCS.Dungeon.Rooms {
             var canUpgrade = upgradeableCardIndices.Count > 0;
 
             if (!canHeal && !canUpgrade) {
-                Console.Clear();
+                ConsoleColors.Clear();
                 Console.WriteLine("Здесь нечего делать.");
                 return;
             }
@@ -40,31 +42,24 @@ namespace CourseProjectCS.Dungeon.Rooms {
                 RenderHeader(player, "ДОСТУПНЫЕ ДЕЙСТВИЯ");
 
                 if (canHeal) {
-                    Console.WriteLine(
-                        $"[1] Восстановить здоровье | {HealPercent}% от максимального здоровья");
+                    Console.WriteLine($"[1] Восстановить здоровье | {HealPercent}% от максимального здоровья");
                 }
 
                 if (canUpgrade) {
-                    Console.WriteLine(
-                        $"[2] Улучшить карту | Доступно карт: {upgradeableCardIndices.Count}");
+                    Console.WriteLine($"[2] Улучшить карту | Доступно карт: {upgradeableCardIndices.Count}");
                 }
 
                 Console.WriteLine("\n[0] Покинуть комнату");
 
                 if (!string.IsNullOrEmpty(statusMessage)) {
-                    Console.WriteLine($"\n{statusMessage}");
+                    ConsoleColors.WriteLine($"\n{statusMessage}", ConsoleColor.Yellow);
+
                     statusMessage = string.Empty;
                 }
 
                 Console.Write("\nВыберите действие: ");
 
-                var input = Console.ReadLine();
-
-                if (input is null) {
-                    return;
-                }
-
-                if (!int.TryParse(input, out var choice)) {
+                if (!ConsoleInput.TryReadInteger(out var choice)) {
                     statusMessage = "Некорректный ввод.";
                     continue;
                 }
@@ -75,29 +70,29 @@ namespace CourseProjectCS.Dungeon.Rooms {
                 }
 
                 if (choice == 1 && canHeal) {
-                    var healAmount = Math.Max(
-                        1,
-                        player.MaxHealth * HealPercent / 100);
+                    var healAmount = Math.Max(1, player.MaxHealth * HealPercent / 100);
 
                     var previousHealth = player.CurrentHealth;
 
                     player.Heal(healAmount);
 
-                    var restoredHealth =
-                        player.CurrentHealth - previousHealth;
+                    var restoredHealth = player.CurrentHealth - previousHealth;
 
                     RenderHeader(player, "ОТДЫХ ЗАВЕРШЁН");
 
-                    Console.WriteLine("Здоровье восстановлено!");
+                    ConsoleColors.WriteLine("Здоровье восстановлено!", ConsoleColor.Green);
+
                     Console.WriteLine($"Восстановлено: {restoredHealth} HP");
-                    Console.WriteLine(
-                        $"Текущее здоровье: {player.CurrentHealth}/{player.MaxHealth}");
+
+                    Console.WriteLine($"Текущее здоровье: {player.CurrentHealth}/{player.MaxHealth}");
 
                     return;
                 }
 
                 if (choice == 2 && canUpgrade) {
-                    var upgradeStatus = UpgradeCard(player, upgradeableCardIndices);
+                    var upgradeStatus = UpgradeCard(
+                        player,
+                        upgradeableCardIndices);
 
                     if (upgradeStatus is null) {
                         statusMessage = "Улучшение карты отменено.";
@@ -116,10 +111,7 @@ namespace CourseProjectCS.Dungeon.Rooms {
             }
         }
 
-        private static bool? UpgradeCard(
-            Player player,
-            IReadOnlyList<int> upgradeableCardIndices) {
-
+        private static bool? UpgradeCard(Player player, IReadOnlyList<int> upgradeableCardIndices) {
             var statusMessage = string.Empty;
 
             while (true) {
@@ -133,20 +125,14 @@ namespace CourseProjectCS.Dungeon.Rooms {
                 }
 
                 if (!string.IsNullOrEmpty(statusMessage)) {
-                    Console.WriteLine(statusMessage);
+                    ConsoleColors.WriteLine(statusMessage, ConsoleColor.Yellow);
                     statusMessage = string.Empty;
                 }
 
                 Console.WriteLine("[0] Отмена");
                 Console.Write("\nВыберите карту для улучшения: ");
 
-                var input = Console.ReadLine();
-
-                if (input is null) {
-                    return null;
-                }
-
-                if (!int.TryParse(input, out var cardChoice)) {
+                if (!ConsoleInput.TryReadInteger(out var cardChoice)) {
                     statusMessage = "Некорректный ввод.";
                     continue;
                 }
@@ -155,9 +141,7 @@ namespace CourseProjectCS.Dungeon.Rooms {
                     return null;
                 }
 
-                if (cardChoice < 1 ||
-                    cardChoice > upgradeableCardIndices.Count) {
-
+                if (cardChoice < 1 || cardChoice > upgradeableCardIndices.Count) {
                     statusMessage = "Некорректный выбор карты.";
                     continue;
                 }
@@ -173,7 +157,8 @@ namespace CourseProjectCS.Dungeon.Rooms {
                 if (card.Upgrade()) {
                     RenderHeader(player, "УЛУЧШЕНИЕ ЗАВЕРШЕНО");
 
-                    Console.WriteLine("Карта успешно улучшена!\n");
+                    ConsoleColors.WriteLine("Карта успешно улучшена!\n", ConsoleColor.Green);
+
                     PrintCard(cardChoice - 1, card);
 
                     return true;
@@ -184,19 +169,19 @@ namespace CourseProjectCS.Dungeon.Rooms {
         }
 
         private static void RenderHeader(Player player, string section) {
-            Console.Clear();
+            ConsoleColors.Clear();
 
             var border = new string('=', 78);
 
-            Console.WriteLine(border);
-            Console.WriteLine("                         МЕСТО ОТДЫХА");
-            Console.WriteLine(border);
+            ConsoleColors.WriteLine(border, ConsoleColor.Cyan);
+            ConsoleColors.WriteLine("                         МЕСТО ОТДЫХА", ConsoleColor.Green);
+            ConsoleColors.WriteLine(border, ConsoleColor.Cyan);
 
-            Console.WriteLine(
-                $"\nИГРОК  Здоровье: {player.CurrentHealth}/{player.MaxHealth}" +
-                $"  |  Монеты: {player.Coins}\n");
+            Console.Write($"\nИГРОК  Здоровье: {player.CurrentHealth}/{player.MaxHealth}" + "  |  Монеты: ");
 
-            Console.WriteLine(section);
+            ConsoleColors.WriteLine(player.Coins.ToString(), ConsoleColor.Yellow);
+
+            ConsoleColors.WriteLine(section, ConsoleColor.Cyan);
             Console.WriteLine();
         }
 
@@ -208,11 +193,17 @@ namespace CourseProjectCS.Dungeon.Rooms {
                 _ => "НЕИЗВЕСТНО"
             };
 
-            Console.WriteLine(
-                $"[{index + 1}] {card.Name} | {typeName} | {card.Cost} маны");
+            var color = card.Type switch {
+                CardType.Attack => ConsoleColor.Red,
+                CardType.Skill => ConsoleColor.Blue,
+                CardType.Talent => ConsoleColor.Magenta,
+                _ => ConsoleColor.Gray
+            };
+
+            ConsoleColors.WriteLine( $"[{index + 1}] {card.Name} | {typeName} | {card.Cost} маны", color);
 
             if (card.IsUpgraded) {
-                Console.WriteLine("    УЛУЧШЕНА");
+                ConsoleColors.WriteLine("    УЛУЧШЕНА", ConsoleColor.Green);
             }
 
             Console.WriteLine($"    {card.TextAbility}\n");
