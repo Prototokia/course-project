@@ -24,8 +24,7 @@ namespace CourseProjectCS.Events {
 
         public void AddOption(IEventOption option) {
             if (_isCompleted) {
-                throw new InvalidOperationException(
-                    "Нельзя добавлять варианты в завершённое событие.");
+                throw new InvalidOperationException("Нельзя добавлять варианты в завершённое событие.");
             }
 
             ArgumentNullException.ThrowIfNull(option);
