@@ -2,6 +2,7 @@
 using CourseProjectCS.Combat;
 using CourseProjectCS.Entities;
 using CourseProjectCS.Exceptions;
+using CourseProjectCS.Game;
 using CourseProjectCS.Policies;
 using CourseProjectCS.Shop;
 using CourseProjectCS.Utils;
@@ -14,7 +15,10 @@ using CardCollection = System.Collections.Generic.List<CourseProjectCS.Cards.Bas
 namespace CourseProjectCS {
     internal class Program {
         static void Main(string[] args) {
-            
+            var gameSession = new GameSession();
+
+            gameSession.StartNewGame();
+            gameSession.Run();
         }
     }
 }
