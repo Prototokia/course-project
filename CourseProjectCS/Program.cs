@@ -5,6 +5,7 @@ using CourseProjectCS.Exceptions;
 using CourseProjectCS.Game;
 using CourseProjectCS.Policies;
 using CourseProjectCS.Shop;
+using CourseProjectCS.UI;
 using CourseProjectCS.Utils;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +16,12 @@ using CardCollection = System.Collections.Generic.List<CourseProjectCS.Cards.Bas
 namespace CourseProjectCS {
     internal class Program {
         static void Main(string[] args) {
+            var mainMenu = new MainMenu();
+
+            if (mainMenu.Run() != MainMenuChoice.NewGame) {
+                return;
+            }
+
             var gameSession = new GameSession();
 
             gameSession.StartNewGame();

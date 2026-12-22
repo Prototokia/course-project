@@ -1,8 +1,9 @@
 ﻿using CourseProjectCS.Cards;
-using CourseProjectCS.Dungeon.Rooms;
 using CourseProjectCS.Entities;
 using CourseProjectCS.Entities.Enemies;
 using CourseProjectCS.Events;
+using CourseProjectCS.UI;
+using CourseProjectCS.Utils;
 using System;
 using System.Collections.Generic;
 
@@ -31,26 +32,20 @@ namespace CourseProjectCS.Dungeon.Rooms {
                     return;
                 }
 
-                for (var i = 0; i < availableOptions.Count; i++) {
+                for (int i = 0; i < availableOptions.Count; i++) {
                     var option = randomEvent.Options[availableOptions[i]];
-
                     Console.WriteLine($"[{i + 1}] {option.Description}");
                 }
 
                 if (!string.IsNullOrEmpty(statusMessage)) {
-                    Console.WriteLine($"\n{statusMessage}");
+                    ConsoleColors.WriteLine($"\n{statusMessage}", ConsoleColor.Yellow);
+
                     statusMessage = string.Empty;
                 }
 
                 Console.Write("\nВыберите вариант: ");
 
-                var input = Console.ReadLine();
-
-                if (input is null) {
-                    return;
-                }
-
-                if (!int.TryParse(input, out var choice)) {
+                if (!ConsoleInput.TryReadInteger(out var choice)) {
                     statusMessage = "Некорректный ввод.";
                     continue;
                 }
@@ -60,7 +55,7 @@ namespace CourseProjectCS.Dungeon.Rooms {
                     continue;
                 }
 
-                var optionIndex = availableOptions[choice - 1];
+                int optionIndex = availableOptions[choice - 1];
                 var selectedOption = randomEvent.Options[optionIndex];
 
                 int? cardIndex = null;
@@ -74,20 +69,14 @@ namespace CourseProjectCS.Dungeon.Rooms {
                     while (true) {
                         RenderHeader(player, randomEvent, "ВАША КОЛОДА");
 
-                        for (var i = 0; i < player.Deck.Count; i++) {
+                        for (int i = 0; i < player.Deck.Count; i++) {
                             PrintCard(i, player.Deck[i]);
                         }
 
                         Console.WriteLine("[0] Отмена");
                         Console.Write("\nВыберите карту: ");
 
-                        input = Console.ReadLine();
-
-                        if (input is null) {
-                            return;
-                        }
-
-                        if (!int.TryParse(input, out var cardChoice)) {
+                        if (!ConsoleInput.TryReadInteger(out var cardChoice)) {
                             statusMessage = "Некорректный ввод.";
                             continue;
                         }
@@ -140,7 +129,6 @@ namespace CourseProjectCS.Dungeon.Rooms {
             };
 
             var combatRoom = new CombatRoom(enemies);
-
             combatRoom.Interact(player);
         }
 
@@ -155,35 +143,28 @@ namespace CourseProjectCS.Dungeon.Rooms {
             var statusMessage = string.Empty;
 
             while (true) {
-                Console.Clear();
+                ConsoleColors.Clear();
 
                 var border = new string('=', 78);
 
-                Console.WriteLine(border);
-                Console.WriteLine("                         СОКРОВИЩА");
-                Console.WriteLine(border);
+                ConsoleColors.WriteLine(border, ConsoleColor.Cyan);
+                ConsoleColors.WriteLine("                         СОКРОВИЩА", ConsoleColor.Yellow);
+                ConsoleColors.WriteLine(border, ConsoleColor.Cyan);
 
                 Console.WriteLine("\nВыберите одну карту для добавления в колоду:\n");
 
-                for (var i = 0; i < cardOptions.Count; i++) {
+                for (int i = 0; i < cardOptions.Count; i++) {
                     PrintCard(i, cardOptions[i]);
                 }
 
                 if (!string.IsNullOrEmpty(statusMessage)) {
-                    Console.WriteLine(statusMessage);
+                    ConsoleColors.WriteLine(statusMessage, ConsoleColor.Yellow);
                     statusMessage = string.Empty;
                 }
 
-                Console.Write(
-                    $"\nВыберите карту (1-{cardOptions.Count}): ");
+                Console.Write($"\nВыберите карту (1-{cardOptions.Count}): ");
 
-                var input = Console.ReadLine();
-
-                if (input is null) {
-                    return;
-                }
-
-                if (!int.TryParse(input, out var cardChoice)) {
+                if (!ConsoleInput.TryReadInteger(out var cardChoice)) {
                     statusMessage = "Некорректный ввод.";
                     continue;
                 }
@@ -197,7 +178,8 @@ namespace CourseProjectCS.Dungeon.Rooms {
 
                 player.AddCardToDeck(selectedCard);
 
-                Console.WriteLine("\nКарта добавлена в колоду!");
+                ConsoleColors.WriteLine("\nКарта добавлена в колоду!", ConsoleColor.Green);
+
                 Console.WriteLine($"Размер колоды: {player.Deck.Count}");
 
                 return;
@@ -205,33 +187,38 @@ namespace CourseProjectCS.Dungeon.Rooms {
         }
 
         private static void RenderEventCompleted(Player player) {
-            Console.Clear();
+            ConsoleColors.Clear();
 
-            Console.WriteLine("\nСОБЫТИЕ ЗАВЕРШЕНО!\n");
-            Console.WriteLine( $"Здоровье игрока: {player.CurrentHealth}/{player.MaxHealth}");
+            ConsoleColors.WriteLine("\nСОБЫТИЕ ЗАВЕРШЕНО!\n", ConsoleColor.Green);
 
-            Console.WriteLine($"Монеты: {player.Coins}");
+            Console.WriteLine($"Здоровье игрока: {player.CurrentHealth}/{player.MaxHealth}");
+
+            Console.Write("Монеты: ");
+            ConsoleColors.WriteLine(player.Coins.ToString(), ConsoleColor.Yellow);
         }
 
-        private static void RenderHeader(
-            Player player,
-            RandomEvent randomEvent,
-            string section) {
+        private static void RenderHeader(Player player, RandomEvent randomEvent, string section) {
 
-            Console.Clear();
+            ConsoleColors.Clear();
 
             var border = new string('=', 78);
 
-            Console.WriteLine(border);
-            Console.WriteLine("                         СЛУЧАЙНОЕ СОБЫТИЕ");
+            ConsoleColors.WriteLine(border, ConsoleColor.Cyan);
+            ConsoleColors.WriteLine("                         СЛУЧАЙНОЕ СОБЫТИЕ", ConsoleColor.Magenta);
+
             Console.WriteLine($"                         {randomEvent.Description}");
-            Console.WriteLine(border);
 
-            Console.WriteLine(
+            ConsoleColors.WriteLine(border, ConsoleColor.Cyan);
+
+            Console.Write(
                 $"\nИГРОК  Здоровье: {player.CurrentHealth}/{player.MaxHealth}" +
-                $"  |  Монеты: {player.Coins}\n");
+                "  |  Монеты: ");
 
-            Console.WriteLine(section);
+            ConsoleColors.WriteLine(
+                player.Coins.ToString(),
+                ConsoleColor.Yellow);
+
+            ConsoleColors.WriteLine(section, ConsoleColor.Cyan);
             Console.WriteLine();
         }
 
@@ -243,11 +230,17 @@ namespace CourseProjectCS.Dungeon.Rooms {
                 _ => "НЕИЗВЕСТНО"
             };
 
-            Console.WriteLine(
-                $"[{index + 1}] {card.Name} | {typeName} | {card.Cost} маны");
+            var color = card.Type switch {
+                CardType.Attack => ConsoleColor.Red,
+                CardType.Skill => ConsoleColor.Blue,
+                CardType.Talent => ConsoleColor.Magenta,
+                _ => ConsoleColor.Gray
+            };
+
+            ConsoleColors.WriteLine($"[{index + 1}] {card.Name} | {typeName} | {card.Cost} маны", color);
 
             if (card.IsUpgraded) {
-                Console.WriteLine("    УЛУЧШЕНА");
+                ConsoleColors.WriteLine("    УЛУЧШЕНА", ConsoleColor.Green);
             }
 
             Console.WriteLine($"    {card.TextAbility}\n");

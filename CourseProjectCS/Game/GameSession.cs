@@ -1,10 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using CourseProjectCS.Cards;
 using CourseProjectCS.Dungeon;
 using CourseProjectCS.Dungeon.Rooms;
-using CourseProjectCS.Dungeon.Rooms.Shop;
 using CourseProjectCS.Entities;
+using CourseProjectCS.UI;
 
 namespace CourseProjectCS.Game {
     internal sealed class GameSession {
@@ -58,6 +57,8 @@ namespace CourseProjectCS.Game {
 
             var dungeonMap = _dungeonMap ?? throw new InvalidOperationException("Карта подземелья не создана.");
 
+            var view = new DungeonView();
+
             try {
                 while (State == RunState.InProgress) {
                     var currentRoom = _currentRoom ?? throw new InvalidOperationException("Текущая комната не задана.");
@@ -81,91 +82,45 @@ namespace CourseProjectCS.Game {
                         }
                     }
 
-                    var availableRooms = dungeonMap.FindAvailableRooms(currentRoom);
-
-                    if (availableRooms.Count == 0) {
-                        throw new InvalidOperationException("Нет доступных комнат для продолжения забега.");
-                    }
-
-                    var nextRoom = ChooseNextRoom(availableRooms);
-
-                    if (nextRoom is null) {
-                        State = RunState.Abandoned;
-                        break;
-                    }
-
-                    _currentRoom = nextRoom;
+                    _currentRoom = ChooseNextRoom(
+                        view,
+                        dungeonMap,
+                        currentRoom);
                 }
             }
+            catch (QuitRequest) {
+                State = RunState.Abandoned;
+            }
             finally {
-                ShowRunSummary();
+                view.RenderRunSummary(_player, State);
             }
         }
 
-        private BaseRoom? ChooseNextRoom(IReadOnlyList<BaseRoom> availableRooms) {
+        private BaseRoom ChooseNextRoom(DungeonView view, DungeonMap dungeonMap, BaseRoom currentRoom) {
+            var availableRooms = dungeonMap.FindAvailableRooms(currentRoom);
+
+            if (availableRooms.Count == 0) {
+                throw new InvalidOperationException("Нет доступных комнат для продолжения забега.");
+            }
+
+            var statusMessage = string.Empty;
+
             while (true) {
-                Console.WriteLine();
-                Console.WriteLine($"Здоровье: {_player.CurrentHealth}/{_player.MaxHealth}");
-                Console.WriteLine($"Монеты: {_player.Coins}");
-                Console.WriteLine();
-                Console.WriteLine("Доступные комнаты:");
+                view.RenderAvailableRooms(_player, availableRooms, dungeonMap.FinalRoom, statusMessage);
 
-                for (int i = 0; i < availableRooms.Count; i++) {
-                    Console.WriteLine($"{i + 1}. {GetRoomName(availableRooms[i])}");
+                statusMessage = string.Empty;
+
+                if (!ConsoleInput.TryReadInteger(out var choice)) {
+                    statusMessage = "Некорректный ввод.";
+                    continue;
                 }
 
-                Console.WriteLine();
-                Console.Write("Выберите комнату (Q — выйти): ");
-
-                var input = Console.ReadLine();
-
-                if (input is null ||input.Trim().Equals("q", StringComparison.OrdinalIgnoreCase)) {
-
-                    return null;
-                }
-
-                if (!int.TryParse(input, out var choice) || choice < 1 || choice > availableRooms.Count) {
-
-                    Console.WriteLine("Некорректный выбор комнаты.");
+                if (choice < 1 || choice > availableRooms.Count) {
+                    statusMessage = "Некорректный выбор комнаты.";
                     continue;
                 }
 
                 return availableRooms[choice - 1];
-            }
-        }
-
-        private static string GetRoomName(BaseRoom room) {
-            return room switch {
-                CombatRoom => "Боевая комната",
-                EventRoom => "Событие",
-                ShopRoom => "Магазин",
-                RestRoom => "Комната отдыха",
-                _ => "Неизвестная комната"
-            };
-        }
-
-        private void ShowRunSummary() {
-            Console.WriteLine();
-            Console.WriteLine("================================ ЗАБЕГ ЗАВЕРШЁН ================================");
-            Console.WriteLine();
-            Console.WriteLine($"Здоровье: {_player.CurrentHealth}/{_player.MaxHealth}");
-            Console.WriteLine($"Монеты: {_player.Coins}");
-
-            switch (State) {
-                case RunState.Victory:
-                    Console.WriteLine();
-                    Console.WriteLine("ПОБЕДА! Финальный босс побеждён!");
-                    break;
-
-                case RunState.Defeat:
-                    Console.WriteLine();
-                    Console.WriteLine("ПОРАЖЕНИЕ! Ваше приключение окончено.");
-                    break;
-
-                case RunState.Abandoned:
-                    Console.WriteLine();
-                    Console.WriteLine("ЗАБЕГ ПРЕРВАН. Вы покинули приключение.");
-                    break;
             }
         }
     }

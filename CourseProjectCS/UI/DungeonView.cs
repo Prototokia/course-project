@@ -41,12 +41,16 @@ namespace CourseProjectCS.UI {
                     : ConsoleColor.Green;
 
             Console.Write("ИГРОК  Здоровье: ");
+
             ConsoleColors.Write(
                 $"{player.CurrentHealth}/{player.MaxHealth}",
                 healthColor);
 
             Console.Write("  |  Монеты: ");
-            ConsoleColors.Write(player.Coins.ToString(), ConsoleColor.Yellow);
+
+            ConsoleColors.Write(
+                player.Coins.ToString(),
+                ConsoleColor.Yellow);
 
             Console.WriteLine($"  |  Колода: {player.Deck.Count} карт\n");
 
@@ -73,31 +77,31 @@ namespace CourseProjectCS.UI {
                     switch (room) {
                         case CombatRoom:
                             roomName = "БОЙ";
-                            description = "Победите врагов и получите награду.";
+                            description = "Сражение с врагами.";
                             color = ConsoleColor.Red;
                             break;
 
                         case EventRoom:
                             roomName = "СОБЫТИЕ";
-                            description = "Вас ждёт неожиданная встреча.";
+                            description = "Неожиданное событие.";
                             color = ConsoleColor.Magenta;
                             break;
 
                         case ShopRoom:
                             roomName = "МАГАЗИН";
-                            description = "Купите карты или удалите одну.";
+                            description = "Купите карту или удалите одну.";
                             color = ConsoleColor.Yellow;
                             break;
 
                         case RestRoom:
                             roomName = "ОТДЫХ";
-                            description = "Восстановите здоровье или улучшите карту.";
+                            description = "Лечение или улучшение карты.";
                             color = ConsoleColor.Green;
                             break;
 
                         default:
                             roomName = "НЕИЗВЕСТНО";
-                            description = "Неизвестный тип комнаты.";
+                            description = "Неизвестная комната.";
                             color = ConsoleColor.Gray;
                             break;
                     }
@@ -110,20 +114,6 @@ namespace CourseProjectCS.UI {
 
                 panelColors.Add(color);
             }
-
-            RenderPanels(panels, panelColors);
-
-            if (!string.IsNullOrEmpty(statusMessage)) {
-                ConsoleColors.WriteLine(statusMessage, ConsoleColor.Yellow);
-                Console.WriteLine();
-            }
-
-            Console.Write("Выберите комнату (Q — выход): ");
-        }
-
-        private static void RenderPanels(
-            IReadOnlyList<List<string>> panels,
-            IReadOnlyList<ConsoleColor> titleColors) {
 
             for (var i = 0; i < panels.Count; i += 2) {
                 var hasRightPanel = i + 1 < panels.Count;
@@ -148,7 +138,7 @@ namespace CourseProjectCS.UI {
                         var line = panels[i][row];
 
                         if (row == 0) {
-                            ConsoleColors.Write(line, titleColors[i]);
+                            ConsoleColors.Write(line, panelColors[i]);
                         }
                         else {
                             Console.Write(line);
@@ -156,7 +146,7 @@ namespace CourseProjectCS.UI {
 
                         Console.Write(new string(
                             ' ',
-                            Math.Max(0, PanelContentWidth - line.Length)));
+                            PanelContentWidth - line.Length));
                     }
                     else {
                         Console.Write(new string(' ', PanelContentWidth));
@@ -171,7 +161,9 @@ namespace CourseProjectCS.UI {
                             var line = panels[i + 1][row];
 
                             if (row == 0) {
-                                ConsoleColors.Write(line, titleColors[i + 1]);
+                                ConsoleColors.Write(
+                                    line,
+                                    panelColors[i + 1]);
                             }
                             else {
                                 Console.Write(line);
@@ -179,7 +171,7 @@ namespace CourseProjectCS.UI {
 
                             Console.Write(new string(
                                 ' ',
-                                Math.Max(0, PanelContentWidth - line.Length)));
+                                PanelContentWidth - line.Length));
                         }
                         else {
                             Console.Write(new string(' ', PanelContentWidth));
@@ -199,6 +191,13 @@ namespace CourseProjectCS.UI {
 
                 Console.WriteLine("\n");
             }
+
+            if (!string.IsNullOrEmpty(statusMessage)) {
+                ConsoleColors.WriteLine(statusMessage, ConsoleColor.Yellow);
+                Console.WriteLine();
+            }
+
+            Console.Write("Выберите комнату (Q — выход): ");
         }
 
         public void RenderRunSummary(Player player, RunState state) {
@@ -214,7 +213,10 @@ namespace CourseProjectCS.UI {
                 $"Здоровье: {player.CurrentHealth}/{player.MaxHealth}");
 
             Console.Write("Монеты: ");
-            ConsoleColors.WriteLine(player.Coins.ToString(), ConsoleColor.Yellow);
+
+            ConsoleColors.WriteLine(
+                player.Coins.ToString(),
+                ConsoleColor.Yellow);
 
             switch (state) {
                 case RunState.Victory:
